@@ -15,8 +15,18 @@ import plainWasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
 
 // The models, each from one language to another; "mul" reads most languages.
 const models: Record<string, string> = {
+    'en>de': 'Xenova/opus-mt-en-de',
+    'en>es': 'Xenova/opus-mt-en-es',
     'en>fr': 'Xenova/opus-mt-en-fr',
+    'en>it': 'Xenova/opus-mt-en-it',
+    'de>en': 'Xenova/opus-mt-de-en',
+    'es>en': 'Xenova/opus-mt-es-en',
     'fr>en': 'Xenova/opus-mt-fr-en',
+    'it>en': 'Xenova/opus-mt-it-en',
+    'de>fr': 'Xenova/opus-mt-de-fr',
+    'es>fr': 'Xenova/opus-mt-es-fr',
+    'fr>de': 'Xenova/opus-mt-fr-de',
+    'fr>es': 'Xenova/opus-mt-fr-es',
     'mul>en': 'Xenova/opus-mt-mul-en',
 }
 
@@ -68,11 +78,11 @@ async function run(pair: string, lines: string[], onprogress: (loaded: number) =
 }
 
 /** The languages this translator writes to. */
-export const pageTargets = ['en', 'fr']
+export const pageTargets = ['de', 'en', 'es', 'fr', 'it']
 
 /**
- * Translates the lines of a message from a language (en, fr, or any other) into English or French;
- * through English when there is no model for the pair.
+ * Translates the lines of a message from any language into one of pageTargets: by the model of the
+ * pair when there is one, else through English.
  */
 export async function translateInPage(
     lines: string[],
@@ -80,10 +90,9 @@ export async function translateInPage(
     target: string,
     onprogress: (loaded: number) => void,
 ): Promise<string[]> {
-    const source = from === 'en' || from === 'fr' ? from : 'mul'
-    if (models[`${source}>${target}`]) {
-        return run(`${source}>${target}`, lines, onprogress)
+    if (models[`${from}>${target}`]) {
+        return run(`${from}>${target}`, lines, onprogress)
     }
-    const english = await run(`${source}>en`, lines, onprogress)
-    return run(`en>${target}`, english, onprogress)
+    const english = await run(models[`${from}>en`] ? `${from}>en` : 'mul>en', lines, onprogress)
+    return target === 'en' ? english : run(`en>${target}`, english, onprogress)
 }

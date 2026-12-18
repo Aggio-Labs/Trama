@@ -38,11 +38,11 @@ repeated here.
   Stylelint checks them all; the graph reads its colours there, as custom
   properties, so it follows the dark mode.
 - **Every text shown in a catalog of `src/lib/locales`**, read with `t()` of
-  `src/lib/i18n.svelte.ts`, never written in a component: English (`en.ts`)
-  and French (`fr.ts`). A key missing in a language fails `npm run check`.
-  Trama starts in the language the user chose, else the first of their
-  browser it speaks, else English. *Why: Trama is open to anyone; with every
-  text in one place, a new language is one more file.*
+  `src/lib/i18n.svelte.ts`, never written in a component: English (`en.ts`),
+  French, Spanish, German and Italian. A key missing in a language fails
+  `npm run check`. Trama starts in the language the user chose, else the
+  first of their browser it speaks, else English. *Why: Trama is open to
+  anyone; with every text in one place, a new language is one more file.*
 - **The messages of the commits translated on the computer of the user**,
   never by a server: by the translator built in the browser (Chrome, Edge),
   else by the Opus-MT models of the University of Helsinki (CC BY 4.0), run

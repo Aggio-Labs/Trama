@@ -5,19 +5,25 @@
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
+import { de } from './locales/de'
 import { en, type Messages, type MessageKey } from './locales/en'
+import { es } from './locales/es'
 import { fr } from './locales/fr'
+import { it } from './locales/it'
 
 /** The languages Trama speaks, by their code, each with its own name. */
 export const languages = {
+    de: 'Deutsch',
     en: 'English',
+    es: 'Español',
     fr: 'Français',
+    it: 'Italiano',
 } as const
 
 /** The code of a language Trama speaks. */
 export type Language = keyof typeof languages
 
-const catalogs: Record<Language, Messages> = { en, fr }
+const catalogs: Record<Language, Messages> = { de, en, es, fr, it }
 
 // Where the language chosen is kept in this browser.
 const languageKey = 'trama.language'
