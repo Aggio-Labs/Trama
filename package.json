@@ -19,5 +19,9 @@
     "svelte-check": "^4.8.0",
     "typescript": "~6.0.3",
     "vite": "^8.4.3"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "franc-min": "^6.2.0"
   }
 }

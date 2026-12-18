@@ -7,9 +7,11 @@
     Licensed under the GNU General Public License v3.0 (see LICENSE).
 -->
 <script lang="ts">
+    import { untrack } from 'svelte'
     import type { Branch, Commit, Tag } from './history'
     import { formatDate, language, t } from './i18n.svelte'
     import type { Layout, Row } from './layout'
+    import { headlineKey, headlines, headlineWork, requestHeadlines, translation } from './translation.svelte'
 
     interface Props {
         /** The rows and the lanes of the graph. */
@@ -93,6 +95,23 @@
         void language()
         draw(graph.rows, scrollTop, viewWidth, viewHeight, hovered, labels, selected)
     })
+
+    // Asks for the headlines on the screen translated, while the button of the bar asks for it.
+    $effect(() => {
+        if (!translation.on || viewHeight === 0) {
+            return
+        }
+        const first = Math.max(0, Math.floor(scrollTop / rowHeight))
+        const last = Math.min(graph.rows.length, Math.ceil((scrollTop + viewHeight) / rowHeight) + 1)
+        const commits = graph.rows.slice(first, last).map((row) => row.commit)
+        const code = language()
+        untrack(() => requestHeadlines(commits, code))
+    })
+
+    // The headline of a commit as shown: translated when the button asks for it and it is done.
+    function shownHeadline(commit: Commit): string {
+        return translation.on ? (headlines.get(headlineKey(language(), commit.oid)) ?? commit.headline) : commit.headline
+    }
 
     // Asks for more commits when the end of the rows comes near the bottom of the screen.
     $effect(() => {
@@ -263,7 +282,7 @@
             context.fillText(right, width - rightWidth - 12, rowY + 1)
 
             context.fillStyle = colors.text
-            context.fillText(fit(context, commit.headline, width - rightWidth - 28 - textX), textX, rowY + 1)
+            context.fillText(fit(context, shownHeadline(commit), width - rightWidth - 28 - textX), textX, rowY + 1)
         }
     }
 
@@ -419,4 +438,10 @@
     {t('graph.commits', { count: graph.rows.length })}, {t('graph.branches', { count: branches.length })},
     {t('graph.tags', { count: tags.length })}
     {#if loading}· {t('graph.loading')}{:else if !hasMore}· {t('graph.whole')}{/if}
+    {#if translation.on}
+        {#if headlineWork.failed}· {t('translate.failed')}
+        {:else if headlineWork.downloaded !== null && headlineWork.downloaded < 1}
+            · {t('translate.downloading', { percent: Math.round(headlineWork.downloaded * 100) })}
+        {:else if headlineWork.busy}· {t('translate.working')}{/if}
+    {/if}
 </p>

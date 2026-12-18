@@ -20,6 +20,7 @@
     import GraphView from './lib/GraphView.svelte'
     import { t } from './lib/i18n.svelte'
     import LanguagePicker from './lib/LanguagePicker.svelte'
+    import TranslateToggle from './lib/TranslateToggle.svelte'
     import { RepositoryHistory } from './lib/history'
     import { layout, type Layout } from './lib/layout'
     import Logo from './lib/Logo.svelte'
@@ -292,6 +293,7 @@
     {/if}
     <span class="viewer">
         <LanguagePicker />
+        {#if viewer && route}<TranslateToggle />{/if}
         {#if viewer}
             <img src={viewer.avatarUrl} alt="" width="24" height="24">
             <span class="viewer-login">{viewer.login}</span>
