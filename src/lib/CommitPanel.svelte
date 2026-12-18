@@ -11,7 +11,7 @@
     import type { TokenSource } from './github'
     import type { Commit } from './history'
     import { formatDate as formatIn, language, t } from './i18n.svelte'
-    import { languageName, translateMessage, translationSupported } from './translate'
+    import { languageName, translateMessage } from './translate'
 
     interface Props {
         /** The token of the user. */
@@ -155,10 +155,6 @@
         if (!details) {
             return
         }
-        if (!translationSupported) {
-            translationNote = t('translate.noBrowser')
-            return
-        }
         const commitOid = shownOid
         const target = language()
         translating = true
@@ -180,7 +176,7 @@
                 translationNote = t('translate.unavailable', { language: languageName(target, target) })
             }
         } catch {
-            translationNote = t('translate.unavailable', { language: languageName(target, target) })
+            translationNote = t('translate.failed')
         } finally {
             translating = false
             downloaded = null
