@@ -1,0 +1,87 @@
+// github.ts: the client of the GraphQL API of GitHub, and the queries Trama makes with it. Trama
+// only reads: every query here is a query, never a mutation.
+//
+// Copyright (C) 2026 Samuel
+// Licensed under the GNU General Public License v3.0 (see LICENSE).
+
+const endpoint = 'https://api.github.com/graphql'
+
+/** An error of the API of GitHub, with a message to show to the user. */
+export class GitHubError extends Error {
+    /** True when GitHub refused the token: the user must sign in again. */
+    readonly unauthorized: boolean
+
+    /** Makes an error with its message, and whether GitHub refused the token. */
+    constructor(message: string, unauthorized = false) {
+        super(message)
+        this.name = 'GitHubError'
+        this.unauthorized = unauthorized
+    }
+}
+
+/**
+ * Sends a GraphQL query to GitHub with the token of the user and returns its data.
+ * Throws a GitHubError when the request fails or GitHub answers with errors.
+ */
+export async function query<T>(token: string, text: string, variables: Record<string, unknown> = {}): Promise<T> {
+    let response: Response
+    try {
+        response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { Authorization: `bearer ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: text, variables }),
+        })
+    } catch {
+        throw new GitHubError('GitHub cannot be reached. Check the connection and try again.')
+    }
+    if (response.status === 401) {
+        throw new GitHubError('GitHub refused the token. Sign in again with a valid token.', true)
+    }
+    const body = (await response.json().catch(() => null)) as { data?: T; errors?: { message: string }[] } | null
+    if (!response.ok || !body) {
+        throw new GitHubError(`GitHub answered with the error ${response.status}.`)
+    }
+    if (body.errors?.length) {
+        throw new GitHubError(body.errors.map((error) => error.message).join(' '))
+    }
+    return body.data as T
+}
+
+/** The person signed in. */
+export interface Viewer {
+    login: string
+    avatarUrl: string
+}
+
+/** Returns the person the token belongs to: the check that the token works. */
+export async function fetchViewer(token: string): Promise<Viewer> {
+    const data = await query<{ viewer: Viewer }>(token, 'query { viewer { login avatarUrl } }')
+    return data.viewer
+}
+
+/** A repository in the list the user picks from. */
+export interface RepositorySummary {
+    nameWithOwner: string
+    description: string | null
+    isPrivate: boolean
+    pushedAt: string | null
+}
+
+/** Returns the repositories of the user and of their organizations, the last pushed first. */
+export async function fetchRepositories(token: string): Promise<RepositorySummary[]> {
+    const data = await query<{ viewer: { repositories: { nodes: RepositorySummary[] } } }>(
+        token,
+        `query {
+            viewer {
+                repositories(
+                    first: 100
+                    orderBy: { field: PUSHED_AT, direction: DESC }
+                    ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
+                ) {
+                    nodes { nameWithOwner description isPrivate pushedAt }
+                }
+            }
+        }`,
+    )
+    return data.viewer.repositories.nodes
+}
