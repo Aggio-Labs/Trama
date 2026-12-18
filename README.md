@@ -14,6 +14,8 @@ Trama is an open-source project of Aggio Labs, under the GNU GPL v3.
 
 **Try it: <https://aggio-labs.github.io/Trama/>**
 
+![The graph and the panel of a commit](.github/assets/screenshot.png)
+
 ## What It Does
 
 - **The graph of the commits**: each branch in a lane of its own colour, its
@@ -92,5 +94,5 @@ Trama is free software, under the [GNU General Public License v3](LICENSE).
 | `worker` | The server of the sign-in with GitHub, and how to set it up |
 | `Conventions` | The rules of this repository |
 | `.github/workflows` | The checks of Aggio Labs and the publication on GitHub Pages |
-| `.github/assets` | The banner of this README, for a light and a dark page |
+| `.github/assets` | The banner of this README, for a light and a dark page, and its screenshot |
 | `.github/linters` | The copies of the settings of HTML and CSS of Aggio Labs |
