@@ -184,20 +184,123 @@ button.large {
 
 .repository-title {
     display: inline-flex;
-    gap: 12px;
+    gap: 6px;
     align-items: center;
     min-width: 0;
 }
 
-.repository-title a {
+/* The switch to another repository, in the bar */
+.switcher {
+    position: relative;
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+    min-width: 0;
+}
+
+.switcher-button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    padding: 5px 10px;
+    color: var(--bar-text);
+    background: none;
+    border-color: transparent;
+}
+
+.switcher-button:hover,
+.switcher-button[aria-expanded="true"] {
+    background: rgb(255 255 255 / 10%);
+}
+
+.switcher-name {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    text-decoration: none;
 }
 
-.repository-title a:hover {
-    text-decoration: underline;
+.chevron,
+.switcher-github svg {
+    flex: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.top-bar .switcher-github {
+    display: inline-flex;
+    padding: 6px;
+    color: var(--bar-muted);
+    border-radius: var(--radius);
+}
+
+.top-bar .switcher-github:hover {
+    color: var(--bar-text);
+    background: rgb(255 255 255 / 10%);
+}
+
+.switcher-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 10;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    padding: 8px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
+
+.switcher-menu input {
+    width: 100%;
+}
+
+.switcher-list {
+    max-height: 320px;
+    margin: 8px 0 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.switcher-item {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    width: 100%;
+    padding: 7px 10px;
+    color: var(--text);
+    text-align: left;
+    background: none;
+    border: 0;
+}
+
+.switcher-item.active {
+    background: var(--row-hover);
+}
+
+.switcher-item .muted {
+    font-size: 0.8rem;
+}
+
+.switcher-empty {
+    padding: 7px 10px;
+    font-size: 0.9rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .separator {

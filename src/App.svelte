@@ -21,11 +21,16 @@
     import { layout, type Layout } from './lib/layout'
     import Logo from './lib/Logo.svelte'
     import RepoPicker from './lib/RepoPicker.svelte'
+    import RepoSwitcher from './lib/RepoSwitcher.svelte'
     import SignIn from './lib/SignIn.svelte'
 
     // Where a personal access token is kept in this browser, when the build has no GitHub App
     // (a copy built without its settings, to try it).
     const tokenKey = 'trama.token'
+
+    // Where the repositories opened lately are kept in this browser, the last first.
+    const recentKey = 'trama.recent'
+    const recentCount = 8
 
     // The token of the user: from the sign-in with GitHub (renewed as it expires), or typed.
     let token = $state<TokenSource>(auth.appConfigured ? auth.accessToken : (localStorage.getItem(tokenKey) ?? ''))
@@ -34,6 +39,7 @@
     let signingIn = $state(false)
 
     let repositories = $state<RepositorySummary[] | null>(null)
+    let recent = $state<string[]>(readRecent())
     let route = $state(readRoute())
 
     let history = $state<RepositoryHistory | null>(null)
@@ -60,6 +66,22 @@
     function readRoute(): string {
         const match = /^#\/([\w.-]+\/[\w.-]+)$/.exec(window.location.hash)
         return match ? match[1] : ''
+    }
+
+    // The repositories opened lately, kept in this browser.
+    function readRecent(): string[] {
+        try {
+            const value: unknown = JSON.parse(localStorage.getItem(recentKey) ?? '[]')
+            return Array.isArray(value) ? value.filter((name) => typeof name === 'string') : []
+        } catch {
+            return []
+        }
+    }
+
+    // Puts a repository first among those opened lately.
+    function remember(nameWithOwner: string) {
+        recent = [nameWithOwner, ...recent.filter((name) => name !== nameWithOwner)].slice(0, recentCount)
+        localStorage.setItem(recentKey, JSON.stringify(recent))
     }
 
     // The owner/name of the repository open, or an empty text.
@@ -133,6 +155,7 @@
         loading = true
         try {
             await opened.start()
+            remember(nameWithOwner)
             refresh(opened)
         } catch (error) {
             repositoryError = error instanceof Error ? error.message : String(error)
@@ -177,7 +200,7 @@
     {#if viewer && route}
         <span class="repository-title">
             <span class="separator" aria-hidden="true">/</span>
-            <a href="https://github.com/{route}" target="_blank" rel="noreferrer">{route}</a>
+            <RepoSwitcher current={route} {recent} {repositories} onpick={pick} />
         </span>
     {/if}
     {#if viewer}
