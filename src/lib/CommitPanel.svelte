@@ -40,8 +40,12 @@
     let historyMore = $state(false)
     let historyLoading = $state(false)
     let fromHistory = $state(false)
+    // The panel itself, to bring it back to its top when another commit is shown.
+    let panel: HTMLElement | undefined
     // The file whose history was shown last, to go back to it.
     let lastHistoryPath = $state('')
+    // Whether the id of the commit was just copied, to say so on its button.
+    let copied = $state(false)
 
     // A new commit picked in the graph starts the panel again.
     $effect(() => {
@@ -50,8 +54,21 @@
         fromHistory = false
     })
 
+    // Copies the whole id of the shown commit, and says so on the button for a moment.
+    async function copyId(commitOid: string) {
+        try {
+            await navigator.clipboard.writeText(commitOid)
+            copied = true
+            setTimeout(() => (copied = false), 1500)
+        } catch {
+            copied = false
+        }
+    }
+
     // Loads a commit and opens the differences of a file of it, if one is given.
     async function showCommit(commitOid: string, focusPath: string | null) {
+        panel?.scrollTo({ top: 0 })
+        copied = false
         shownOid = commitOid
         details = null
         error = ''
@@ -119,10 +136,18 @@
     }
 
     const headline = $derived(details ? details.message.split('\n')[0] : '')
+
+    // The pull request a merge of GitHub names in its message, to open it.
+    const pullRequest = $derived.by(() => {
+        const match = /^Merge pull request #(\d+)/.exec(headline)
+        return match
+            ? { number: Number(match[1]), url: `https://github.com/${owner}/${name}/pull/${match[1]}` }
+            : null
+    })
     const body = $derived(details ? details.message.split('\n').slice(1).join('\n').trim() : '')
 </script>
 
-<aside class="commit-panel" aria-label="The commit picked">
+<aside class="commit-panel" aria-label="The commit picked" bind:this={panel}>
     <div class="panel-bar">
         {#if historyPath}
             <span class="panel-title">History of <code>{historyPath}</code></span>
@@ -133,7 +158,15 @@
         {:else}
             <span class="panel-title">Commit</span>
         {/if}
-        <button type="button" class="close-button" onclick={onclose} aria-label="Close the panel">×</button>
+        <span class="panel-actions">
+            {#if details && !historyPath}
+                {#if pullRequest}
+                    <a class="button" href={pullRequest.url} target="_blank" rel="noreferrer">Open pull request #{pullRequest.number} ↗</a>
+                {/if}
+                <a class="button primary" href={details.url} target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+            {/if}
+            <button type="button" class="close-button" onclick={onclose} aria-label="Close the panel">×</button>
+        </span>
     </div>
 
     {#if error}
@@ -165,14 +198,19 @@
             </p>
         {/if}
         <h2 class="commit-headline">{headline}</h2>
+        <p class="muted commit-meta">
+            {details.author} · {formatDate(details.date)}
+            {#if details.parents.length > 1}· merge of {details.parents.length} parents{/if}
+        </p>
+        <p class="commit-id">
+            <code title="The whole id of the commit">{details.oid}</code>
+            <button type="button" class="secondary" onclick={() => details && copyId(details.oid)}>
+                {copied ? 'Copied' : 'Copy'}
+            </button>
+        </p>
         {#if body}
             <pre class="commit-body">{body}</pre>
         {/if}
-        <p class="muted commit-meta">
-            {details.author} · {formatDate(details.date)} ·
-            <a href={details.url} target="_blank" rel="noreferrer">{details.oid.slice(0, 7)} on GitHub</a>
-            {#if details.parents.length > 1}· merge of {details.parents.length} parents{/if}
-        </p>
         <h3 class="files-title">
             {details.files.length} {details.files.length === 1 ? 'file' : 'files'} changed
             <span class="added">+{details.files.reduce((sum, file) => sum + file.additions, 0)}</span>
