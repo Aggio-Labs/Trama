@@ -34,6 +34,7 @@
     --text-muted: #5f6b80;
     --error: #b0161d;
     --row-hover: rgb(11 63 168 / 8%);
+    --row-selected: rgb(11 63 168 / 16%);
     --label-text: #fff;
     --bar: #0a1f4f;
     --bar-text: #fff;
@@ -41,6 +42,12 @@
     --mark: #0b3fa8;
     --focus: 0 0 0 3px rgb(11 63 168 / 30%);
     --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 4px 16px rgb(16 24 40 / 6%);
+    --diff-added: #e6f4ea;
+    --diff-removed: #fdecea;
+    --diff-hunk: #eef2fb;
+    --added: #2b8a3e;
+    --removed: #c4161c;
+    --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
     --lane-0: #0b3fa8;
     --lane-1: #d9480f;
     --lane-2: #2b8a3e;
@@ -532,6 +539,230 @@ button.link:hover {
     border-top: 1px solid var(--border);
 }
 
+/* The view of a repository: the graph, and the panel of the commit picked beside it */
+.repository-view {
+    display: grid;
+    grid-template-columns: 1fr;
+    height: 100%;
+}
+
+.repository-view.with-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 45%);
+}
+
+.graph-pane {
+    min-width: 0;
+    height: 100%;
+}
+
+/* The panel of a commit: its message, its files and their differences, the history of a file */
+.commit-panel {
+    height: 100%;
+    padding: 0 16px 16px;
+    overflow-y: auto;
+    background: var(--background);
+    border-left: 1px solid var(--border);
+}
+
+.panel-bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    background: var(--background);
+}
+
+.panel-title {
+    font-weight: 600;
+}
+
+.close-button {
+    padding: 0 8px;
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+    background: none;
+}
+
+.link-button {
+    padding: 0;
+    color: var(--link);
+    text-align: left;
+    background: none;
+}
+
+.secondary {
+    color: var(--text);
+    background: var(--surface);
+}
+
+.commit-headline {
+    margin: 8px 0;
+    font-size: 1.15rem;
+}
+
+.commit-body {
+    margin: 0 0 8px;
+    font-family: inherit;
+    white-space: pre-wrap;
+}
+
+.commit-meta {
+    margin-top: 0;
+    font-size: 0.9rem;
+}
+
+.files-title {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0 8px;
+    font-size: 1rem;
+}
+
+.added {
+    color: var(--added);
+}
+
+.removed {
+    color: var(--removed);
+}
+
+.file-list,
+.history-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.file {
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.file-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-right: 10px;
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.file-toggle {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    color: var(--text);
+    text-align: left;
+    background: none;
+}
+
+.file-arrow {
+    width: 1em;
+    color: var(--text-muted);
+}
+
+.file-path {
+    flex: 1;
+    overflow: hidden;
+    font-family: var(--mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.status-added {
+    color: var(--added);
+}
+
+.status-removed {
+    color: var(--removed);
+}
+
+.history-item {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    color: var(--text);
+    text-align: left;
+    background: var(--surface);
+}
+
+.history-item:hover {
+    background: var(--row-hover);
+}
+
+.history-headline {
+    display: block;
+}
+
+/* The differences of a file */
+.diff-scroller {
+    overflow-x: auto;
+}
+
+.diff {
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    border-collapse: collapse;
+}
+
+.diff td {
+    padding: 0 6px;
+    vertical-align: top;
+}
+
+.diff-number {
+    width: 1%;
+    color: var(--text-muted);
+    text-align: right;
+    user-select: none;
+}
+
+.diff-sign {
+    width: 1%;
+    user-select: none;
+}
+
+.diff-text {
+    white-space: pre;
+}
+
+.diff-added {
+    background: var(--diff-added);
+}
+
+.diff-removed {
+    background: var(--diff-removed);
+}
+
+.diff-hunk {
+    color: var(--text-muted);
+    background: var(--diff-hunk);
+}
+
+.diff-note {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.diff-empty {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
 /* The dark mode */
 @media (prefers-color-scheme: dark) {
     :root {
@@ -550,6 +781,12 @@ button.link:hover {
         --mark: #8fb0ff;
         --focus: 0 0 0 3px rgb(143 176 255 / 35%);
         --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+        --row-selected: rgb(111 149 255 / 22%);
+        --diff-added: #12301d;
+        --diff-removed: #3a1619;
+        --diff-hunk: #1c2438;
+        --added: #51cf66;
+        --removed: #ff6a6f;
         --lane-0: #6f95ff;
         --lane-1: #ff8a4c;
         --lane-2: #51cf66;

@@ -51,6 +51,31 @@ export async function query<T>(source: TokenSource, text: string, variables: Rec
     return body.data as T
 }
 
+/** Reads a path of the REST API of GitHub with the token of the user, and returns its JSON. */
+export async function rest<T>(source: TokenSource, path: string): Promise<T> {
+    const token = typeof source === 'string' ? source : await source()
+    let response: Response
+    try {
+        response = await fetch(`https://api.github.com${path}`, {
+            headers: {
+                Authorization: `bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+            },
+        })
+    } catch {
+        throw new GitHubError('GitHub cannot be reached. Check the connection and try again.')
+    }
+    if (response.status === 401) {
+        throw new GitHubError('GitHub refused the sign-in. Sign in again.', true)
+    }
+    if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as { message?: string } | null
+        throw new GitHubError(`GitHub answered with the error ${response.status}${body?.message ? `: ${body.message}` : ''}.`)
+    }
+    return (await response.json()) as T
+}
+
 /** The person signed in. */
 export interface Viewer {
     login: string

@@ -14,9 +14,9 @@ repeated here.
   merges or changes anything. The permissions it asks of GitHub stay minimal.
   *Why: a viewer that cannot change a repository can be trusted with any of
   them.*
-- **The first version**: sign in, pick a repository, see the graph of its
-  commits with its branches. Later: the history of a file, the differences
-  between versions.
+- **What it shows**: the graph of the commits of a repository with its
+  branches; a commit picked opens its files and their differences, and the
+  history of each file.
 
 ## The Code
 
@@ -30,6 +30,9 @@ repeated here.
   *Why: a large repository has hundreds of thousands of commits.* The default
   branch is paged to its first commit; each other branch until it reaches a
   commit already loaded.
+- **The details of a commit from the REST API** (its files and their
+  differences), the history of a file from the GraphQL API. *Why: the GraphQL
+  API of GitHub gives no differences.*
 - **The styles in `src/app.css`**, never in a `<style>` of a component, so
   Stylelint checks them all; the graph reads its colours there, as custom
   properties, so it follows the dark mode.

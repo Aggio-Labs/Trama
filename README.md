@@ -35,8 +35,10 @@ of a repository grew and joined, without installing anything.
 1. Open <https://aggio-labs.github.io/Trama/> and choose **Sign in with
    GitHub**.
 2. Pick a repository in the list, or type a part of its name to find it.
-3. Scroll down the graph to go back in time; click a commit to open it on
-   GitHub.
+3. Scroll down the graph to go back in time. The branches and tags are at
+   the left, joined to their commits.
+4. Click a commit to see the files it changed and their differences; the
+   *History* button of a file lists the commits that changed it.
 
 To see a private repository, install Trama on its owner (your account or an
 organization) when GitHub asks, or later from the link under the list of

@@ -1,13 +1,13 @@
 <!--
     GraphView.svelte: the graph of the commits, drawn on a canvas. Only the rows on the screen are
     drawn, so the graph keeps up with thousands of commits; near the end of the rows loaded, it asks
-    for more (onneedmore). A click on a row opens its commit on GitHub.
+    for more (onneedmore). A click on a row picks its commit (onselect).
 
     Copyright (C) 2026 Samuel
     Licensed under the GNU General Public License v3.0 (see LICENSE).
 -->
 <script lang="ts">
-    import type { Branch } from './history'
+    import type { Branch, Commit } from './history'
     import type { Layout, Row } from './layout'
 
     interface Props {
@@ -23,9 +23,13 @@
         loading: boolean
         /** Called when the graph scrolls near the end of the rows loaded. */
         onneedmore: () => void
+        /** The oid of the commit picked, or an empty text. */
+        selected: string
+        /** Called with the commit clicked. */
+        onselect: (commit: Commit) => void
     }
 
-    let { graph, branches, defaultBranch, hasMore, loading, onneedmore }: Props = $props()
+    let { graph, branches, defaultBranch, hasMore, loading, onneedmore, selected, onselect }: Props = $props()
 
     // The sizes of the graph, in CSS pixels.
     const rowHeight = 28
@@ -60,7 +64,7 @@
     // Redraws whenever what is shown changes.
     $effect(() => {
         void fontsReady
-        draw(graph.rows, scrollTop, viewWidth, viewHeight, hovered, labels)
+        draw(graph.rows, scrollTop, viewWidth, viewHeight, hovered, labels, selected)
     })
 
     // Asks for more commits when the end of the rows comes near the bottom of the screen.
@@ -72,7 +76,15 @@
     })
 
     // Reads the colours of app.css, so the graph follows the light and the dark mode.
-    function palette(): { lanes: string[]; text: string; muted: string; hover: string; label: string; head: string } {
+    function palette(): {
+        lanes: string[]
+        text: string
+        muted: string
+        hover: string
+        selected: string
+        label: string
+        head: string
+    } {
         const style = getComputedStyle(canvas)
         const value = (name: string) => style.getPropertyValue(name).trim()
         return {
@@ -80,13 +92,22 @@
             text: value('--text'),
             muted: value('--text-muted'),
             hover: value('--row-hover'),
+            selected: value('--row-selected'),
             label: value('--label-text'),
             head: value('--accent'),
         }
     }
 
     // Draws the rows on the screen, and the lines between them.
-    function draw(rows: Row[], top: number, width: number, height: number, hover: number, names: Map<string, string[]>) {
+    function draw(
+        rows: Row[],
+        top: number,
+        width: number,
+        height: number,
+        hover: number,
+        names: Map<string, string[]>,
+        picked: string,
+    ) {
         if (!canvas || width === 0 || height === 0) {
             return
         }
@@ -110,6 +131,12 @@
         const first = Math.max(0, Math.floor(top / rowHeight) - 1)
         const last = Math.min(rows.length - 1, Math.ceil((top + height) / rowHeight))
 
+        for (let index = first; index <= last; index++) {
+            if (picked && rows[index].commit.oid === picked) {
+                context.fillStyle = colors.selected
+                context.fillRect(0, index * rowHeight - top, width, rowHeight)
+            }
+        }
         if (hover >= first && hover <= last) {
             context.fillStyle = colors.hover
             context.fillRect(0, hover * rowHeight - top, width, rowHeight)
@@ -207,11 +234,11 @@
         return index >= 0 && index < graph.rows.length ? index : -1
     }
 
-    // Opens the commit of the row clicked on GitHub.
-    function open(event: MouseEvent) {
+    // Picks the commit of the row clicked.
+    function pick(event: MouseEvent) {
         const index = rowAt(event)
         if (index !== -1) {
-            window.open(graph.rows[index].commit.url, '_blank', 'noopener')
+            onselect(graph.rows[index].commit)
         }
     }
 </script>
@@ -224,7 +251,7 @@
     onscroll={() => (scrollTop = scroller.scrollTop)}
     onmousemove={(event) => (hovered = rowAt(event))}
     onmouseleave={() => (hovered = -1)}
-    onclick={open}
+    onclick={pick}
     role="presentation"
 >
     <canvas
