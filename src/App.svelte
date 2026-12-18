@@ -19,6 +19,7 @@
     import GraphView from './lib/GraphView.svelte'
     import { RepositoryHistory } from './lib/history'
     import { layout, type Layout } from './lib/layout'
+    import Logo from './lib/Logo.svelte'
     import RepoPicker from './lib/RepoPicker.svelte'
     import SignIn from './lib/SignIn.svelte'
 
@@ -172,16 +173,17 @@
 </script>
 
 <header class="top-bar">
-    <a class="brand" href="#/">Trama</a>
+    <a class="brand" href="#/"><Logo size={22} />Trama</a>
     {#if viewer && route}
         <span class="repository-title">
+            <span class="separator" aria-hidden="true">/</span>
             <a href="https://github.com/{route}" target="_blank" rel="noreferrer">{route}</a>
         </span>
     {/if}
     {#if viewer}
         <span class="viewer">
-            <img src={viewer.avatarUrl} alt="" width="22" height="22">
-            {viewer.login}
+            <img src={viewer.avatarUrl} alt="" width="24" height="24">
+            <span class="viewer-login">{viewer.login}</span>
             <button type="button" class="link" onclick={signOut}>Sign out</button>
         </span>
     {/if}
