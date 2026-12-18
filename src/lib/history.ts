@@ -5,7 +5,7 @@
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
-import { GitHubError, query } from './github'
+import { GitHubError, query, type TokenSource } from './github'
 
 /** A commit, with what the graph shows of it. */
 export interface Commit {
@@ -71,14 +71,14 @@ export class RepositoryHistory {
     /** Every commit loaded, by its oid. */
     readonly commits = new Map<string, Commit>()
 
-    private readonly token: string
+    private readonly token: TokenSource
     private tips: Tip[] = []
     // The date of the oldest commit of the default branch loaded: other branches are not paged
     // deeper than it, so the graph has no hole between them.
     private frontier = ''
 
     /** Makes the history of the repository owner/name, read with the token of the user. */
-    constructor(token: string, owner: string, name: string) {
+    constructor(token: TokenSource, owner: string, name: string) {
         this.token = token
         this.owner = owner
         this.name = name
@@ -110,7 +110,7 @@ export class RepositoryHistory {
             { owner: this.owner, name: this.name },
         )
         if (!data.repository) {
-            throw new GitHubError(`The repository ${this.owner}/${this.name} cannot be found, or the token cannot read it.`)
+            throw new GitHubError(`The repository ${this.owner}/${this.name} cannot be found, or Trama cannot read it. For a private repository, install Trama on its owner.`)
         }
         const repository = data.repository
         this.defaultBranch = repository.defaultBranchRef?.name ?? ''

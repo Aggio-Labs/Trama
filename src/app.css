@@ -24,6 +24,7 @@
 :root {
     --accent: #0b3fa8;
     --accent-pale: #c9d4ee;
+    --link: #0b3fa8;
     --background: #fff;
     --surface: #f4f6fb;
     --border: #dde3f0;
@@ -61,7 +62,7 @@ body {
 }
 
 a {
-    color: var(--accent);
+    color: var(--link);
 }
 
 h1 {
@@ -264,6 +265,7 @@ button.link {
 @media (prefers-color-scheme: dark) {
     :root {
         --accent-pale: #c9d4ee;
+        --link: #8fb0ff;
         --background: #12151c;
         --surface: #1c2130;
         --border: #2c3346;

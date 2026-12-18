@@ -1,0 +1,36 @@
+# Worker: deploys the token exchange of Trama (worker/) on Cloudflare on each push to main that
+# changes it, or by hand. It needs the secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and
+# TRAMA_CLIENT_SECRET, and the variable TRAMA_CLIENT_ID, of the repository (see worker/README.md).
+#
+# Copyright (C) 2026 Samuel
+# Licensed under the GNU General Public License v3.0 (see LICENSE).
+name: Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+      - '.github/workflows/worker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cloudflare/wrangler-action@v4
+        env:
+          CLIENT_ID: ${{ vars.TRAMA_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.TRAMA_CLIENT_SECRET }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          vars: |
+            CLIENT_ID
+          secrets: |
+            CLIENT_SECRET

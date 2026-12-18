@@ -1,0 +1,13 @@
+# wrangler.toml: the settings of the Worker that trades the codes of GitHub for tokens (src/index.ts).
+# The client secret is not here: it is a secret of the Worker (npx wrangler secret put
+# CLIENT_SECRET), or of the repository for the workflow .github/workflows/worker.yml.
+name = "trama-auth"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# The pages allowed to call the Worker: Trama on GitHub Pages, and Vite while it is written.
+ALLOWED_ORIGINS = "https://aggio-labs.github.io,http://localhost:5173"
+# The Client ID of the GitHub App is not a secret; it is set by the workflow, or here by hand.
+CLIENT_ID = ""

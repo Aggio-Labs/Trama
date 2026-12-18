@@ -19,11 +19,15 @@ export class GitHubError extends Error {
     }
 }
 
+/** A token, or a function that gives one (renewed when it expires). */
+export type TokenSource = string | (() => Promise<string>)
+
 /**
  * Sends a GraphQL query to GitHub with the token of the user and returns its data.
  * Throws a GitHubError when the request fails or GitHub answers with errors.
  */
-export async function query<T>(token: string, text: string, variables: Record<string, unknown> = {}): Promise<T> {
+export async function query<T>(source: TokenSource, text: string, variables: Record<string, unknown> = {}): Promise<T> {
+    const token = typeof source === 'string' ? source : await source()
     let response: Response
     try {
         response = await fetch(endpoint, {
@@ -35,7 +39,7 @@ export async function query<T>(token: string, text: string, variables: Record<st
         throw new GitHubError('GitHub cannot be reached. Check the connection and try again.')
     }
     if (response.status === 401) {
-        throw new GitHubError('GitHub refused the token. Sign in again with a valid token.', true)
+        throw new GitHubError('GitHub refused the sign-in. Sign in again.', true)
     }
     const body = (await response.json().catch(() => null)) as { data?: T; errors?: { message: string }[] } | null
     if (!response.ok || !body) {
@@ -54,7 +58,7 @@ export interface Viewer {
 }
 
 /** Returns the person the token belongs to: the check that the token works. */
-export async function fetchViewer(token: string): Promise<Viewer> {
+export async function fetchViewer(token: TokenSource): Promise<Viewer> {
     const data = await query<{ viewer: Viewer }>(token, 'query { viewer { login avatarUrl } }')
     return data.viewer
 }
@@ -68,7 +72,7 @@ export interface RepositorySummary {
 }
 
 /** Returns the repositories of the user and of their organizations, the last pushed first. */
-export async function fetchRepositories(token: string): Promise<RepositorySummary[]> {
+export async function fetchRepositories(token: TokenSource): Promise<RepositorySummary[]> {
     const data = await query<{ viewer: { repositories: { nodes: RepositorySummary[] } } }>(
         token,
         `query {

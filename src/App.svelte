@@ -7,17 +7,27 @@
 -->
 <script lang="ts">
     import { onMount } from 'svelte'
-    import { fetchRepositories, fetchViewer, GitHubError, type RepositorySummary, type Viewer } from './lib/github'
+    import * as auth from './lib/auth'
+    import {
+        fetchRepositories,
+        fetchViewer,
+        GitHubError,
+        type RepositorySummary,
+        type TokenSource,
+        type Viewer,
+    } from './lib/github'
     import GraphView from './lib/GraphView.svelte'
     import { RepositoryHistory } from './lib/history'
     import { layout, type Layout } from './lib/layout'
     import RepoPicker from './lib/RepoPicker.svelte'
     import SignIn from './lib/SignIn.svelte'
 
-    // Where the token is kept in this browser.
+    // Where a personal access token is kept in this browser, when the build has no GitHub App
+    // (a copy built without its settings, to try it).
     const tokenKey = 'trama.token'
 
-    let token = $state(localStorage.getItem(tokenKey) ?? '')
+    // The token of the user: from the sign-in with GitHub (renewed as it expires), or typed.
+    let token = $state<TokenSource>(auth.appConfigured ? auth.accessToken : (localStorage.getItem(tokenKey) ?? ''))
     let viewer = $state<Viewer | null>(null)
     let signInError = $state('')
     let signingIn = $state(false)
@@ -34,9 +44,7 @@
     onMount(() => {
         const onHash = () => (route = readRoute())
         window.addEventListener('hashchange', onHash)
-        if (token) {
-            void signIn(token)
-        }
+        void resume()
         return () => window.removeEventListener('hashchange', onHash)
     })
 
@@ -58,14 +66,40 @@
         return history ? `${history.owner}/${history.name}` : ''
     }
 
+    // Signs the user in again when they come back: from GitHub with a code, or with tokens kept.
+    async function resume() {
+        if (!auth.appConfigured) {
+            if (typeof token === 'string' && token) {
+                await signIn(token)
+            }
+            return
+        }
+        try {
+            signingIn = true
+            if (await auth.finishSignIn()) {
+                // The address of the page before the sign-in is back, without a hashchange.
+                route = readRoute()
+            }
+        } catch (error) {
+            signInError = error instanceof Error ? error.message : String(error)
+        } finally {
+            signingIn = false
+        }
+        if (auth.hasSession()) {
+            await signIn(auth.accessToken)
+        }
+    }
+
     // Checks the token with GitHub, keeps it, then loads the repositories of the user.
-    async function signIn(candidate: string) {
+    async function signIn(candidate: TokenSource) {
         signingIn = true
         signInError = ''
         try {
             viewer = await fetchViewer(candidate)
             token = candidate
-            localStorage.setItem(tokenKey, candidate)
+            if (typeof candidate === 'string') {
+                localStorage.setItem(tokenKey, candidate)
+            }
             repositories = await fetchRepositories(candidate)
         } catch (error) {
             signInError = error instanceof Error ? error.message : String(error)
@@ -80,7 +114,8 @@
     // Forgets the token and everything loaded with it.
     function signOut() {
         localStorage.removeItem(tokenKey)
-        token = ''
+        auth.signOut()
+        token = auth.appConfigured ? auth.accessToken : ''
         viewer = null
         repositories = null
         history = null
@@ -154,13 +189,13 @@
 
 <main class="content">
     {#if !viewer}
-        {#if token && signingIn}
+        {#if signingIn}
             <p class="muted centered">Signing in…</p>
         {:else}
-            <SignIn onsignin={signIn} error={signInError} busy={signingIn} />
+            <SignIn onsignin={signIn} onstart={auth.startSignIn} error={signInError} busy={signingIn} />
         {/if}
     {:else if !route}
-        <RepoPicker {repositories} onpick={pick} />
+        <RepoPicker {repositories} onpick={pick} installUrl={auth.installUrl} />
     {:else if repositoryError}
         <section class="panel">
             <p class="error" role="alert">{repositoryError}</p>

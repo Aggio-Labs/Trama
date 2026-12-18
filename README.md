@@ -8,10 +8,9 @@ Trama is an open-source project of Aggio Labs, under the GNU GPL v3.
 
 ## Use It
 
-Open <https://aggio-labs.github.io/Trama/>, sign in, and pick a repository. Until
-the sign-in with a GitHub account is in place, Trama asks for a [fine-grained
-personal access token](https://github.com/settings/personal-access-tokens/new),
-read only; it stays in the browser and is sent to GitHub only.
+Open <https://aggio-labs.github.io/Trama/>, sign in with GitHub, and pick a
+repository. Trama asks GitHub to read the repositories only. To see a private
+repository, install Trama on its owner when GitHub asks.
 
 ## Build It
 
@@ -31,6 +30,7 @@ npm run build    # builds the app in dist
 | `AGENTS.md` | What an AI model reads first in this repository |
 | `src` | The code of the app: `App.svelte`, and in `lib` the client of GitHub, the loading of the history, the layout and the drawing of the graph |
 | `public` | The files served as they are: the icon and the font |
+| `worker` | The server of the sign-in with GitHub, and how to set it up |
 | `Conventions` | The rules of this repository |
 | `.github/workflows` | The checks of Aggio Labs and the publication on GitHub Pages |
 | `.github/linters` | The copies of the settings of HTML and CSS of Aggio Labs |
