@@ -16,6 +16,7 @@
         type TokenSource,
         type Viewer,
     } from './lib/github'
+    import CommitPanel from './lib/CommitPanel.svelte'
     import GraphView from './lib/GraphView.svelte'
     import { RepositoryHistory } from './lib/history'
     import { layout, type Layout } from './lib/layout'
@@ -40,6 +41,7 @@
     let loading = $state(false)
     let hasMore = $state(false)
     let repositoryError = $state('')
+    let selected = $state('')
 
     onMount(() => {
         const onHash = () => (route = readRoute())
@@ -129,6 +131,7 @@
         history = opened
         graph = { rows: [], width: 0 }
         repositoryError = ''
+        selected = ''
         loading = true
         try {
             await opened.start()
@@ -202,14 +205,29 @@
             <p><a href="#/">Pick another repository</a></p>
         </section>
     {:else if history && graph.rows.length > 0}
-        <GraphView
-            {graph}
-            branches={history.branches}
-            defaultBranch={history.defaultBranch}
-            {hasMore}
-            {loading}
-            onneedmore={loadMore}
-        />
+        <div class="repository-view" class:with-panel={selected !== ''}>
+            <div class="graph-pane">
+                <GraphView
+                    {graph}
+                    branches={history.branches}
+                    defaultBranch={history.defaultBranch}
+                    {hasMore}
+                    {loading}
+                    onneedmore={loadMore}
+                    {selected}
+                    onselect={(commit) => (selected = commit.oid)}
+                />
+            </div>
+            {#if selected}
+                <CommitPanel
+                    {token}
+                    owner={history.owner}
+                    name={history.name}
+                    oid={selected}
+                    onclose={() => (selected = '')}
+                />
+            {/if}
+        </div>
     {:else}
         <p class="muted centered">Loading the commits of {route}…</p>
     {/if}
