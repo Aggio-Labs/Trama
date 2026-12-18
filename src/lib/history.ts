@@ -6,6 +6,7 @@
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
 import { GitHubError, query, type TokenSource } from './github'
+import { t } from './i18n.svelte'
 
 /** A commit, with what the graph shows of it. */
 export interface Commit {
@@ -122,7 +123,7 @@ export class RepositoryHistory {
             { owner: this.owner, name: this.name },
         )
         if (!data.repository) {
-            throw new GitHubError(`The repository ${this.owner}/${this.name} cannot be found, or Trama cannot read it. For a private repository, install Trama on its owner.`)
+            throw new GitHubError(t('error.repositoryNotFound', { name: `${this.owner}/${this.name}` }))
         }
         const repository = data.repository
         this.defaultBranch = repository.defaultBranchRef?.name ?? ''

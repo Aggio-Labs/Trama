@@ -4,6 +4,8 @@
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
+import { t } from './i18n.svelte'
+
 const endpoint = 'https://api.github.com/graphql'
 
 /** An error of the API of GitHub, with a message to show to the user. */
@@ -36,14 +38,14 @@ export async function query<T>(source: TokenSource, text: string, variables: Rec
             body: JSON.stringify({ query: text, variables }),
         })
     } catch {
-        throw new GitHubError('GitHub cannot be reached. Check the connection and try again.')
+        throw new GitHubError(t('error.githubUnreachable'))
     }
     if (response.status === 401) {
-        throw new GitHubError('GitHub refused the sign-in. Sign in again.', true)
+        throw new GitHubError(t('error.tokenRefused'), true)
     }
     const body = (await response.json().catch(() => null)) as { data?: T; errors?: { message: string }[] } | null
     if (!response.ok || !body) {
-        throw new GitHubError(`GitHub answered with the error ${response.status}.`)
+        throw new GitHubError(t('error.githubStatus', { status: String(response.status) }))
     }
     if (body.errors?.length) {
         throw new GitHubError(body.errors.map((error) => error.message).join(' '))
@@ -64,14 +66,19 @@ export async function rest<T>(source: TokenSource, path: string): Promise<T> {
             },
         })
     } catch {
-        throw new GitHubError('GitHub cannot be reached. Check the connection and try again.')
+        throw new GitHubError(t('error.githubUnreachable'))
     }
     if (response.status === 401) {
-        throw new GitHubError('GitHub refused the sign-in. Sign in again.', true)
+        throw new GitHubError(t('error.tokenRefused'), true)
     }
     if (!response.ok) {
         const body = (await response.json().catch(() => null)) as { message?: string } | null
-        throw new GitHubError(`GitHub answered with the error ${response.status}${body?.message ? `: ${body.message}` : ''}.`)
+        const status = String(response.status)
+        throw new GitHubError(
+            body?.message
+                ? t('error.githubStatusMessage', { status, message: body.message })
+                : t('error.githubStatus', { status }),
+        )
     }
     return (await response.json()) as T
 }
