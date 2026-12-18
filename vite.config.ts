@@ -11,4 +11,9 @@ export default defineConfig({
     // Relative paths, so the build runs under https://aggio-labs.github.io/Trama/ as anywhere else.
     base: './',
     plugins: [svelte()],
+    build: {
+        // Transformers.js (the translator for the browsers that have none) is a chunk of its own,
+        // loaded only at the first translation; it is larger than the default limit.
+        chunkSizeWarningLimit: 600,
+    },
 })
