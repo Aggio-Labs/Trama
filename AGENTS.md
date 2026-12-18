@@ -19,6 +19,11 @@ It only reads: it never creates a branch, merges or changes anything.
 
 - `npm run check` after changing a TypeScript or Svelte file.
 - `npm run build` before each commit that changes the app.
+- `npx html-validate@latest -c .github/linters/.htmlvalidate.json --ext
+  htm,html index.html` after changing `index.html`.
+- `stylelint --config .github/linters/.stylelintrc.json --config-basedir
+  "$(npm root -g)" "src/**/*.css"` after changing a style sheet (see CSS in the
+  conventions of Aggio Labs for its install).
 - `npx markdownlint-cli2@latest "**/*.md" "#node_modules"` after changing a
   Markdown file.
 

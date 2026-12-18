@@ -173,3 +173,11 @@ dotnet_diagnostic.SA1402.severity = none
 # TypeScript and Svelte: wrapped at 120 like the rest of the code (conventions/Files.md).
 [*.{ts,svelte}]
 max_line_length = 120
+
+# The licence of the font Space Grotesk, a third-party file kept as it comes.
+[public/fonts/**]
+charset = unset
+indent_style = unset
+indent_size = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset

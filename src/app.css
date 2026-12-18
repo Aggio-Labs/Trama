@@ -1,0 +1,287 @@
+/*
+ * app.css: the style of Trama, for every part of the app; the graph reads its colours here too.
+ *
+ * Copyright (C) 2026 Samuel
+ * Licensed under the GNU General Public License v3.0 (see LICENSE).
+ */
+
+/* The font of Aggio Labs, Space Grotesk (SIL Open Font License, public/fonts/OFL.txt) */
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 400;
+    src: url("/fonts/SpaceGrotesk-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 600;
+    src: url("/fonts/SpaceGrotesk-SemiBold.ttf") format("truetype");
+    font-display: swap;
+}
+
+/* The colours and the sizes, light by default */
+:root {
+    --accent: #0b3fa8;
+    --accent-pale: #c9d4ee;
+    --background: #fff;
+    --surface: #f4f6fb;
+    --border: #dde3f0;
+    --text: #1a1f2b;
+    --text-muted: #5f6b80;
+    --error: #b0161d;
+    --row-hover: rgb(11 63 168 / 8%);
+    --label-text: #fff;
+    --lane-0: #0b3fa8;
+    --lane-1: #d9480f;
+    --lane-2: #2b8a3e;
+    --lane-3: #ae3ec9;
+    --lane-4: #c4161c;
+    --lane-5: #0c8599;
+    --lane-6: #e67700;
+    --lane-7: #5f3dc4;
+    --radius: 6px;
+    --bar-height: 48px;
+
+    color-scheme: light dark;
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--background);
+}
+
+/* The elements */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+a {
+    color: var(--accent);
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+}
+
+input,
+button {
+    font: inherit;
+}
+
+input {
+    padding: 8px 10px;
+    color: var(--text);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+button {
+    padding: 8px 14px;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* The bar at the top: the name of the app, the repository open, the user */
+.top-bar {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    height: var(--bar-height);
+    padding: 0 16px;
+    color: #fff;
+    background: var(--accent);
+}
+
+.top-bar a {
+    color: #fff;
+}
+
+.brand {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.repository-title {
+    color: var(--accent-pale);
+}
+
+.viewer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.viewer img {
+    border-radius: 50%;
+}
+
+button.link {
+    padding: 0;
+    color: var(--accent-pale);
+    text-decoration: underline;
+    background: none;
+}
+
+/* The content under the bar */
+.content {
+    height: calc(100vh - var(--bar-height));
+}
+
+.panel {
+    max-width: 640px;
+    margin: 48px auto;
+    padding: 0 16px;
+}
+
+.lead {
+    color: var(--text-muted);
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.centered {
+    padding-top: 48px;
+    text-align: center;
+}
+
+.error {
+    color: var(--error);
+}
+
+/* The sign-in and the choice of a repository */
+.sign-in,
+.pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 24px 0 8px;
+}
+
+.sign-in label,
+.pick label {
+    width: 100%;
+    font-weight: 600;
+}
+
+.sign-in input,
+.pick input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.help {
+    margin-top: 24px;
+    padding: 4px 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.repositories {
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.repository {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 8px 12px;
+    color: var(--text);
+    text-align: left;
+    background: var(--surface);
+}
+
+.repository:hover {
+    background: var(--row-hover);
+}
+
+.repository-name {
+    font-weight: 600;
+}
+
+.repository-description {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.badge {
+    margin-left: 8px;
+    padding: 0 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* The graph: a canvas that stays on the screen while its spacer scrolls */
+.graph-scroller {
+    position: relative;
+    height: calc(100% - 32px);
+    overflow-y: auto;
+    cursor: pointer;
+}
+
+.graph-canvas {
+    position: sticky;
+    top: 0;
+    display: block;
+}
+
+.graph-status {
+    height: 32px;
+    margin: 0;
+    padding: 0 16px;
+    font-size: 0.85rem;
+    line-height: 32px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+}
+
+/* The dark mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --accent-pale: #c9d4ee;
+        --background: #12151c;
+        --surface: #1c2130;
+        --border: #2c3346;
+        --text: #e6e9f0;
+        --text-muted: #9aa3b5;
+        --error: #ff6a6f;
+        --row-hover: rgb(201 212 238 / 8%);
+        --lane-0: #6f95ff;
+        --lane-1: #ff8a4c;
+        --lane-2: #51cf66;
+        --lane-3: #da77f2;
+        --lane-4: #ff6a6f;
+        --lane-5: #3bc9db;
+        --lane-6: #ffc046;
+        --lane-7: #9775fa;
+    }
+
+    .top-bar {
+        background: #0b2a6e;
+    }
+}
