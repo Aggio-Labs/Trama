@@ -10,7 +10,8 @@
     import DiffView from './DiffView.svelte'
     import type { TokenSource } from './github'
     import type { Commit } from './history'
-    import { formatDate as formatIn, t } from './i18n.svelte'
+    import { formatDate as formatIn, language, t } from './i18n.svelte'
+    import { languageName, translateMessage, translationSupported } from './translate'
 
     interface Props {
         /** The token of the user. */
@@ -44,6 +45,12 @@
     // The file whose history was shown last, to go back to it.
     let lastHistoryPath = $state('')
 
+    // The message translated by the browser, or null for the original; and how the translation goes.
+    let translated = $state<string | null>(null)
+    let translating = $state(false)
+    let downloaded = $state<number | null>(null)
+    let translationNote = $state('')
+
     // A new commit picked in the graph starts the panel again.
     $effect(() => {
         showCommit(oid, null)
@@ -54,6 +61,8 @@
     // Loads a commit and opens the differences of a file of it, if one is given.
     async function showCommit(commitOid: string, focusPath: string | null) {
         shownOid = commitOid
+        translated = null
+        translationNote = ''
         details = null
         error = ''
         try {
@@ -119,8 +128,48 @@
         return formatIn(date, true)
     }
 
-    const headline = $derived(details ? details.message.split('\n')[0] : '')
-    const body = $derived(details ? details.message.split('\n').slice(1).join('\n').trim() : '')
+    // Translates the message of the commit shown into the language of Trama, or shows the original.
+    async function toggleTranslation() {
+        if (translated !== null) {
+            translated = null
+            translationNote = ''
+            return
+        }
+        if (!details) {
+            return
+        }
+        const commitOid = shownOid
+        const target = language()
+        translating = true
+        downloaded = null
+        translationNote = ''
+        try {
+            const result = await translateMessage(details.message, target, (loaded) => (downloaded = loaded))
+            if (shownOid !== commitOid) {
+                return
+            }
+            if ('text' in result) {
+                translated = result.text
+                translationNote = t('translate.done', { language: languageName(result.from, target) })
+            } else if (result.problem === 'same') {
+                translationNote = t('translate.same', { language: languageName(result.from, target) })
+            } else if (result.problem === 'unknown') {
+                translationNote = t('translate.unknown')
+            } else {
+                translationNote = t('translate.unavailable', { language: languageName(target, target) })
+            }
+        } catch {
+            translationNote = t('translate.unavailable', { language: languageName(target, target) })
+        } finally {
+            translating = false
+            downloaded = null
+        }
+    }
+
+    // The message shown: translated, or as it was written.
+    const message = $derived(translated ?? details?.message ?? '')
+    const headline = $derived(message.split('\n')[0])
+    const body = $derived(message.split('\n').slice(1).join('\n').trim())
 </script>
 
 <aside class="commit-panel" aria-label={t('panel.label')}>
@@ -174,6 +223,22 @@
             <a href={details.url} target="_blank" rel="noreferrer">{t('panel.onGitHub', { oid: details.oid.slice(0, 7) })}</a>
             {#if details.parents.length > 1}· {t('panel.merge', { count: details.parents.length })}{/if}
         </p>
+        {#if translationSupported}
+            <p class="commit-translation">
+                <button type="button" class="link-button" onclick={toggleTranslation} disabled={translating}>
+                    {translated !== null ? t('translate.original') : t('translate.button')}
+                </button>
+                {#if translating}
+                    <span class="muted">
+                        {downloaded !== null && downloaded < 1
+                            ? t('translate.downloading', { percent: Math.round(downloaded * 100) })
+                            : t('translate.working')}
+                    </span>
+                {:else if translationNote}
+                    <span class="muted">{translationNote}</span>
+                {/if}
+            </p>
+        {/if}
         <h3 class="files-title">
             {t('panel.filesChanged', { count: details.files.length })}
             <span class="added">+{details.files.reduce((sum, file) => sum + file.additions, 0)}</span>

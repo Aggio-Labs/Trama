@@ -652,6 +652,15 @@ button.link:hover {
     font-size: 0.9rem;
 }
 
+.commit-translation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+}
+
 .files-title {
     display: flex;
     gap: 8px;
