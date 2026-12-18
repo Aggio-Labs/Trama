@@ -92,7 +92,8 @@ export const en = {
     'panel.loadingCommit': 'Loading the commit…',
     'translate.button': 'Translate',
     'translate.title': 'Show the messages of the commits in the language of Trama',
-    'translate.failed': 'The translation failed: the model could not be downloaded or run. Try again later.',
+    'translate.failed':
+        'The translation failed: the model could not be downloaded or run. Reload the page to download it again.',
     'translate.original': 'Show the original',
     'translate.working': 'Translating…',
     'translate.downloading': 'Downloading the translation model… {percent}%',

@@ -33,11 +33,25 @@ const models: Record<string, string> = {
 // The pipelines loaded, by their pair of languages.
 const pipelines = new Map<string, Promise<TranslationPipeline>>()
 
-// Loads the model of a pair of languages, once; onprogress gets its download, from 0 to 1.
+// The end of the last translation asked for: ONNX Runtime runs one model at a time, and fails when a
+// second translation starts during the first (the headlines of the graph and the panel at once).
+let lastRun: Promise<unknown> = Promise.resolve()
+
+// Runs a translation once those asked for before it are done.
+function inTurn<T>(task: () => Promise<T>): Promise<T> {
+    const result = lastRun.then(task, task)
+    lastRun = result.catch(() => undefined)
+    return result
+}
+
+// Loads the model of a pair of languages, once; onprogress gets its download, from 0 to 1. A model
+// that fails to load (a download cut short leaves a broken file in the cache) is removed from the
+// cache, so the next visit of the page downloads it again (this one keeps the broken file in memory).
 function load(pair: string, onprogress: (loaded: number) => void): Promise<TranslationPipeline> {
     let loading = pipelines.get(pair)
     if (!loading) {
-        loading = import('@huggingface/transformers').then(({ env, pipeline }) => {
+        loading = (async () => {
+            const { env, pipeline } = await import('@huggingface/transformers')
             // The engine of the models (ONNX Runtime) from this site, not from a CDN: Transformers.js
             // picks its build for this browser, Trama serves the same one.
             const wasm = env.backends.onnx.wasm
@@ -47,19 +61,41 @@ function load(pair: string, onprogress: (loaded: number) => void): Promise<Trans
                     ? { mjs: asyncifyScript, wasm: asyncifyWasm }
                     : { mjs: plainScript, wasm: plainWasm }
             }
-            return pipeline('translation', models[pair], {
-                dtype: 'q8',
-                progress_callback: (info) => {
-                    if (info.status === 'progress_total') {
-                        onprogress(info.progress / 100)
-                    }
-                },
-            }) as Promise<TranslationPipeline>
-        })
+            try {
+                return (await pipeline('translation', models[pair], {
+                    dtype: 'q8',
+                    progress_callback: (info) => {
+                        if (info.status === 'progress_total') {
+                            onprogress(info.progress / 100)
+                        }
+                    },
+                })) as TranslationPipeline
+            } catch (error) {
+                await forget(env.cacheKey, models[pair])
+                throw error
+            }
+        })()
         pipelines.set(pair, loading)
-        loading.catch(() => pipelines.delete(pair))
+        loading.catch((error: unknown) => {
+            console.error(`Trama: the model ${models[pair]} cannot be loaded.`, error)
+            pipelines.delete(pair)
+        })
     }
     return loading
+}
+
+// Removes the files of a model from the cache of the browser.
+async function forget(cacheKey: string, model: string) {
+    try {
+        const cache = await caches.open(cacheKey)
+        for (const request of await cache.keys()) {
+            if (request.url.includes(`/${model}/`)) {
+                await cache.delete(request)
+            }
+        }
+    } catch {
+        // No cache to clean: the model will be downloaded again anyway.
+    }
 }
 
 // Translates the lines of a text with the model of a pair, keeping the empty lines.
@@ -71,7 +107,7 @@ async function run(pair: string, lines: string[], onprogress: (loaded: number) =
             result.push(line)
             continue
         }
-        const [output] = (await translator(line)) as { translation_text: string }[]
+        const [output] = (await inTurn(() => translator(line))) as { translation_text: string }[]
         result.push(output.translation_text)
     }
     return result

@@ -93,8 +93,8 @@ export const de: Messages = {
     'translate.button': 'Übersetzen',
     'translate.title': 'Die Nachrichten der Commits in der Sprache von Trama zeigen',
     'translate.failed':
-        'Die Übersetzung ist fehlgeschlagen: Das Modell konnte nicht geladen oder ausgeführt werden. Versuchen Sie es '
-        + 'später erneut.',
+        'Die Übersetzung ist fehlgeschlagen: Das Modell konnte nicht geladen oder ausgeführt werden. Laden Sie die '
+        + 'Seite neu, um es erneut herunterzuladen.',
     'translate.original': 'Original zeigen',
     'translate.working': 'Wird übersetzt…',
     'translate.downloading': 'Übersetzungsmodell wird geladen… {percent} %',
