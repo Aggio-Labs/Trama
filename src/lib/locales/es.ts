@@ -124,4 +124,59 @@ export const es: Messages = {
     'error.repositoryNotFound':
         'No se encuentra el repositorio {name}, o Trama no puede leerlo. Para un repositorio privado, instale Trama en '
         + 'su propietario.',
+
+    // The page: its title and its description for the search engines
+    'site.title': 'Trama: visor de Git en línea para repositorios de GitHub',
+    'site.description':
+        'Trama muestra en el navegador el grafo de los commits y las ramas de un repositorio de GitHub: solo '
+        + 'lectura, libre y gratuito, nada que instalar.',
+
+    // The home page, under the sign-in: what Trama is, for every visitor and search engine
+    'home.whatTitle': 'Un visor de Git en la web',
+    'home.what':
+        'Trama dibuja el historial de un repositorio de GitHub como un grafo: cada commit, cada rama y cada '
+        + 'etiqueta, con la foto de cada autor. Elija un commit para ver sus archivos y sus diferencias, o siga '
+        + 'el historial de un archivo.',
+    'home.howTitle': 'Nada que instalar',
+    'home.how':
+        'Trama funciona en el navegador. Inicie sesión con GitHub, elija un repositorio y aparece su grafo; '
+        + 'los commits se cargan al desplazarse, incluso en un historial largo. Trama es libre y gratuito.',
+    'home.more': 'Más sobre Trama',
+
+    // The page about Trama (about/), written by the build
+    'about.title': 'Acerca de Trama, visor de Git en línea para GitHub',
+    'about.description':
+        'Qué es Trama: un visor de Git libre y gratuito en el navegador que dibuja como un grafo los commits, '
+        + 'las ramas y las etiquetas de un repositorio de GitHub, en solo lectura.',
+    'about.heading': 'Acerca de Trama',
+    'about.intro':
+        'Trama es un visor de Git en la web, en el espíritu de los clientes de Git de escritorio. Muestra en '
+        + 'el navegador el grafo de los commits y las ramas de un repositorio de GitHub, sin nada que instalar.',
+    'about.showsTitle': 'Lo que muestra Trama',
+    'about.showsGraph': 'El grafo de los commits, con cada rama y cada etiqueta unida a su commit.',
+    'about.showsAuthors': 'La foto y el nombre del autor de cada commit, y su fecha.',
+    'about.showsChanges': 'Los archivos que cambió un commit, y las diferencias de cada uno.',
+    'about.showsHistory': 'El historial de un archivo: cada commit que lo cambió.',
+    'about.showsTranslation': 'Los mensajes de los commits traducidos a su idioma, en su propio ordenador.',
+    'about.safeTitle': 'Solo lectura y privacidad',
+    'about.safe':
+        'Trama solo lee: nunca crea una rama, ni fusiona, ni cambia nada en un repositorio, y solo pide a '
+        + 'GitHub permiso para leer el contenido. El inicio de sesión pasa por una GitHub App; los tokens se '
+        + 'quedan en su navegador y solo van a GitHub. Trama no guarda nada en un servidor.',
+    'about.openTitle': 'Libre y gratuito',
+    'about.open':
+        'Trama está hecho por Aggio Labs y publicado bajo la Licencia Pública General de GNU v3. No pide '
+        + 'ningún servicio de pago.',
+    'about.source': 'El código de Trama en GitHub',
+    'about.questionsTitle': 'Preguntas',
+    'about.changeQuestion': '¿Trama cambia mis repositorios?',
+    'about.changeAnswer': 'No. Trama no tiene permiso de escritura; solo lee los commits, las ramas y los archivos.',
+    'about.privateQuestion': '¿Puedo ver un repositorio privado?',
+    'about.privateAnswer':
+        'Sí: instale Trama en la cuenta o la organización a la que pertenece, cuando GitHub lo pida o más '
+        + 'tarde desde la lista de repositorios. Trama solo lee los repositorios que se le dieron.',
+    'about.otherQuestion': '¿Trama funciona con GitLab, o con un repositorio en mi ordenador?',
+    'about.otherAnswer': 'Todavía no: Trama solo lee los repositorios de GitHub.',
+    'about.openApp': 'Abrir Trama',
+    'about.languages': 'Idiomas',
 }
