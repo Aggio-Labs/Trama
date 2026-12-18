@@ -43,6 +43,12 @@ repeated here.
   Trama starts in the language the user chose, else the first of their
   browser it speaks, else English. *Why: Trama is open to anyone; with every
   text in one place, a new language is one more file.*
+- **The messages of the commits translated on the computer of the user**,
+  never by a server: by the translator built in the browser (Chrome, Edge),
+  else by the Opus-MT models of the University of Helsinki (CC BY 4.0), run
+  in the page by Transformers.js and loaded only at the first translation.
+  *Why: the messages of a private repository must not leave the computer,
+  and Trama asks for no paid service.*
 - **Every file starts with its header** (conventions/Files.md of Aggio Labs):
   its name, what it holds, then `Copyright (C) <year> Samuel` and the licence,
   GNU GPL v3.
