@@ -39,8 +39,8 @@
     <h1>Pick a repository</h1>
     <form class="pick" onsubmit={submit}>
         <label for="repository">Repository</label>
-        <input id="repository" bind:value={filter} placeholder="owner/name, or a part of the name" spellcheck="false">
-        <button type="submit">Open</button>
+        <input id="repository" type="search" bind:value={filter} placeholder="owner/name, or a part of the name" spellcheck="false">
+        <button type="submit" class="primary">Open</button>
     </form>
     {#if repositories === null}
         <p class="muted">Loading your repositories…</p>
