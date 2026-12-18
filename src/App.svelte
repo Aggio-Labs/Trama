@@ -35,6 +35,14 @@
     const recentKey = 'trama.recent'
     const recentCount = 8
 
+    // Where the width of the panel of a commit is kept in this browser, once the user dragged it,
+    // and the narrowest the panel and the graph may get.
+    const panelWidthKey = 'trama.panelWidth'
+    const panelMinWidth = 320
+    const graphMinWidth = 320
+    // How far a press of an arrow key moves the edge of the panel.
+    const panelStep = 32
+
     // The token of the user: from the sign-in with GitHub (renewed as it expires), or typed.
     let token = $state<TokenSource>(auth.appConfigured ? auth.accessToken : (localStorage.getItem(tokenKey) ?? ''))
     let viewer = $state<Viewer | null>(null)
@@ -51,6 +59,12 @@
     let hasMore = $state(false)
     let repositoryError = $state('')
     let selected = $state('')
+    // The width of the panel of a commit in pixels, or 0 for its width by default.
+    let panelWidth = $state(readPanelWidth())
+    // The view of a repository, to measure it while the edge of the panel is dragged.
+    let repositoryView = $state<HTMLElement>()
+    // The drag of the edge of the panel going on: where it started, and the width then.
+    let drag: { x: number; width: number } | null = null
 
     onMount(() => {
         const onHash = () => (route = readRoute())
@@ -80,6 +94,65 @@
         } catch {
             return []
         }
+    }
+
+    // The width of the panel of a commit kept in this browser, or 0 when none is.
+    function readPanelWidth(): number {
+        const value = Number(localStorage.getItem(panelWidthKey))
+        return Number.isFinite(value) && value > 0 ? value : 0
+    }
+
+    // Sets the width of the panel of a commit, kept between the narrowest the panel and the graph
+    // may get, and keeps it in this browser.
+    function setPanelWidth(width: number) {
+        const room = repositoryView?.clientWidth ?? window.innerWidth
+        panelWidth = Math.round(Math.max(panelMinWidth, Math.min(width, room - graphMinWidth)))
+        localStorage.setItem(panelWidthKey, String(panelWidth))
+    }
+
+    // The width the panel of a commit has on the screen now.
+    function shownPanelWidth(): number {
+        return repositoryView?.querySelector('.commit-panel')?.getBoundingClientRect().width ?? panelMinWidth
+    }
+
+    // Starts to drag the edge of the panel of a commit.
+    function startDrag(event: PointerEvent) {
+        if (event.button !== 0) {
+            return
+        }
+        ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+        drag = { x: event.clientX, width: shownPanelWidth() }
+        event.preventDefault()
+    }
+
+    // Follows the pointer while the edge of the panel is dragged: to the left widens the panel.
+    function moveDrag(event: PointerEvent) {
+        if (drag) {
+            setPanelWidth(drag.width + drag.x - event.clientX)
+        }
+    }
+
+    // Ends the drag of the edge of the panel.
+    function endDrag() {
+        drag = null
+    }
+
+    // Moves the edge of the panel with the arrow keys, and gives it back its width by default with
+    // Home.
+    function resizeWithKeys(event: KeyboardEvent) {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            setPanelWidth(shownPanelWidth() + (event.key === 'ArrowLeft' ? panelStep : -panelStep))
+            event.preventDefault()
+        } else if (event.key === 'Home') {
+            resetPanelWidth()
+            event.preventDefault()
+        }
+    }
+
+    // Gives the panel of a commit back its width by default.
+    function resetPanelWidth() {
+        panelWidth = 0
+        localStorage.removeItem(panelWidthKey)
     }
 
     // Puts a repository first among those opened lately.
@@ -242,7 +315,12 @@
             <p><a href="#/">{t('app.pickAnother')}</a></p>
         </section>
     {:else if history && graph.rows.length > 0}
-        <div class="repository-view" class:with-panel={selected !== ''}>
+        <div
+            class="repository-view"
+            class:with-panel={selected !== ''}
+            style:--panel-width={panelWidth > 0 ? `${panelWidth}px` : null}
+            bind:this={repositoryView}
+        >
             <div class="graph-pane">
                 <GraphView
                     {graph}
@@ -257,6 +335,26 @@
                 />
             </div>
             {#if selected}
+                <!-- The edge of the panel: dragged, or moved with the arrow keys, it sets its width. A
+                     separator that can be focused is a widget (the window splitter of WAI-ARIA), which
+                     Svelte does not know. -->
+                <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+                <div
+                    class="panel-resizer"
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label={t('app.resizePanel')}
+                    aria-valuemin={panelMinWidth}
+                    aria-valuenow={panelWidth || undefined}
+                    title={t('app.resizePanel')}
+                    tabindex="0"
+                    onpointerdown={startDrag}
+                    onpointermove={moveDrag}
+                    onpointerup={endDrag}
+                    onpointercancel={endDrag}
+                    onkeydown={resizeWithKeys}
+                    ondblclick={resetPanelWidth}
+                ></div>
                 <CommitPanel
                     {token}
                     owner={history.owner}

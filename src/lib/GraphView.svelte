@@ -190,6 +190,21 @@
             context.fillRect(0, hover * rowHeight - top, width, rowHeight)
         }
 
+        // A band of the colour of its lane behind each row, from its dot to its headline, with a
+        // solid edge at the headline: it fills the room between the graph and the text, and ties
+        // each headline to its dot.
+        const textX = refColumnWidth + graphWidth + 8
+        for (let index = first; index <= last; index++) {
+            const row = rows[index]
+            const bandX = x(row.column)
+            const rowTop = index * rowHeight - top
+            context.fillStyle = laneColor(row.color)
+            context.globalAlpha = 0.14
+            context.fillRect(bandX, rowTop + 1, textX - 6 - bandX, rowHeight - 2)
+            context.globalAlpha = 1
+            context.fillRect(textX - 9, rowTop + 1, 3, rowHeight - 2)
+        }
+
         // The lines from each row to the next: a lane goes straight down, or bends to the commit of
         // the next row when it leads to it; a lane that starts at a commit leaves from its dot.
         context.lineWidth = 2
@@ -241,7 +256,6 @@
                 drawAvatar(context, commit, dotX, rowY, color, colors.label)
             }
 
-            const textX = refColumnWidth + graphWidth + 8
             // Only the date at the right, always whole: the headline is cut instead.
             const right = formatDate(commit.date)
             const rightWidth = context.measureText(right).width

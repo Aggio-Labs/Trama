@@ -574,7 +574,40 @@ button.link:hover {
 }
 
 .repository-view.with-panel {
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 45%);
+    grid-template-columns:
+        minmax(0, 1fr) 6px
+        max(320px, min(var(--panel-width, 45%), calc(100% - 326px)));
+}
+
+/* The edge of the panel of a commit, dragged to change its width: a thin line, thicker when
+   pointed at */
+.panel-resizer {
+    position: relative;
+    cursor: col-resize;
+    touch-action: none;
+    background: var(--background);
+}
+
+.panel-resizer::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 2px;
+    width: 1px;
+    content: "";
+    background: var(--border);
+    transition: background-color 0.15s, left 0.15s, width 0.15s;
+}
+
+.panel-resizer:hover::after,
+.panel-resizer:focus-visible::after {
+    left: 1px;
+    width: 4px;
+    background: var(--accent);
+}
+
+.panel-resizer:focus-visible {
+    outline: none;
 }
 
 .graph-pane {
@@ -590,7 +623,6 @@ button.link:hover {
     padding: 0 16px 16px;
     overflow-y: auto;
     background: var(--background);
-    border-left: 1px solid var(--border);
 }
 
 .panel-bar {
