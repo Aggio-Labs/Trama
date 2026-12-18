@@ -245,7 +245,8 @@
                 month: 'short',
                 day: 'numeric',
             })
-            const right = `${commit.author} · ${date} · ${commit.oid.slice(0, 7)}`
+            // Only the date at the right, always whole: the headline is cut instead.
+            const right = date
             const rightWidth = context.measureText(right).width
             context.fillStyle = colors.muted
             context.fillText(right, width - rightWidth - 12, rowY + 1)
