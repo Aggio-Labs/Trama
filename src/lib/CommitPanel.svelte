@@ -10,6 +10,7 @@
     import DiffView from './DiffView.svelte'
     import type { TokenSource } from './github'
     import type { Commit } from './history'
+    import { formatDate as formatIn, t } from './i18n.svelte'
 
     interface Props {
         /** The token of the user. */
@@ -113,27 +114,27 @@
         void showCommit(commit.oid, path)
     }
 
-    // The date of a commit, in the language of the browser.
+    // The date of a commit, with its time, in the language of Trama.
     function formatDate(date: string): string {
-        return date ? new Date(date).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : ''
+        return formatIn(date, true)
     }
 
     const headline = $derived(details ? details.message.split('\n')[0] : '')
     const body = $derived(details ? details.message.split('\n').slice(1).join('\n').trim() : '')
 </script>
 
-<aside class="commit-panel" aria-label="The commit picked">
+<aside class="commit-panel" aria-label={t('panel.label')}>
     <div class="panel-bar">
         {#if historyPath}
-            <span class="panel-title">History of <code>{historyPath}</code></span>
+            <span class="panel-title">{t('panel.historyOf')} <code>{historyPath}</code></span>
         {:else if fromHistory && lastHistoryPath}
             <button type="button" class="link-button" onclick={() => showHistory(lastHistoryPath)}>
-                ← History of {lastHistoryPath}
+                {t('panel.backToHistory', { path: lastHistoryPath })}
             </button>
         {:else}
-            <span class="panel-title">Commit</span>
+            <span class="panel-title">{t('panel.commit')}</span>
         {/if}
-        <button type="button" class="close-button" onclick={onclose} aria-label="Close the panel">×</button>
+        <button type="button" class="close-button" onclick={onclose} aria-label={t('panel.close')}>×</button>
     </div>
 
     {#if error}
@@ -150,13 +151,13 @@
                     </button>
                 </li>
             {:else}
-                {#if !historyLoading}<li class="muted">No commit changed this file.</li>{/if}
+                {#if !historyLoading}<li class="muted">{t('panel.noCommit')}</li>{/if}
             {/each}
         </ul>
         {#if historyLoading}
-            <p class="muted">Loading the history…</p>
+            <p class="muted">{t('panel.loadingHistory')}</p>
         {:else if historyMore}
-            <button type="button" class="secondary" onclick={loadHistory}>Older commits</button>
+            <button type="button" class="secondary" onclick={loadHistory}>{t('panel.older')}</button>
         {/if}
     {:else if details}
         {#if refs.get(details.oid)?.length}
@@ -170,16 +171,16 @@
         {/if}
         <p class="muted commit-meta">
             {details.author} · {formatDate(details.date)} ·
-            <a href={details.url} target="_blank" rel="noreferrer">{details.oid.slice(0, 7)} on GitHub</a>
-            {#if details.parents.length > 1}· merge of {details.parents.length} parents{/if}
+            <a href={details.url} target="_blank" rel="noreferrer">{t('panel.onGitHub', { oid: details.oid.slice(0, 7) })}</a>
+            {#if details.parents.length > 1}· {t('panel.merge', { count: details.parents.length })}{/if}
         </p>
         <h3 class="files-title">
-            {details.files.length} {details.files.length === 1 ? 'file' : 'files'} changed
+            {t('panel.filesChanged', { count: details.files.length })}
             <span class="added">+{details.files.reduce((sum, file) => sum + file.additions, 0)}</span>
             <span class="removed">−{details.files.reduce((sum, file) => sum + file.deletions, 0)}</span>
         </h3>
         {#if details.truncated}
-            <p class="muted">GitHub gives only the first {details.files.length} files of this commit.</p>
+            <p class="muted">{t('panel.truncated', { count: details.files.length })}</p>
         {/if}
         <ul class="file-list">
             {#each details.files as file (file.path)}
@@ -192,14 +193,14 @@
                             onclick={() => toggle(file.path)}
                         >
                             <span class="file-arrow">{open.has(file.path) ? '▾' : '▸'}</span>
-                            <span class="badge status-{file.status}">{file.status}</span>
+                            <span class="badge status-{file.status}">{t(`status.${file.status}`)}</span>
                             <span class="file-path">
                                 {#if file.previousPath}{file.previousPath} → {/if}{file.path}
                             </span>
                             <span class="added">+{file.additions}</span>
                             <span class="removed">−{file.deletions}</span>
                         </button>
-                        <button type="button" class="link-button" onclick={() => showHistory(file.path)}>History</button>
+                        <button type="button" class="link-button" onclick={() => showHistory(file.path)}>{t('panel.history')}</button>
                     </div>
                     {#if open.has(file.path)}
                         <DiffView patch={file.patch} />
@@ -208,6 +209,6 @@
             {/each}
         </ul>
     {:else if !error}
-        <p class="muted">Loading the commit…</p>
+        <p class="muted">{t('panel.loadingCommit')}</p>
     {/if}
 </aside>
