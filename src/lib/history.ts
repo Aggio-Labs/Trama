@@ -13,6 +13,8 @@ export interface Commit {
     parents: string[]
     headline: string
     author: string
+    /** The picture of the author on GitHub (or from Gravatar), or null. */
+    avatar: string | null
     date: string
     url: string
 }
@@ -22,6 +24,9 @@ export interface Branch {
     name: string
     oid: string
 }
+
+/** A tag and the commit it names. */
+export type Tag = Branch
 
 /** Where the loading of one branch stands. */
 interface Tip {
@@ -43,7 +48,7 @@ const commitFields = `
     messageHeadline
     committedDate
     url
-    author { name user { login } }
+    author { name avatarUrl(size: 48) user { login } }
     parents(first: 8) { nodes { oid } }
 `
 
@@ -52,7 +57,7 @@ interface CommitNode {
     messageHeadline: string
     committedDate: string
     url: string
-    author: { name: string | null; user: { login: string } | null } | null
+    author: { name: string | null; avatarUrl: string | null; user: { login: string } | null } | null
     parents: { nodes: { oid: string }[] }
 }
 
@@ -68,6 +73,8 @@ export class RepositoryHistory {
     defaultBranch = ''
     /** Every branch, the default one first. */
     branches: Branch[] = []
+    /** Every tag that names a commit, the newest first. */
+    tags: Tag[] = []
     /** Every commit loaded, by its oid. */
     readonly commits = new Map<string, Commit>()
 
@@ -95,6 +102,7 @@ export class RepositoryHistory {
             repository: {
                 defaultBranchRef: { name: string; target: { oid: string } } | null
                 refs: { nodes: { name: string; target: { oid: string } }[] }
+                tags: { nodes: { name: string; target: { oid: string; target?: { oid: string } } }[] }
             } | null
         }>(
             this.token,
@@ -104,6 +112,10 @@ export class RepositoryHistory {
                     refs(refPrefix: "refs/heads/", first: 100,
                          orderBy: { field: TAG_COMMIT_DATE, direction: DESC }) {
                         nodes { name target { oid } }
+                    }
+                    tags: refs(refPrefix: "refs/tags/", first: 100,
+                               orderBy: { field: TAG_COMMIT_DATE, direction: DESC }) {
+                        nodes { name target { oid ... on Tag { target { oid } } } }
                     }
                 }
             }`,
@@ -119,6 +131,8 @@ export class RepositoryHistory {
             ...(repository.defaultBranchRef ? [{ name: this.defaultBranch, oid: repository.defaultBranchRef.target.oid }] : []),
             ...others.map((ref) => ({ name: ref.name, oid: ref.target.oid })),
         ]
+        // An annotated tag names a tag object, which names the commit.
+        this.tags = repository.tags.nodes.map((ref) => ({ name: ref.name, oid: ref.target.target?.oid ?? ref.target.oid }))
         const seen = new Set<string>()
         this.tips = []
         for (const [index, branch] of this.branches.entries()) {
@@ -206,6 +220,7 @@ function toCommit(node: CommitNode): Commit {
         parents: node.parents.nodes.map((parent) => parent.oid),
         headline: node.messageHeadline,
         author: node.author?.user?.login ?? node.author?.name ?? 'unknown',
+        avatar: node.author?.avatarUrl ?? null,
         date: node.committedDate,
         url: node.url,
     }
