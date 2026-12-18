@@ -44,6 +44,8 @@
     let panel: HTMLElement | undefined
     // The file whose history was shown last, to go back to it.
     let lastHistoryPath = $state('')
+    // Whether the id of the commit was just copied, to say so on its button.
+    let copied = $state(false)
 
     // A new commit picked in the graph starts the panel again.
     $effect(() => {
@@ -52,9 +54,21 @@
         fromHistory = false
     })
 
+    // Copies the whole id of the shown commit, and says so on the button for a moment.
+    async function copyId(commitOid: string) {
+        try {
+            await navigator.clipboard.writeText(commitOid)
+            copied = true
+            setTimeout(() => (copied = false), 1500)
+        } catch {
+            copied = false
+        }
+    }
+
     // Loads a commit and opens the differences of a file of it, if one is given.
     async function showCommit(commitOid: string, focusPath: string | null) {
         panel?.scrollTo({ top: 0 })
+        copied = false
         shownOid = commitOid
         details = null
         error = ''
@@ -184,14 +198,19 @@
             </p>
         {/if}
         <h2 class="commit-headline">{headline}</h2>
+        <p class="muted commit-meta">
+            {details.author} · {formatDate(details.date)}
+            {#if details.parents.length > 1}· merge of {details.parents.length} parents{/if}
+        </p>
+        <p class="commit-id">
+            <code title="The whole id of the commit">{details.oid}</code>
+            <button type="button" class="secondary" onclick={() => details && copyId(details.oid)}>
+                {copied ? 'Copied' : 'Copy'}
+            </button>
+        </p>
         {#if body}
             <pre class="commit-body">{body}</pre>
         {/if}
-        <p class="muted commit-meta">
-            {details.author} · {formatDate(details.date)} ·
-            <code>{details.oid.slice(0, 7)}</code>
-            {#if details.parents.length > 1}· merge of {details.parents.length} parents{/if}
-        </p>
         <h3 class="files-title">
             {details.files.length} {details.files.length === 1 ? 'file' : 'files'} changed
             <span class="added">+{details.files.reduce((sum, file) => sum + file.additions, 0)}</span>

@@ -658,6 +658,30 @@ a.button.primary:hover {
     font-size: 0.9rem;
 }
 
+.commit-id {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 12px;
+}
+
+.commit-id code {
+    overflow: hidden;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--mono);
+    background: var(--diff-hunk);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    user-select: all;
+}
+
+.commit-id button {
+    flex: none;
+}
+
 .files-title {
     display: flex;
     gap: 8px;
