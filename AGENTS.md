@@ -24,7 +24,8 @@ It only reads: it never creates a branch, merges or changes anything.
 - `stylelint --config .github/linters/.stylelintrc.json --config-basedir
   "$(npm root -g)" "src/**/*.css"` after changing a style sheet (see CSS in the
   conventions of Aggio Labs for its install).
-- `npx markdownlint-cli2@latest "**/*.md"` after changing a Markdown file.
+- `npx markdownlint-cli2@latest "**/*.md" "#node_modules"` after changing a
+  Markdown file.
 
 ## The conventions of this repository
 
