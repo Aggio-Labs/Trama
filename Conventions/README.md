@@ -37,6 +37,12 @@ repeated here.
 - **The styles in `src/app.css`**, never in a `<style>` of a component, so
   Stylelint checks them all; the graph reads its colours there, as custom
   properties, so it follows the dark mode.
+- **Every text shown in a catalog of `src/lib/locales`**, read with `t()` of
+  `src/lib/i18n.svelte.ts`, never written in a component: English (`en.ts`)
+  and French (`fr.ts`). A key missing in a language fails `npm run check`.
+  Trama starts in the language the user chose, else the first of their
+  browser it speaks, else English. *Why: Trama is open to anyone; with every
+  text in one place, a new language is one more file.*
 - **Every file starts with its header** (conventions/Files.md of Aggio Labs):
   its name, what it holds, then `Copyright (C) <year> Samuel` and the licence,
   GNU GPL v3.
@@ -62,6 +68,7 @@ repeated here.
 | --- | --- |
 | `src` | The code of the app |
 | `src/lib` | The client of GitHub, the history, the layout and the graph |
+| `src/lib/locales` | The texts of the app, one file per language |
 | `public` | The files served as they are: the icon, the logo, the font |
 | `worker` | The Worker of the sign-in, and how to set it up |
 | `Conventions` | These rules |
