@@ -16,8 +16,8 @@ repeated here.
   them.*
 - **What it shows**: the graph of the commits of a repository, its branches
   and tags in a column at the left joined to their commits, the picture of the
-  author in each commit; a commit picked opens its files and their differences, and the
-  history of each file.
+  author in each commit; a commit picked opens its files and their
+  differences, and the history of each file.
 
 ## The Code
 
