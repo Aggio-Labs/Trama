@@ -39,11 +39,18 @@ repeated here.
 
 ## The Sign-In
 
-- **For now, a personal access token**, read only, kept in the browser
-  (`localStorage`) and sent to GitHub only. *Why: the sign-in with OAuth needs
-  the OAuth app of Aggio Labs and a small server that trades its code for a
-  token, since GitHub does not let a page do it alone; the token lets the app
-  be tried on GitHub Pages until then.*
+- **With GitHub, through a GitHub App** asking only *Contents: Read-only*.
+  *Why: an OAuth App can read a private repository only with the scope `repo`,
+  which can also write; a GitHub App reads only what it is given, and only
+  where the user installs it.*
+- **A Cloudflare Worker trades the code for a token** (`worker`), and renews it
+  every 8 hours; it keeps nothing. *Why: the trade needs the secret of the app,
+  which a page cannot hold, and GitHub Pages runs no server.*
+- **The tokens stay in the browser** (`localStorage`) and go only to GitHub and
+  to the Worker.
+- **A build without the settings of the app** (`TRAMA_CLIENT_ID`,
+  `TRAMA_APP_SLUG`, `TRAMA_AUTH_URL`) asks for a personal access token instead,
+  so a copy can be tried without the app.
 
 ## The Folders
 
@@ -52,5 +59,6 @@ repeated here.
 | `src` | The code of the app |
 | `src/lib` | The client of GitHub, the history, the layout and the graph |
 | `public` | The files served as they are: the icon, the font |
+| `worker` | The Worker of the sign-in, and how to set it up |
 | `Conventions` | These rules |
 | `.github/workflows` | The checks and the publication on GitHub Pages |
