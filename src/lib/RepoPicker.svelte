@@ -12,9 +12,11 @@
         repositories: RepositorySummary[] | null
         /** Called with the owner/name of the repository picked. */
         onpick: (nameWithOwner: string) => void
+        /** The page where the GitHub App is installed, or an empty text. */
+        installUrl: string
     }
 
-    let { repositories, onpick }: Props = $props()
+    let { repositories, onpick, installUrl }: Props = $props()
     let filter = $state('')
 
     const shown = $derived(
@@ -58,5 +60,11 @@
                 <li class="muted">No repository of yours matches. Type owner/name to open any repository.</li>
             {/each}
         </ul>
+    {/if}
+    {#if installUrl}
+        <p class="muted">
+            A repository is missing? <a href={installUrl} target="_blank" rel="noreferrer">Install Trama</a> on its
+            owner, then come back.
+        </p>
     {/if}
 </section>
