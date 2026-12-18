@@ -1,0 +1,54 @@
+# Pages: builds Trama with Vite and publishes it on GitHub Pages
+# (https://aggio-labs.github.io/Trama/) on each push to main; the build is also checked
+# (svelte-check) on each pull request, without being published.
+#
+# Copyright (C) 2026 Samuel
+# Licensed under the GNU General Public License v3.0 (see LICENSE).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publication at a time; a newer push waits for the one under way to end.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    # Writes: publishing on GitHub Pages needs pages: write, and the identity of the run
+    # (id-token: write) to prove where the build comes from.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
