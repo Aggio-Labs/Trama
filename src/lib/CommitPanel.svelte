@@ -190,7 +190,8 @@
             } else {
                 translationNote = t('translate.unavailable', { language: languageName(target, target) })
             }
-        } catch {
+        } catch (error) {
+            console.error('Trama: the message cannot be translated.', error)
             translationNote = t('translate.failed')
         } finally {
             translating = false

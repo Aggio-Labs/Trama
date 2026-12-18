@@ -41,6 +41,10 @@ export function headlineKey(language: string, oid: string): string {
  * time, those asked for last first, and appear in headlines as they are done.
  */
 export function requestHeadlines(commits: { oid: string; headline: string }[], language: string) {
+    if (language !== wantedLanguage) {
+        // Another language: its models get their own chance.
+        headlineWork.failed = false
+    }
     wanted = commits.filter((commit) => !headlines.has(headlineKey(language, commit.oid)))
     wantedLanguage = language
     if (!headlineWork.busy && !headlineWork.failed) {
@@ -48,24 +52,34 @@ export function requestHeadlines(commits: { oid: string; headline: string }[], l
     }
 }
 
-// Translates the headlines wanted, one at a time, until none is left.
+// The failures in a row after which the headlines are no longer translated, until the button is
+// pressed again.
+const maxFailures = 3
+
+// Translates the headlines wanted, one at a time, until none is left; a headline that fails stays as
+// it was written.
 async function work() {
     headlineWork.busy = true
-    try {
-        for (let next = wanted.shift(); next; next = wanted.shift()) {
-            const language = wantedLanguage
-            const key = headlineKey(language, next.oid)
-            if (headlines.has(key)) {
-                continue
-            }
-            const result = await translateMessage(next.headline, language, (loaded) => (headlineWork.downloaded = loaded))
-            headlineWork.downloaded = null
-            headlines.set(key, 'text' in result ? result.text : next.headline)
+    let failures = 0
+    for (let next = wanted.shift(); next && failures < maxFailures; next = wanted.shift()) {
+        const language = wantedLanguage
+        const key = headlineKey(language, next.oid)
+        if (headlines.has(key)) {
+            continue
         }
-    } catch {
-        headlineWork.failed = true
-    } finally {
-        headlineWork.busy = false
+        try {
+            const onprogress = (loaded: number) => (headlineWork.downloaded = loaded)
+            const result = await translateMessage(next.headline, language, onprogress)
+            headlines.set(key, 'text' in result ? result.text : next.headline)
+            failures = 0
+        } catch (error) {
+            console.error('Trama: a headline cannot be translated.', error)
+            failures++
+            wanted.push(next)
+        }
         headlineWork.downloaded = null
     }
+    headlineWork.failed = failures >= maxFailures
+    headlineWork.busy = false
+    headlineWork.downloaded = null
 }

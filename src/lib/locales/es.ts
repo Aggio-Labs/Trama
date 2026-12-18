@@ -91,7 +91,7 @@ export const es: Messages = {
     'panel.loadingCommit': 'Cargando el commit…',
     'translate.button': 'Traducir',
     'translate.title': 'Mostrar los mensajes de los commits en el idioma de Trama',
-    'translate.failed': 'La traducción falló: no se pudo descargar o ejecutar el modelo. Inténtelo más tarde.',
+    'translate.failed': 'La traducción falló: no se pudo descargar o ejecutar el modelo. Recargue la página para descargarlo de nuevo.',
     'translate.original': 'Ver el original',
     'translate.working': 'Traduciendo…',
     'translate.downloading': 'Descargando el modelo de traducción… {percent} %',
