@@ -19,6 +19,7 @@ export const en = {
     'app.signingIn': 'Signing in…',
     'app.pickAnother': 'Pick another repository',
     'app.loadingCommits': 'Loading the commits of {name}…',
+    'app.resizePanel': 'Drag to change the width of the panel; double-click for its width by default',
 
     // The sign-in
     'signIn.lead': 'The graph of the commits and branches of a GitHub repository, on the web.',

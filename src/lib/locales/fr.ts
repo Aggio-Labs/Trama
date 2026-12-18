@@ -15,6 +15,7 @@ export const fr: Messages = {
     'app.signingIn': 'Connexion…',
     'app.pickAnother': 'Choisir un autre dépôt',
     'app.loadingCommits': 'Chargement des commits de {name}…',
+    'app.resizePanel': 'Glisser pour changer la largeur du panneau ; double-cliquer pour sa largeur par défaut',
 
     // The sign-in
     'signIn.lead': 'Le graphe des commits et des branches d’un dépôt GitHub, sur le web.',
