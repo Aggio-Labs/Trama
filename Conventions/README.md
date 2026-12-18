@@ -14,9 +14,10 @@ repeated here.
   merges or changes anything. The permissions it asks of GitHub stay minimal.
   *Why: a viewer that cannot change a repository can be trusted with any of
   them.*
-- **What it shows**: the graph of the commits of a repository with its
-  branches; a commit picked opens its files and their differences, and the
-  history of each file.
+- **What it shows**: the graph of the commits of a repository, its branches
+  and tags in a column at the left joined to their commits, the picture of the
+  author in each commit; a commit picked opens its files and their
+  differences, and the history of each file.
 
 ## The Code
 

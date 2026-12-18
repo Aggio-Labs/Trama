@@ -101,7 +101,7 @@ export async function fetchFileHistory(
                         messageHeadline: string
                         committedDate: string
                         url: string
-                        author: { name: string | null; user: { login: string } | null } | null
+                        author: { name: string | null; avatarUrl: string | null; user: { login: string } | null } | null
                         parents: { nodes: { oid: string }[] }
                     }[]
                 }
@@ -117,7 +117,7 @@ export async function fetchFileHistory(
                             pageInfo { hasNextPage endCursor }
                             nodes {
                                 oid messageHeadline committedDate url
-                                author { name user { login } }
+                                author { name avatarUrl(size: 48) user { login } }
                                 parents(first: 8) { nodes { oid } }
                             }
                         }
@@ -137,6 +137,7 @@ export async function fetchFileHistory(
             parents: node.parents.nodes.map((parent) => parent.oid),
             headline: node.messageHeadline,
             author: node.author?.user?.login ?? node.author?.name ?? 'unknown',
+            avatar: node.author?.avatarUrl ?? null,
             date: node.committedDate,
             url: node.url,
         })),

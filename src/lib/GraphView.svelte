@@ -7,7 +7,7 @@
     Licensed under the GNU General Public License v3.0 (see LICENSE).
 -->
 <script lang="ts">
-    import type { Branch, Commit } from './history'
+    import type { Branch, Commit, Tag } from './history'
     import type { Layout, Row } from './layout'
 
     interface Props {
@@ -15,6 +15,8 @@
         graph: Layout
         /** The branches, to label their tips. */
         branches: Branch[]
+        /** The tags, to label the commits they name. */
+        tags: Tag[]
         /** The default branch, labelled apart. */
         defaultBranch: string
         /** True while older commits can still be loaded. */
@@ -29,12 +31,15 @@
         onselect: (commit: Commit) => void
     }
 
-    let { graph, branches, defaultBranch, hasMore, loading, onneedmore, selected, onselect }: Props = $props()
+    let { graph, branches, tags, defaultBranch, hasMore, loading, onneedmore, selected, onselect }: Props = $props()
 
-    // The sizes of the graph, in CSS pixels.
-    const rowHeight = 28
-    const laneWidth = 14
-    const dotRadius = 4
+    // The sizes of the graph, in CSS pixels: the column of the branches and tags at the left, then
+    // the lanes, then the text of each commit.
+    const rowHeight = 30
+    const laneWidth = 26
+    const avatarRadius = 11
+    const mergeRadius = 5
+    const refColumnWidth = 168
     const maxLanesShown = 24
 
     let scroller: HTMLDivElement
@@ -44,26 +49,46 @@
     let viewHeight = $state(0)
     let hovered = $state(-1)
     let fontsReady = $state(0)
+    let picturesLoaded = $state(0)
+
+    // The pictures of the authors, loaded once each; a picture that fails is drawn as an initial.
+    const pictures = new Map<string, HTMLImageElement | null>()
 
     // Draws again once the font is loaded, since the canvas drew with another one before.
     $effect(() => {
         void document.fonts.ready.then(() => fontsReady++)
     })
 
-    // The names of the branches at each commit.
+    /** A name shown at a commit: a branch or a tag. */
+    interface Label {
+        name: string
+        kind: 'default' | 'branch' | 'tag'
+    }
+
+    // The branches and the tags at each commit, the default branch first, then the branches, then
+    // the tags.
     const labels = $derived.by(() => {
-        const byOid = new Map<string, string[]>()
+        const byOid = new Map<string, Label[]>()
+        const add = (oid: string, label: Label) => byOid.set(oid, [...(byOid.get(oid) ?? []), label])
         for (const branch of branches) {
-            byOid.set(branch.oid, [...(byOid.get(branch.oid) ?? []), branch.name])
+            add(branch.oid, { name: branch.name, kind: branch.name === defaultBranch ? 'default' : 'branch' })
+        }
+        for (const tag of tags) {
+            add(tag.oid, { name: tag.name, kind: 'tag' })
+        }
+        for (const list of byOid.values()) {
+            const order = { default: 0, branch: 1, tag: 2 }
+            list.sort((left, right) => order[left.kind] - order[right.kind])
         }
         return byOid
     })
 
-    const graphWidth = $derived(Math.min(Math.max(graph.width, 1), maxLanesShown) * laneWidth + laneWidth)
+    const graphWidth = $derived(Math.min(Math.max(graph.width, 1), maxLanesShown) * laneWidth + 8)
 
     // Redraws whenever what is shown changes.
     $effect(() => {
         void fontsReady
+        void picturesLoaded
         draw(graph.rows, scrollTop, viewWidth, viewHeight, hovered, labels, selected)
     })
 
@@ -84,6 +109,8 @@
         selected: string
         label: string
         head: string
+        background: string
+        surface: string
     } {
         const style = getComputedStyle(canvas)
         const value = (name: string) => style.getPropertyValue(name).trim()
@@ -95,7 +122,26 @@
             selected: value('--row-selected'),
             label: value('--label-text'),
             head: value('--accent'),
+            background: value('--background'),
+            surface: value('--surface'),
         }
+    }
+
+    // The picture of an author, once it is loaded; starts loading it the first time.
+    function picture(url: string | null): HTMLImageElement | null {
+        if (!url) {
+            return null
+        }
+        if (!pictures.has(url)) {
+            pictures.set(url, null)
+            const image = new Image()
+            image.onload = () => {
+                pictures.set(url, image)
+                picturesLoaded++
+            }
+            image.src = url
+        }
+        return pictures.get(url) ?? null
     }
 
     // Draws the rows on the screen, and the lines between them.
@@ -105,7 +151,7 @@
         width: number,
         height: number,
         hover: number,
-        names: Map<string, string[]>,
+        names: Map<string, Label[]>,
         picked: string,
     ) {
         if (!canvas || width === 0 || height === 0) {
@@ -120,7 +166,7 @@
         }
         const colors = palette()
         const laneColor = (index: number) => colors.lanes[index % colors.lanes.length]
-        const x = (lane: number) => laneWidth / 2 + 4 + Math.min(lane, maxLanesShown) * laneWidth
+        const x = (lane: number) => refColumnWidth + laneWidth / 2 + 4 + Math.min(lane, maxLanesShown) * laneWidth
         const y = (row: number) => row * rowHeight + rowHeight / 2 - top
 
         context.setTransform(ratio, 0, 0, ratio, 0, 0)
@@ -168,29 +214,32 @@
             })
         }
 
-        // The dots, the labels of the branches and the text of each commit.
         for (let index = first; index <= last; index++) {
             const row = rows[index]
             const commit = row.commit
             const rowY = y(index)
+            const dotX = x(row.column)
+            const color = laneColor(row.color)
             const isMerge = commit.parents.length > 1
-            context.fillStyle = laneColor(row.color)
-            context.beginPath()
-            context.arc(x(row.column), rowY, isMerge ? dotRadius - 1 : dotRadius, 0, Math.PI * 2)
-            context.fill()
 
-            let textX = graphWidth + 8
-            for (const name of names.get(commit.oid) ?? []) {
-                const labelWidth = context.measureText(name).width + 12
-                context.fillStyle = name === defaultBranch ? colors.head : laneColor(row.color)
-                context.beginPath()
-                context.roundRect(textX, rowY - 9, labelWidth, 18, 4)
-                context.fill()
-                context.fillStyle = colors.label
-                context.fillText(name, textX + 6, rowY + 1)
-                textX += labelWidth + 6
+            // The branches and the tags, in the column at the left, joined to the dot of their commit.
+            const here = names.get(commit.oid) ?? []
+            if (here.length > 0) {
+                drawLabels(context, here, rowY, dotX - (isMerge ? mergeRadius : avatarRadius), color, colors)
             }
 
+            // The dot: the picture of the author in a ring of the colour of its lane; a merge is a
+            // small dot, as it has no change of its own.
+            if (isMerge) {
+                context.fillStyle = color
+                context.beginPath()
+                context.arc(dotX, rowY, mergeRadius, 0, Math.PI * 2)
+                context.fill()
+            } else {
+                drawAvatar(context, commit, dotX, rowY, color, colors.label)
+            }
+
+            const textX = refColumnWidth + graphWidth + 8
             const date = new Date(commit.date).toLocaleDateString(undefined, {
                 year: 'numeric',
                 month: 'short',
@@ -203,6 +252,93 @@
 
             context.fillStyle = colors.text
             context.fillText(fit(context, commit.headline, width - rightWidth - 28 - textX), textX, rowY + 1)
+        }
+    }
+
+    // Draws the first label of a commit in the column at the left, the count of the others beside
+    // it, and the line that joins them to the dot of the commit.
+    function drawLabels(
+        context: CanvasRenderingContext2D,
+        here: Label[],
+        rowY: number,
+        dotLeft: number,
+        laneColour: string,
+        colors: ReturnType<typeof palette>,
+    ) {
+        const label = here[0]
+        const more = here.length > 1 ? `+${here.length - 1}` : ''
+        const moreWidth = more ? context.measureText(more).width + 10 : 0
+        const left = 6
+        const maxText = refColumnWidth - left - 12 - 12 - (more ? moreWidth + 4 : 0)
+        const text = fit(context, label.name, maxText)
+        const pillWidth = context.measureText(text).width + 12
+        const pillRight = refColumnWidth - 12
+        const pillLeft = pillRight - pillWidth - (more ? moreWidth + 4 : 0)
+        const fill = label.kind === 'default' ? colors.head : laneColour
+
+        context.strokeStyle = fill
+        context.lineWidth = 2
+        context.beginPath()
+        context.moveTo(pillRight, rowY)
+        context.lineTo(dotLeft, rowY)
+        context.stroke()
+
+        context.beginPath()
+        context.roundRect(pillLeft, rowY - 10, pillWidth, 20, label.kind === 'tag' ? 10 : 4)
+        if (label.kind === 'tag') {
+            context.fillStyle = colors.background
+            context.fill()
+            context.lineWidth = 1.5
+            context.stroke()
+            context.fillStyle = colors.text
+        } else {
+            context.fillStyle = fill
+            context.fill()
+            context.fillStyle = colors.label
+        }
+        context.fillText(text, pillLeft + 6, rowY + 1)
+
+        if (more) {
+            const moreLeft = pillLeft + pillWidth + 4
+            context.fillStyle = colors.surface
+            context.beginPath()
+            context.roundRect(moreLeft, rowY - 10, moreWidth, 20, 4)
+            context.fill()
+            context.fillStyle = colors.muted
+            context.fillText(more, moreLeft + 5, rowY + 1)
+        }
+    }
+
+    // Draws the picture of the author of a commit in a ring of the colour of its lane, or the initial
+    // of the author while the picture loads or when there is none.
+    function drawAvatar(
+        context: CanvasRenderingContext2D,
+        commit: Commit,
+        dotX: number,
+        rowY: number,
+        ringColour: string,
+        initialColour: string,
+    ) {
+        context.fillStyle = ringColour
+        context.beginPath()
+        context.arc(dotX, rowY, avatarRadius, 0, Math.PI * 2)
+        context.fill()
+        const image = picture(commit.avatar)
+        const inner = avatarRadius - 2
+        if (image) {
+            context.save()
+            context.beginPath()
+            context.arc(dotX, rowY, inner, 0, Math.PI * 2)
+            context.clip()
+            context.drawImage(image, dotX - inner, rowY - inner, inner * 2, inner * 2)
+            context.restore()
+        } else {
+            context.save()
+            context.fillStyle = initialColour
+            context.font = '600 11px "Space Grotesk", system-ui, sans-serif'
+            context.textAlign = 'center'
+            context.fillText(commit.author.slice(0, 1).toUpperCase(), dotX, rowY + 1)
+            context.restore()
         }
     }
 
@@ -268,6 +404,6 @@
     ></div>
 </div>
 <p class="graph-status">
-    {graph.rows.length} commits, {branches.length} branches
+    {graph.rows.length} commits, {branches.length} branches, {tags.length} tags
     {#if loading}· loading…{:else if !hasMore}· the whole history{/if}
 </p>

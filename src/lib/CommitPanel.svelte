@@ -19,11 +19,13 @@
         name: string
         /** The commit picked in the graph. */
         oid: string
+        /** The branches and the tags at each commit, by its oid. */
+        refs: Map<string, string[]>
         /** Called to close the panel. */
         onclose: () => void
     }
 
-    let { token, owner, name, oid, onclose }: Props = $props()
+    let { token, owner, name, oid, refs, onclose }: Props = $props()
 
     // The commit shown: the one picked in the graph, or one picked in the history of a file.
     let shownOid = $state('')
@@ -157,6 +159,11 @@
             <button type="button" class="secondary" onclick={loadHistory}>Older commits</button>
         {/if}
     {:else if details}
+        {#if refs.get(details.oid)?.length}
+            <p class="commit-refs">
+                {#each refs.get(details.oid) ?? [] as ref (ref)}<span class="badge">{ref}</span>{/each}
+            </p>
+        {/if}
         <h2 class="commit-headline">{headline}</h2>
         {#if body}
             <pre class="commit-body">{body}</pre>

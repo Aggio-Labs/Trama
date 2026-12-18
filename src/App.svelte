@@ -192,6 +192,15 @@
         }
     }
 
+    // The branches and the tags at each commit of the repository open, for the panel.
+    const refsByOid = $derived.by(() => {
+        const byOid = new Map<string, string[]>()
+        for (const ref of [...(history?.branches ?? []), ...(history?.tags ?? [])]) {
+            byOid.set(ref.oid, [...(byOid.get(ref.oid) ?? []), ref.name])
+        }
+        return byOid
+    })
+
     // Goes to a repository by changing the address.
     function pick(nameWithOwner: string) {
         window.location.hash = `#/${nameWithOwner}`
@@ -235,6 +244,7 @@
                 <GraphView
                     {graph}
                     branches={history.branches}
+                    tags={history.tags}
                     defaultBranch={history.defaultBranch}
                     {hasMore}
                     {loading}
@@ -249,6 +259,7 @@
                     owner={history.owner}
                     name={history.name}
                     oid={selected}
+                    refs={refsByOid}
                     onclose={() => (selected = '')}
                 />
             {/if}
