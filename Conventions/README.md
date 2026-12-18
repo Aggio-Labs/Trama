@@ -58,7 +58,7 @@ repeated here.
 | --- | --- |
 | `src` | The code of the app |
 | `src/lib` | The client of GitHub, the history, the layout and the graph |
-| `public` | The files served as they are: the icon, the font |
+| `public` | The files served as they are: the icon, the logo, the font |
 | `worker` | The Worker of the sign-in, and how to set it up |
 | `Conventions` | These rules |
 | `.github/workflows` | The checks and the publication on GitHub Pages |
