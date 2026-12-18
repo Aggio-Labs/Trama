@@ -40,6 +40,8 @@
     let historyMore = $state(false)
     let historyLoading = $state(false)
     let fromHistory = $state(false)
+    // The panel itself, to bring it back to its top when another commit is shown.
+    let panel: HTMLElement | undefined
     // The file whose history was shown last, to go back to it.
     let lastHistoryPath = $state('')
 
@@ -52,6 +54,7 @@
 
     // Loads a commit and opens the differences of a file of it, if one is given.
     async function showCommit(commitOid: string, focusPath: string | null) {
+        panel?.scrollTo({ top: 0 })
         shownOid = commitOid
         details = null
         error = ''
@@ -119,10 +122,18 @@
     }
 
     const headline = $derived(details ? details.message.split('\n')[0] : '')
+
+    // The pull request a merge of GitHub names in its message, to open it.
+    const pullRequest = $derived.by(() => {
+        const match = /^Merge pull request #(\d+)/.exec(headline)
+        return match
+            ? { number: Number(match[1]), url: `https://github.com/${owner}/${name}/pull/${match[1]}` }
+            : null
+    })
     const body = $derived(details ? details.message.split('\n').slice(1).join('\n').trim() : '')
 </script>
 
-<aside class="commit-panel" aria-label="The commit picked">
+<aside class="commit-panel" aria-label="The commit picked" bind:this={panel}>
     <div class="panel-bar">
         {#if historyPath}
             <span class="panel-title">History of <code>{historyPath}</code></span>
@@ -133,7 +144,15 @@
         {:else}
             <span class="panel-title">Commit</span>
         {/if}
-        <button type="button" class="close-button" onclick={onclose} aria-label="Close the panel">×</button>
+        <span class="panel-actions">
+            {#if details && !historyPath}
+                {#if pullRequest}
+                    <a class="button" href={pullRequest.url} target="_blank" rel="noreferrer">Open pull request #{pullRequest.number} ↗</a>
+                {/if}
+                <a class="button primary" href={details.url} target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+            {/if}
+            <button type="button" class="close-button" onclick={onclose} aria-label="Close the panel">×</button>
+        </span>
     </div>
 
     {#if error}
@@ -170,7 +189,7 @@
         {/if}
         <p class="muted commit-meta">
             {details.author} · {formatDate(details.date)} ·
-            <a href={details.url} target="_blank" rel="noreferrer">{details.oid.slice(0, 7)} on GitHub</a>
+            <code>{details.oid.slice(0, 7)}</code>
             {#if details.parents.length > 1}· merge of {details.parents.length} parents{/if}
         </p>
         <h3 class="files-title">
