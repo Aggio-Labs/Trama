@@ -155,6 +155,10 @@
         if (!details) {
             return
         }
+        if (!translationSupported) {
+            translationNote = t('translate.noBrowser')
+            return
+        }
         const commitOid = shownOid
         const target = language()
         translating = true
@@ -252,22 +256,20 @@
             {details.author} · {formatDate(details.date)}
             {#if details.parents.length > 1}· {t('panel.merge', { count: details.parents.length })}{/if}
         </p>
-        {#if translationSupported}
-            <p class="commit-translation">
-                <button type="button" class="link-button" onclick={toggleTranslation} disabled={translating}>
-                    {translated !== null ? t('translate.original') : t('translate.button')}
-                </button>
-                {#if translating}
-                    <span class="muted">
-                        {downloaded !== null && downloaded < 1
-                            ? t('translate.downloading', { percent: Math.round(downloaded * 100) })
-                            : t('translate.working')}
-                    </span>
-                {:else if translationNote}
-                    <span class="muted">{translationNote}</span>
-                {/if}
-            </p>
-        {/if}
+        <p class="commit-translation">
+            <button type="button" class="link-button" onclick={toggleTranslation} disabled={translating}>
+                {translated !== null ? t('translate.original') : t('translate.button')}
+            </button>
+            {#if translating}
+                <span class="muted">
+                    {downloaded !== null && downloaded < 1
+                        ? t('translate.downloading', { percent: Math.round(downloaded * 100) })
+                        : t('translate.working')}
+                </span>
+            {:else if translationNote}
+                <span class="muted">{translationNote}</span>
+            {/if}
+        </p>
         <p class="commit-id">
             <code title={t('panel.wholeId')}>{details.oid}</code>
             <button type="button" class="secondary" onclick={() => details && copyId(details.oid)}>

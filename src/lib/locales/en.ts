@@ -91,6 +91,8 @@ export const en = {
     'panel.history': 'History',
     'panel.loadingCommit': 'Loading the commit…',
     'translate.button': 'Translate',
+    'translate.noBrowser':
+        'This browser has no built-in translator. Open Trama in Chrome or Edge to translate the messages.',
     'translate.original': 'Show the original',
     'translate.working': 'Translating…',
     'translate.downloading': 'Downloading the translation model… {percent}%',
