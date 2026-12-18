@@ -328,6 +328,17 @@ button.link {
     background: var(--surface);
 }
 
+.commit-refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 8px 0 0;
+}
+
+.commit-refs .badge {
+    margin-left: 0;
+}
+
 .commit-headline {
     margin: 8px 0;
     font-size: 1.15rem;
