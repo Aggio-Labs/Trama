@@ -6,12 +6,14 @@
     Licensed under the GNU General Public License v3.0 (see LICENSE).
 -->
 <script lang="ts">
+    import { untrack } from 'svelte'
     import { fetchCommitDetails, fetchFileHistory, type CommitDetails } from './details'
     import DiffView from './DiffView.svelte'
     import type { TokenSource } from './github'
     import type { Commit } from './history'
     import { formatDate as formatIn, language, t } from './i18n.svelte'
     import { languageName, translateMessage } from './translate'
+    import { translation } from './translation.svelte'
 
     interface Props {
         /** The token of the user. */
@@ -145,24 +147,37 @@
         return formatIn(date, true)
     }
 
-    // Translates the message of the commit shown into the language of Trama, or shows the original.
-    async function toggleTranslation() {
-        if (translated !== null) {
+    // The commit and the language of the translation shown or under way, to start it only once.
+    let translatedFor = ''
+
+    // Translates the message of each commit shown while the button of the bar asks for it, and again
+    // when the language changes; shows the original when it no longer does.
+    $effect(() => {
+        const wanted = translation.on && details ? `${details.oid}:${language()}` : ''
+        if (!wanted) {
             translated = null
             translationNote = ''
-            return
+            translatedFor = ''
+        } else if (wanted !== translatedFor) {
+            translatedFor = wanted
+            untrack(() => void translate())
         }
+    })
+
+    // Translates the message of the commit shown into the language of Trama.
+    async function translate() {
         if (!details) {
             return
         }
         const commitOid = shownOid
         const target = language()
+        translated = null
         translating = true
         downloaded = null
         translationNote = ''
         try {
             const result = await translateMessage(details.message, target, (loaded) => (downloaded = loaded))
-            if (shownOid !== commitOid) {
+            if (shownOid !== commitOid || !translation.on || language() !== target) {
                 return
             }
             if ('text' in result) {
@@ -252,20 +267,17 @@
             {details.author} · {formatDate(details.date)}
             {#if details.parents.length > 1}· {t('panel.merge', { count: details.parents.length })}{/if}
         </p>
-        <p class="commit-translation">
-            <button type="button" class="link-button" onclick={toggleTranslation} disabled={translating}>
-                {translated !== null ? t('translate.original') : t('translate.button')}
-            </button>
-            {#if translating}
-                <span class="muted">
+        {#if translating || translationNote}
+            <p class="muted commit-translation">
+                {#if translating}
                     {downloaded !== null && downloaded < 1
                         ? t('translate.downloading', { percent: Math.round(downloaded * 100) })
                         : t('translate.working')}
-                </span>
-            {:else if translationNote}
-                <span class="muted">{translationNote}</span>
-            {/if}
-        </p>
+                {:else}
+                    {translationNote}
+                {/if}
+            </p>
+        {/if}
         <p class="commit-id">
             <code title={t('panel.wholeId')}>{details.oid}</code>
             <button type="button" class="secondary" onclick={() => details && copyId(details.oid)}>

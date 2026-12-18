@@ -91,6 +91,7 @@ export const fr: Messages = {
     'panel.history': 'Historique',
     'panel.loadingCommit': 'Chargement du commit…',
     'translate.button': 'Traduire',
+    'translate.title': 'Afficher les messages des commits dans la langue de Trama',
     'translate.failed': 'La traduction a échoué : le modèle n’a pas pu être téléchargé ou lancé. Réessayez plus tard.',
     'translate.original': 'Voir l’original',
     'translate.working': 'Traduction…',

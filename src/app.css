@@ -339,6 +339,12 @@ button.link:hover {
     border-color: var(--bar-muted);
 }
 
+/* The button that translates the messages of the commits, in the bar */
+.translate-toggle[aria-pressed="true"] {
+    color: var(--bar-text);
+    border-color: var(--bar-muted);
+}
+
 /* The choice of the language, in the bar */
 .language-picker select {
     padding: 4px 8px;
