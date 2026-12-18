@@ -1,10 +1,10 @@
-# Trama
-
-<!--
-    The banner of Trama goes here, once its logo is drawn: a <picture> with a
-    copy for the light mode and one for the dark mode (see Markdown in the
-    conventions of Aggio Labs).
--->
+<h1>
+    <picture>
+        <source media="(prefers-color-scheme: dark)"
+            srcset=".github/assets/banner-dark.svg">
+        <img alt="Trama" src=".github/assets/banner-light.svg" width="453">
+    </picture>
+</h1>
 
 A Git viewer on the web: sign in with GitHub, pick a repository, and see the
 graph of its commits and branches. Trama only reads; it never changes a
@@ -90,4 +90,5 @@ Trama is free software, under the [GNU General Public License v3](LICENSE).
 | `worker` | The server of the sign-in with GitHub, and how to set it up |
 | `Conventions` | The rules of this repository |
 | `.github/workflows` | The checks of Aggio Labs and the publication on GitHub Pages |
+| `.github/assets` | The banner of this README, for a light and a dark page |
 | `.github/linters` | The copies of the settings of HTML and CSS of Aggio Labs |
