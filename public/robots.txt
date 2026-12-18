@@ -1,0 +1,5 @@
+# robots.txt: every page of Trama may be read by the search engines; the sitemap lists them.
+User-agent: *
+Allow: /
+
+Sitemap: https://aggio-labs.github.io/Trama/sitemap.xml

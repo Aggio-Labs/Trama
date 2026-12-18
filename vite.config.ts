@@ -6,11 +6,13 @@
 
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vite'
+import { site } from './site'
 
 export default defineConfig({
     // Relative paths, so the build runs under https://aggio-labs.github.io/Trama/ as anywhere else.
     base: './',
-    plugins: [svelte()],
+    // site: the texts the search engines read, the pages about Trama and the sitemap (see site.ts).
+    plugins: [svelte(), site()],
     build: {
         // Transformers.js (the translator for the browsers that have none) is a chunk of its own,
         // loaded only at the first translation; it is larger than the default limit.
