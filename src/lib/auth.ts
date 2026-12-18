@@ -6,6 +6,7 @@
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
 import { GitHubError } from './github'
+import { t } from './i18n.svelte'
 
 /** The Client ID of the GitHub App, given to the build (TRAMA_CLIENT_ID). */
 export const clientId: string = import.meta.env.VITE_GITHUB_CLIENT_ID ?? ''
@@ -87,10 +88,10 @@ export async function finishSignIn(): Promise<boolean> {
     sessionStorage.removeItem(pendingKey)
     window.history.replaceState(null, '', `${window.location.pathname}${pending?.hash ?? ''}`)
     if (denied) {
-        throw new GitHubError('The sign-in with GitHub was cancelled.')
+        throw new GitHubError(t('error.signInCancelled'))
     }
     if (!pending || pending.state !== state) {
-        throw new GitHubError('The sign-in with GitHub did not come from this page. Try again.')
+        throw new GitHubError(t('error.signInForeign'))
     }
     const answer = await callWorker('/token', {
         code,
@@ -105,14 +106,14 @@ export async function finishSignIn(): Promise<boolean> {
 export async function accessToken(): Promise<string> {
     const session = readSession()
     if (!session) {
-        throw new GitHubError('Sign in with GitHub first.', true)
+        throw new GitHubError(t('error.signInFirst'), true)
     }
     if (session.expiresAt === null || session.expiresAt - Date.now() > 60_000) {
         return session.accessToken
     }
     if (!session.refreshToken) {
         signOut()
-        throw new GitHubError('The sign-in has expired. Sign in with GitHub again.', true)
+        throw new GitHubError(t('error.signInExpired'), true)
     }
     renewal ??= renew(session.refreshToken).finally(() => (renewal = null))
     return renewal
@@ -126,7 +127,7 @@ async function renew(refreshToken: string): Promise<string> {
         return answer.access_token!
     } catch {
         signOut()
-        throw new GitHubError('The sign-in has expired. Sign in with GitHub again.', true)
+        throw new GitHubError(t('error.signInExpired'), true)
     }
 }
 
@@ -145,11 +146,11 @@ async function callWorker(path: string, body: Record<string, unknown>): Promise<
             body: JSON.stringify(body),
         })
     } catch {
-        throw new GitHubError('The sign-in server cannot be reached. Try again later.')
+        throw new GitHubError(t('error.authUnreachable'))
     }
     const answer = (await response.json().catch(() => ({}))) as TokenAnswer
     if (!response.ok || !answer.access_token) {
-        throw new GitHubError(`GitHub refused the sign-in (${answer.error_description || answer.error || response.status}).`)
+        throw new GitHubError(t('error.signInRefused', { reason: answer.error_description || answer.error || String(response.status) }))
     }
     return answer
 }

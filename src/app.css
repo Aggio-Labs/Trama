@@ -339,6 +339,32 @@ button.link:hover {
     border-color: var(--bar-muted);
 }
 
+/* The choice of the language, in the bar */
+.language-picker select {
+    padding: 4px 8px;
+    font: inherit;
+    color: var(--bar-muted);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.language-picker select:hover {
+    color: var(--bar-text);
+    border-color: var(--bar-muted);
+}
+
+.language-picker select:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+}
+
+.language-picker option {
+    color: var(--text);
+    background: var(--surface);
+}
+
 /* The content under the bar */
 .content {
     height: calc(100vh - var(--bar-height));

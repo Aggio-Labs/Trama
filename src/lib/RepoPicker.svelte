@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
     import type { RepositorySummary } from './github'
+    import { t } from './i18n.svelte'
 
     interface Props {
         /** The repositories of the user, or null while they load. */
@@ -36,35 +37,36 @@
 </script>
 
 <section class="panel">
-    <h1>Pick a repository</h1>
+    <h1>{t('picker.title')}</h1>
     <form class="pick" onsubmit={submit}>
-        <label for="repository">Repository</label>
-        <input id="repository" type="search" bind:value={filter} placeholder="owner/name, or a part of the name" spellcheck="false">
-        <button type="submit" class="primary">Open</button>
+        <label for="repository">{t('picker.label')}</label>
+        <input id="repository" type="search" bind:value={filter} placeholder={t('picker.placeholder')} spellcheck="false">
+        <button type="submit" class="primary">{t('picker.open')}</button>
     </form>
     {#if repositories === null}
-        <p class="muted">Loading your repositories…</p>
+        <p class="muted">{t('picker.loading')}</p>
     {:else}
         <ul class="repositories">
             {#each shown as repository (repository.nameWithOwner)}
                 <li>
                     <button type="button" class="repository" onclick={() => onpick(repository.nameWithOwner)}>
                         <span class="repository-name">{repository.nameWithOwner}</span>
-                        {#if repository.isPrivate}<span class="badge">private</span>{/if}
+                        {#if repository.isPrivate}<span class="badge">{t('picker.private')}</span>{/if}
                         {#if repository.description}
                             <span class="repository-description">{repository.description}</span>
                         {/if}
                     </button>
                 </li>
             {:else}
-                <li class="muted">No repository of yours matches. Type owner/name to open any repository.</li>
+                <li class="muted">{t('picker.none')}</li>
             {/each}
         </ul>
     {/if}
     {#if installUrl}
         <p class="muted">
-            A repository is missing? <a href={installUrl} target="_blank" rel="noreferrer">Install Trama</a> on its
-            owner, then come back.
+            {t('picker.missingBefore')}
+            <a href={installUrl} target="_blank" rel="noreferrer">{t('picker.missingLink')}</a>
+            {t('picker.missingAfter')}
         </p>
     {/if}
 </section>

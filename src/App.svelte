@@ -18,6 +18,8 @@
     } from './lib/github'
     import CommitPanel from './lib/CommitPanel.svelte'
     import GraphView from './lib/GraphView.svelte'
+    import { t } from './lib/i18n.svelte'
+    import LanguagePicker from './lib/LanguagePicker.svelte'
     import { RepositoryHistory } from './lib/history'
     import { layout, type Layout } from './lib/layout'
     import Logo from './lib/Logo.svelte'
@@ -215,19 +217,20 @@
             <RepoSwitcher current={route} {recent} {repositories} onpick={pick} />
         </span>
     {/if}
-    {#if viewer}
-        <span class="viewer">
+    <span class="viewer">
+        <LanguagePicker />
+        {#if viewer}
             <img src={viewer.avatarUrl} alt="" width="24" height="24">
             <span class="viewer-login">{viewer.login}</span>
-            <button type="button" class="link" onclick={signOut}>Sign out</button>
-        </span>
-    {/if}
+            <button type="button" class="link" onclick={signOut}>{t('bar.signOut')}</button>
+        {/if}
+    </span>
 </header>
 
 <main class="content">
     {#if !viewer}
         {#if signingIn}
-            <p class="muted centered">Signing in…</p>
+            <p class="muted centered">{t('app.signingIn')}</p>
         {:else}
             <SignIn onsignin={signIn} onstart={auth.startSignIn} error={signInError} busy={signingIn} />
         {/if}
@@ -236,7 +239,7 @@
     {:else if repositoryError}
         <section class="panel">
             <p class="error" role="alert">{repositoryError}</p>
-            <p><a href="#/">Pick another repository</a></p>
+            <p><a href="#/">{t('app.pickAnother')}</a></p>
         </section>
     {:else if history && graph.rows.length > 0}
         <div class="repository-view" class:with-panel={selected !== ''}>
@@ -265,6 +268,6 @@
             {/if}
         </div>
     {:else}
-        <p class="muted centered">Loading the commits of {route}…</p>
+        <p class="muted centered">{t('app.loadingCommits', { name: route })}</p>
     {/if}
 </main>

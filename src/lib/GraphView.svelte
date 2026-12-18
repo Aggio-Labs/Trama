@@ -8,6 +8,7 @@
 -->
 <script lang="ts">
     import type { Branch, Commit, Tag } from './history'
+    import { formatDate, language, t } from './i18n.svelte'
     import type { Layout, Row } from './layout'
 
     interface Props {
@@ -89,6 +90,7 @@
     $effect(() => {
         void fontsReady
         void picturesLoaded
+        void language()
         draw(graph.rows, scrollTop, viewWidth, viewHeight, hovered, labels, selected)
     })
 
@@ -240,13 +242,8 @@
             }
 
             const textX = refColumnWidth + graphWidth + 8
-            const date = new Date(commit.date).toLocaleDateString(undefined, {
-                year: 'numeric',
-                month: 'short',
-                day: 'numeric',
-            })
             // Only the date at the right, always whole: the headline is cut instead.
-            const right = date
+            const right = formatDate(commit.date)
             const rightWidth = context.measureText(right).width
             context.fillStyle = colors.muted
             context.fillText(right, width - rightWidth - 12, rowY + 1)
@@ -396,7 +393,7 @@
         bind:this={canvas}
         style:width="{viewWidth}px"
         style:height="{viewHeight}px"
-        aria-label="The graph of the commits: {graph.rows.length} commits loaded"
+        aria-label={t('graph.label', { count: graph.rows.length })}
     ></canvas>
     <div
         class="graph-spacer"
@@ -405,6 +402,7 @@
     ></div>
 </div>
 <p class="graph-status">
-    {graph.rows.length} commits, {branches.length} branches, {tags.length} tags
-    {#if loading}· loading…{:else if !hasMore}· the whole history{/if}
+    {t('graph.commits', { count: graph.rows.length })}, {t('graph.branches', { count: branches.length })},
+    {t('graph.tags', { count: tags.length })}
+    {#if loading}· {t('graph.loading')}{:else if !hasMore}· {t('graph.whole')}{/if}
 </p>

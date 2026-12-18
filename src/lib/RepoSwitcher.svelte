@@ -8,6 +8,7 @@
 <script lang="ts">
     import { tick } from 'svelte'
     import type { RepositorySummary } from './github'
+    import { t } from './i18n.svelte'
 
     interface Props {
         /** The owner/name of the repository open. */
@@ -94,11 +95,11 @@
             <path d="M3 4.5l3 3 3-3" />
         </svg>
     </button>
-    <a class="switcher-github" href="https://github.com/{current}" target="_blank" rel="noreferrer" title="Open on GitHub">
+    <a class="switcher-github" href="https://github.com/{current}" target="_blank" rel="noreferrer" title={t('switcher.openOnGitHub')}>
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
             <path d="M8 2h4v4M12 2L6.5 7.5M10 8.5V12H2V4h3.5" />
         </svg>
-        <span class="visually-hidden">Open {current} on GitHub</span>
+        <span class="visually-hidden">{t('switcher.openNamedOnGitHub', { name: current })}</span>
     </a>
     {#if open}
         <div class="switcher-menu">
@@ -108,11 +109,11 @@
                 oninput={() => (active = 0)}
                 {onkeydown}
                 type="search"
-                placeholder="Go to a repository: owner/name"
+                placeholder={t('switcher.placeholder')}
                 spellcheck="false"
-                aria-label="Repository to open"
+                aria-label={t('switcher.field')}
             >
-            <ul class="switcher-list" role="listbox" aria-label="Repositories">
+            <ul class="switcher-list" role="listbox" aria-label={t('switcher.list')}>
                 {#each choices as name, index (name)}
                     <li role="option" aria-selected={index === active}>
                         <button
@@ -123,13 +124,13 @@
                             onclick={() => pick(name)}
                         >
                             {name}
-                            {#if name === typed}<span class="muted">open</span>
-                            {:else if recent.includes(name)}<span class="muted">recent</span>{/if}
+                            {#if name === typed}<span class="muted">{t('switcher.open')}</span>
+                            {:else if recent.includes(name)}<span class="muted">{t('switcher.recent')}</span>{/if}
                         </button>
                     </li>
                 {:else}
                     <li class="switcher-empty muted">
-                        {repositories === null ? 'Loading your repositories…' : 'No repository matches. Type owner/name.'}
+                        {repositories === null ? t('switcher.loading') : t('switcher.none')}
                     </li>
                 {/each}
             </ul>

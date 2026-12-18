@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
     import { parsePatch } from './details'
+    import { t } from './i18n.svelte'
 
     interface Props {
         /** The differences in the unified format, or null when GitHub gives none. */
@@ -19,7 +20,7 @@
 </script>
 
 {#if !patch}
-    <p class="muted diff-empty">No differences to show: the file is binary, too large, or only renamed.</p>
+    <p class="muted diff-empty">{t('diff.none')}</p>
 {:else}
     <div class="diff-scroller">
         <table class="diff">
