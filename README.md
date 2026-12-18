@@ -10,8 +10,8 @@ Trama is an open-source project of Aggio Labs, under the GNU GPL v3.
 
 Open <https://aggio-labs.github.io/Trama/>, sign in with GitHub, and pick a
 repository. Click a commit to see the files it changed and their differences,
-and the history of each file. Trama asks GitHub to read the repositories only. To see a private
-repository, install Trama on its owner when GitHub asks.
+and the history of each file. Trama asks GitHub to read the repositories only.
+To see a private repository, install Trama on its owner when GitHub asks.
 
 ## Build It
 
