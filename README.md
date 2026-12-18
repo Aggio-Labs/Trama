@@ -1,16 +1,57 @@
 # Trama
 
+<!--
+    The banner of Trama goes here, once its logo is drawn: a <picture> with a
+    copy for the light mode and one for the dark mode (see Markdown in the
+    conventions of Aggio Labs).
+-->
+
 A Git viewer on the web: sign in with GitHub, pick a repository, and see the
 graph of its commits and branches. Trama only reads; it never changes a
 repository.
 
 Trama is an open-source project of Aggio Labs, under the GNU GPL v3.
 
+**Try it: <https://aggio-labs.github.io/Trama/>**
+
+## What It Does
+
+- **The graph of the commits**: each branch in a lane of its own colour, its
+  name at its tip, the default branch labelled apart; each row gives the
+  message, the author, the date and the short hash of its commit.
+- **Any size of repository**: the commits load by pages as the graph scrolls,
+  and only the rows on the screen are drawn, so a history of thousands of
+  commits stays smooth.
+- **A click on a commit** opens it on GitHub.
+- **An address for each repository** (`#/<owner>/<name>`), to come back to it
+  or to send it to someone.
+- **The dark mode** of the computer, followed by itself.
+
+For whom: anyone who works with Git on GitHub and wants to see how the branches
+of a repository grew and joined, without installing anything.
+
 ## Use It
 
-Open <https://aggio-labs.github.io/Trama/>, sign in with GitHub, and pick a
-repository. Trama asks GitHub to read the repositories only. To see a private
-repository, install Trama on its owner when GitHub asks.
+1. Open <https://aggio-labs.github.io/Trama/> and choose **Sign in with
+   GitHub**.
+2. Pick a repository in the list, or type a part of its name to find it.
+3. Scroll down the graph to go back in time; click a commit to open it on
+   GitHub.
+
+To see a private repository, install Trama on its owner (your account or an
+organization) when GitHub asks, or later from the link under the list of
+repositories.
+
+## What Trama Can See
+
+- Trama signs in through a GitHub App that asks for one permission only:
+  **Contents: Read-only**. It cannot create a branch, push, merge or change
+  anything.
+- It reads only the repositories you can read, and a private one only where
+  you installed it.
+- Your token stays in your browser. It goes only to GitHub, and to the small
+  server of the sign-in (`worker`), which renews it every 8 hours and keeps
+  nothing.
 
 ## Build It
 
@@ -22,6 +63,22 @@ npm run dev      # serves the app at http://localhost:5173
 npm run check    # checks the TypeScript and the Svelte
 npm run build    # builds the app in dist
 ```
+
+A copy built without the settings of the GitHub App asks for a fine-grained
+personal access token, read only, instead of the sign-in with GitHub, so it can
+be tried at once. To set up the sign-in of your own copy, follow
+[worker/README.md](worker/README.md).
+
+## Contribute
+
+Issues and pull requests are welcome. Read first the
+[conventions of this repository](Conventions/README.md) and those of
+[Aggio Labs](https://github.com/Aggio-Labs/.github/tree/main/conventions), and
+run the checks listed in [AGENTS.md](AGENTS.md) before each commit.
+
+## Licence
+
+Trama is free software, under the [GNU General Public License v3](LICENSE).
 
 ## The Folders
 
