@@ -28,6 +28,7 @@
     import RepoPicker from './lib/RepoPicker.svelte'
     import RepoSwitcher from './lib/RepoSwitcher.svelte'
     import SignIn from './lib/SignIn.svelte'
+    import SourceLink from './lib/SourceLink.svelte'
 
     // Where a personal access token is kept in this browser, when the build has no GitHub App
     // (a copy built without its settings, to try it).
@@ -337,6 +338,7 @@
             <span class="viewer-login">{viewer.login}</span>
             <button type="button" class="link" onclick={signOut}>{t('bar.signOut')}</button>
         {/if}
+        <SourceLink />
     </span>
 </header>
 

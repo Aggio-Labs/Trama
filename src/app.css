@@ -327,6 +327,18 @@ button.large {
     border-radius: 50%;
 }
 
+/* The link to the code of Trama, at the end of the bar */
+.top-bar .source-link {
+    display: inline-flex;
+    padding: 4px;
+    color: var(--bar-muted);
+    border-radius: var(--radius);
+}
+
+.top-bar .source-link:hover {
+    color: var(--bar-text);
+}
+
 button.link {
     padding: 4px 10px;
     color: var(--bar-muted);

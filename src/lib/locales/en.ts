@@ -15,6 +15,7 @@ export const en = {
     'bar.language': 'Language',
     'bar.browserLanguage': 'Language of the browser ({language})',
     'bar.signOut': 'Sign out',
+    'bar.source': 'The code of Trama on GitHub',
 
     // The app
     'app.signingIn': 'Signing in…',
