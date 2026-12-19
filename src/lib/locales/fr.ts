@@ -11,6 +11,7 @@ export const fr: Messages = {
     'bar.language': 'Langue',
     'bar.browserLanguage': 'Langue du navigateur ({language})',
     'bar.signOut': 'Se déconnecter',
+    'bar.source': 'Le code de Trama sur GitHub',
 
     // The app
     'app.signingIn': 'Connexion…',

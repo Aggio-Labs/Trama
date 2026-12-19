@@ -11,6 +11,7 @@ export const es: Messages = {
     'bar.language': 'Idioma',
     'bar.browserLanguage': 'Idioma del navegador ({language})',
     'bar.signOut': 'Cerrar sesión',
+    'bar.source': 'El código de Trama en GitHub',
 
     // The app
     'app.signingIn': 'Iniciando sesión…',
