@@ -11,18 +11,9 @@ import { en, type Messages, type MessageKey } from './locales/en'
 import { es } from './locales/es'
 import { fr } from './locales/fr'
 import { it } from './locales/it'
+import { languages, type Language } from './locales/languages'
 
-/** The languages Trama speaks, by their code, each with its own name. */
-export const languages = {
-    de: 'Deutsch',
-    en: 'English',
-    es: 'Español',
-    fr: 'Français',
-    it: 'Italiano',
-} as const
-
-/** The code of a language Trama speaks. */
-export type Language = keyof typeof languages
+export { languages, type Language }
 
 const catalogs: Record<Language, Messages> = { de, en, es, fr, it }
 
