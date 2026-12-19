@@ -181,3 +181,7 @@ indent_style = unset
 indent_size = unset
 insert_final_newline = unset
 trim_trailing_whitespace = unset
+
+# The file Google Search Console gave to prove that Aggio Labs owns the site, kept as it comes.
+[public/google*.html]
+insert_final_newline = unset

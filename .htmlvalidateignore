@@ -1,0 +1,7 @@
+# .htmlvalidateignore: the pages html-validate leaves out, as in .gitignore.
+# The file Google Search Console gave to prove that Aggio Labs owns the site: one line of text,
+# kept as it comes.
+public/google*.html
+# What the tools make.
+node_modules/
+dist/
