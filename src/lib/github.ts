@@ -4,6 +4,7 @@
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
+import { DemoSource } from './demo'
 import { t } from './i18n.svelte'
 
 const endpoint = 'https://api.github.com/graphql'
@@ -21,15 +22,23 @@ export class GitHubError extends Error {
     }
 }
 
-/** A token, or a function that gives one (renewed when it expires). */
-export type TokenSource = string | (() => Promise<string>)
+/** A token, a function that gives one (renewed when it expires), or the demo, which reads no GitHub. */
+export type TokenSource = string | (() => Promise<string>) | DemoSource
+
+// The token of a source; the demo has none, so what it cannot answer is out of the demo.
+async function tokenOf(source: TokenSource): Promise<string> {
+    if (source instanceof DemoSource) {
+        throw new GitHubError(t('demo.outside'))
+    }
+    return typeof source === 'string' ? source : await source()
+}
 
 /**
  * Sends a GraphQL query to GitHub with the token of the user and returns its data.
  * Throws a GitHubError when the request fails or GitHub answers with errors.
  */
 export async function query<T>(source: TokenSource, text: string, variables: Record<string, unknown> = {}): Promise<T> {
-    const token = typeof source === 'string' ? source : await source()
+    const token = await tokenOf(source)
     let response: Response
     try {
         response = await fetch(endpoint, {
@@ -55,7 +64,7 @@ export async function query<T>(source: TokenSource, text: string, variables: Rec
 
 /** Reads a path of the REST API of GitHub with the token of the user, and returns its JSON. */
 export async function rest<T>(source: TokenSource, path: string): Promise<T> {
-    const token = typeof source === 'string' ? source : await source()
+    const token = await tokenOf(source)
     let response: Response
     try {
         response = await fetch(`https://api.github.com${path}`, {
