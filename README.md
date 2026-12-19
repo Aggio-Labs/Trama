@@ -80,6 +80,29 @@ Issues and pull requests are welcome. Read first the
 [Aggio Labs](https://github.com/Aggio-Labs/.github/tree/main/conventions), and
 run the checks listed in [AGENTS.md](AGENTS.md) before each commit.
 
+## Credits
+
+Trama stands on the work of others. Each service, model and library it uses,
+and what for:
+
+| What | By | What Trama uses it for |
+| --- | --- | --- |
+| [GitHub](https://docs.github.com/) | GitHub | The sign-in, through a [GitHub App](https://docs.github.com/en/apps); the commits, branches and files, read by its [GraphQL](https://docs.github.com/en/graphql) and [REST](https://docs.github.com/en/rest) APIs; the hosting of the site ([GitHub Pages](https://docs.github.com/en/pages)) and its build ([GitHub Actions](https://docs.github.com/en/actions)) |
+| [Cloudflare Workers](https://developers.cloudflare.com/workers/) | Cloudflare | The small server of the sign-in (`worker`), which trades the code GitHub gives for a token and renews it, keeping nothing |
+| [Translator API](https://developer.chrome.com/docs/ai/translator-api) | Google (Chrome), Microsoft ([Edge](https://learn.microsoft.com/microsoft-edge/web-ai/translator-api)) | Translates the messages of the commits on the computer of the user, in the browsers that have it built in |
+| [Opus-MT](https://github.com/Helsinki-NLP/Opus-MT) | Language Technology Research Group, University of Helsinki (CC BY 4.0) | The translation models of the other browsers (Firefox, Safari, Vivaldi...) |
+| [Transformers.js](https://huggingface.co/docs/transformers.js) | Hugging Face (Apache 2.0) | Runs the Opus-MT models in the page; the [Hugging Face Hub](https://huggingface.co/Xenova) hosts the models, converted for the web by Xenova |
+| [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) | Microsoft (MIT) | The engine that runs the models of Transformers.js in the browser |
+| [franc](https://github.com/wooorm/franc) | Titus Wormer (MIT) | Finds the language a commit message is written in, before it is translated |
+| [Svelte](https://svelte.dev/) | The Svelte contributors (MIT) | The framework of the app |
+| [Vite](https://vite.dev/) | The Vite contributors (MIT) | Builds the app and its site |
+| [TypeScript](https://www.typescriptlang.org/) | Microsoft (Apache 2.0) | The language of the code |
+| [Space Grotesk](https://github.com/floriankarsten/space-grotesk) | Florian Karsten (SIL Open Font License) | The font of Trama and of Aggio Labs |
+
+Trama is not affiliated with these companies or projects; their names and marks
+belong to their owners. The page about Trama
+(<https://aggio-labs.github.io/Trama/about/>) credits them in each language.
+
 ## Licence
 
 Trama is free software, under the [GNU General Public License v3](LICENSE).
