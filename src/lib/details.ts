@@ -5,7 +5,9 @@
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
-import { query, rest, type TokenSource } from './github'
+import { DemoSource } from './demo'
+import { GitHubError, query, rest, type TokenSource } from './github'
+import { t } from './i18n.svelte'
 import type { Commit } from './history'
 
 /** A file changed by a commit. */
@@ -54,6 +56,9 @@ interface RestCommit {
 
 /** Returns the message and the changed files of a commit. */
 export async function fetchCommitDetails(token: TokenSource, owner: string, name: string, oid: string): Promise<CommitDetails> {
+    if (token instanceof DemoSource) {
+        return demoCommitDetails(token, oid)
+    }
     const data = await rest<RestCommit>(token, `/repos/${owner}/${name}/commits/${oid}?per_page=${filesPerPage}`)
     const files = data.files ?? []
     return {
@@ -75,6 +80,25 @@ export async function fetchCommitDetails(token: TokenSource, owner: string, name
     }
 }
 
+// The message and the changed files of a commit of the demo.
+function demoCommitDetails(demo: DemoSource, oid: string): CommitDetails {
+    const commit = demo.commit(oid)
+    const details = demo.details(oid)
+    if (!commit || !details) {
+        throw new GitHubError(t('demo.outside'))
+    }
+    return {
+        oid,
+        message: details.message,
+        author: commit.author,
+        date: commit.date,
+        url: commit.url,
+        parents: commit.parents,
+        files: details.files,
+        truncated: details.truncated,
+    }
+}
+
 /** One page of the history of a file: the commits that changed it, the newest first. */
 export interface FileHistoryPage {
     commits: Commit[]
@@ -91,6 +115,9 @@ export async function fetchFileHistory(
     path: string,
     after: string | null = null,
 ): Promise<FileHistoryPage> {
+    if (token instanceof DemoSource) {
+        return { commits: token.fileHistory(fromOid, path), cursor: null, hasMore: false }
+    }
     const data = await query<{
         repository: {
             object: {

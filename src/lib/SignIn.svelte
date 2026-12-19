@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
     import { appConfigured } from './auth'
+    import { demoRepository } from './demo'
     import { language, t } from './i18n.svelte'
     import Logo from './Logo.svelte'
 
@@ -15,13 +16,15 @@
         onsignin: (token: string) => void
         /** Called to sign in with GitHub. */
         onstart: () => void
+        /** Called to open the demo, without signing in. */
+        ondemo: () => void
         /** The error of the last try, if any. */
         error: string
         /** True while the token is being checked. */
         busy: boolean
     }
 
-    let { onsignin, onstart, error, busy }: Props = $props()
+    let { onsignin, onstart, ondemo, error, busy }: Props = $props()
     let token = $state('')
 
     // The page about Trama in the language shown, written by the build (site.ts).
@@ -84,6 +87,12 @@
                 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">
                     {t('signIn.tokenHelpLink')}</a>{t('signIn.tokenHelpAfter')}
             </p>
+        </div>
+    {/if}
+    {#if demoRepository}
+        <div class="demo-offer">
+            <button type="button" class="large" onclick={ondemo} disabled={busy}>{t('demo.try')}</button>
+            <p class="muted">{t('demo.tryHelp', { name: demoRepository })}</p>
         </div>
     {/if}
     <div class="landing">

@@ -59,6 +59,14 @@ repeated here.
   names the sitemap, and `public/social.png` is the card of a link shared.
   *Why: an app drawn by JavaScript shows a search engine an empty page; text in
   the HTML itself, in every language, lets Trama be found.*
+- **A demo without signing in**, offered under the sign-in only: the build
+  (`demo.ts`, a plugin of Vite) records the history of Trama itself with the
+  read-only token of the workflow, into `demo.json` (every commit, the files
+  each changed, their differences up to 20,000 characters), and names it in
+  `<meta name="trama-demo">`. `src/lib/demo.ts` answers from it what GitHub
+  answers otherwise. Without a token the build has no demo, and the app offers
+  none. *Why: a visitor sees what Trama does before giving it access to their
+  account; no token of anyone is ever in the page.*
 - **Every file starts with its header** (conventions/Files.md of Aggio Labs):
   its name, what it holds, then `Copyright (C) <year> Samuel` and the licence,
   GNU GPL v3.

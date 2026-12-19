@@ -32,9 +32,11 @@ jobs:
       - run: npm ci
       - run: npm run check
       # The GitHub App and the Worker of the sign-in (variables of the repository, not secrets);
-      # without them, the build asks for a personal access token instead.
+      # without them, the build asks for a personal access token instead. The token of the run
+      # (read only) records the history of Trama for the demo (demo.ts).
       - run: npm run build
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_GITHUB_CLIENT_ID: ${{ vars.TRAMA_CLIENT_ID }}
           VITE_GITHUB_APP_SLUG: ${{ vars.TRAMA_APP_SLUG }}
           VITE_AUTH_URL: ${{ vars.TRAMA_AUTH_URL }}
