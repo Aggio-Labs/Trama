@@ -41,6 +41,15 @@ export const en = {
     'signIn.tokenHelpLink': 'fine-grained token',
     'signIn.tokenHelpAfter': ', read only. The token stays in this browser and is sent to GitHub only.',
 
+    // The demo, before the sign-in: the history of a public repository, recorded by the build
+    'demo.try': 'Try the demo',
+    'demo.tryHelp': 'See the history of {name} in Trama, without signing in.',
+    'demo.badge': 'Demo',
+    'demo.signIn': 'Sign in with GitHub',
+    'demo.onlyRepository': 'The demo shows only {name}. Sign in with GitHub to open your repositories.',
+    'demo.outside': 'The demo does not have this. Sign in with GitHub to see it.',
+    'demo.unavailable': 'The demo cannot be loaded. Try again later.',
+
     // The choice of a repository
     'picker.title': 'Pick a repository',
     'picker.label': 'Repository',

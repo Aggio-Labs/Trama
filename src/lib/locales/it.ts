@@ -37,6 +37,15 @@ export const it: Messages = {
     'signIn.tokenHelpLink': 'token a grana fine',
     'signIn.tokenHelpAfter': ', in sola lettura. Il token resta in questo browser ed è inviato solo a GitHub.',
 
+    // The demo, before the sign-in: the history of a public repository, recorded by the build
+    'demo.try': 'Prova la demo',
+    'demo.tryHelp': 'Guarda la cronologia di {name} in Trama, senza accedere.',
+    'demo.badge': 'Demo',
+    'demo.signIn': 'Accedi con GitHub',
+    'demo.onlyRepository': 'La demo mostra solo {name}. Accedi con GitHub per aprire i tuoi repository.',
+    'demo.outside': 'La demo non contiene questo. Accedi con GitHub per vederlo.',
+    'demo.unavailable': 'La demo non può essere caricata. Riprova più tardi.',
+
     // The choice of a repository
     'picker.title': 'Scegli un repository',
     'picker.label': 'Repository',

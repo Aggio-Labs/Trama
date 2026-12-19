@@ -461,6 +461,25 @@ button.link:hover {
     text-align: left;
 }
 
+/* The demo: offered under the sign-in, then marked in the bar while it is open */
+.demo-offer {
+    margin-top: 24px;
+}
+
+.demo-offer p {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+}
+
+.demo-badge {
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--bar);
+    background: var(--bar-text);
+    border-radius: var(--radius);
+}
+
 /* What Trama is, under the sign-in: for every visitor, and the search engines */
 .landing {
     margin: 40px 0 24px;

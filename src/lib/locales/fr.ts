@@ -38,6 +38,15 @@ export const fr: Messages = {
     'signIn.tokenHelpLink': 'jeton à granularité fine',
     'signIn.tokenHelpAfter': ', en lecture seule. Le jeton reste dans ce navigateur et n’est envoyé qu’à GitHub.',
 
+    // The demo, before the sign-in: the history of a public repository, recorded by the build
+    'demo.try': 'Essayer la démo',
+    'demo.tryHelp': 'Voir l’historique de {name} dans Trama, sans se connecter.',
+    'demo.badge': 'Démo',
+    'demo.signIn': 'Se connecter avec GitHub',
+    'demo.onlyRepository': 'La démo montre seulement {name}. Connectez-vous avec GitHub pour ouvrir vos dépôts.',
+    'demo.outside': 'La démo ne contient pas cela. Connectez-vous avec GitHub pour le voir.',
+    'demo.unavailable': 'La démo ne peut pas être chargée. Réessayez plus tard.',
+
     // The choice of a repository
     'picker.title': 'Choisir un dépôt',
     'picker.label': 'Dépôt',

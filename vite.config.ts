@@ -6,13 +6,15 @@
 
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vite'
+import { demo } from './demo'
 import { site } from './site'
 
 export default defineConfig({
     // Relative paths, so the build runs under https://aggio-labs.github.io/Trama/ as anywhere else.
     base: './',
     // site: the texts the search engines read, the pages about Trama and the sitemap (see site.ts).
-    plugins: [svelte(), site()],
+    // demo: the history of Trama recorded for the demo, with GITHUB_TOKEN (see demo.ts).
+    plugins: [svelte(), site(), demo()],
     // The translator of the page runs in a worker that loads its engine as a module.
     worker: { format: 'es' },
     build: {
