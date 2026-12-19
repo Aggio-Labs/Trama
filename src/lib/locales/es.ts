@@ -142,8 +142,8 @@ export const es: Messages = {
         'Trama funciona en el navegador. Inicie sesión con GitHub, elija un repositorio y aparece su grafo; '
         + 'los commits se cargan al desplazarse, incluso en un historial largo. Trama es libre y gratuito.',
     'home.alternative':
-        'Una alternativa en línea a GitKraken para leer un historial: el grafo en el navegador, sin instalar '
-        + 'nada.',
+        'Una alternativa libre y gratuita a GitKraken, Sourcetree, GitHub Desktop o Fork para leer un '
+        + 'historial: el grafo en el navegador, sin instalar nada.',
     'home.more': 'Más sobre Trama',
 
     // The page about Trama (about/), written by the build
@@ -171,12 +171,13 @@ export const es: Messages = {
         'Trama está hecho por Aggio Labs y publicado bajo la Licencia Pública General de GNU v3. No pide '
         + 'ningún servicio de pago.',
     'about.source': 'El código de Trama en GitHub',
-    'about.alternativeTitle': 'Una alternativa en línea a GitKraken',
+    'about.alternativeTitle': 'Una alternativa de código abierto a GitKraken, Sourcetree y otros clientes de Git',
     'about.alternative':
-        '¿Busca una alternativa a GitKraken que funcione en el navegador? Trama dibuja el mismo tipo de grafo '
-        + 'de commits, con cada rama y cada etiqueta, sin instalar nada y sin otra cuenta que GitHub. Solo lee: '
-        + 'para hacer commit, fusionar o rebasar, mantenga su cliente de Git habitual. Trama no está afiliado a '
-        + 'GitKraken.',
+        '¿Busca una alternativa libre y gratuita a GitKraken, Sourcetree, GitHub Desktop, Fork o Tower que '
+        + 'funcione en el navegador? Trama dibuja el mismo tipo de grafo de commits, con cada rama y cada '
+        + 'etiqueta, sin instalar nada y sin otra cuenta que GitHub. Su código es abierto, bajo la GNU GPL v3. '
+        + 'Solo lee: para hacer commit, fusionar o rebasar, mantenga su cliente de Git habitual. Trama no está '
+        + 'afiliado a ninguno de estos productos.',
     'about.questionsTitle': 'Preguntas',
     'about.changeQuestion': '¿Trama cambia mis repositorios?',
     'about.changeAnswer': 'No. Trama no tiene permiso de escritura; solo lee los commits, las ramas y los archivos.',

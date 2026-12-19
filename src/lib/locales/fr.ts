@@ -146,8 +146,8 @@ export const fr: Messages = {
         + 'apparaît ; les commits se chargent au défilement, même dans un long historique. Trama est libre et '
         + 'gratuit.',
     'home.alternative':
-        'Une alternative en ligne à GitKraken pour lire un historique : le graphe dans le navigateur, sans '
-        + 'rien installer.',
+        'Une alternative libre et gratuite à GitKraken, Sourcetree, GitHub Desktop ou Fork pour lire un '
+        + 'historique : le graphe dans le navigateur, sans rien installer.',
     'home.more': 'En savoir plus sur Trama',
 
     // The page about Trama (about/), written by the build
@@ -176,12 +176,13 @@ export const fr: Messages = {
         'Trama est fait par Aggio Labs et publié sous la licence publique générale GNU v3. Il ne demande '
         + 'aucun service payant.',
     'about.source': 'Le code de Trama sur GitHub',
-    'about.alternativeTitle': 'Une alternative en ligne à GitKraken',
+    'about.alternativeTitle': 'Une alternative open source à GitKraken, Sourcetree et aux autres clients Git',
     'about.alternative':
-        'Vous cherchez une alternative à GitKraken qui fonctionne dans le navigateur ? Trama dessine le même '
-        + 'genre de graphe des commits, avec chaque branche et chaque étiquette, sans rien installer et sans '
-        + 'autre compte que GitHub. Il ne fait que lire : pour committer, fusionner ou rebaser, gardez votre '
-        + 'client Git habituel. Trama n’est pas affilié à GitKraken.',
+        'Vous cherchez une alternative libre et gratuite à GitKraken, Sourcetree, GitHub Desktop, Fork ou '
+        + 'Tower qui fonctionne dans le navigateur ? Trama dessine le même genre de graphe des commits, avec '
+        + 'chaque branche et chaque étiquette, sans rien installer et sans autre compte que GitHub. Son code '
+        + 'est ouvert, sous licence GNU GPL v3. Il ne fait que lire : pour committer, fusionner ou rebaser, '
+        + 'gardez votre client Git habituel. Trama n’est affilié à aucun de ces produits.',
     'about.questionsTitle': 'Questions',
     'about.changeQuestion': 'Trama modifie-t-il mes dépôts ?',
     'about.changeAnswer':
