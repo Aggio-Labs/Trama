@@ -91,6 +91,7 @@
         <p>{t('home.what')}</p>
         <h2>{t('home.howTitle')}</h2>
         <p>{t('home.how')}</p>
+        <p>{t('home.alternative')}</p>
         <p><a href={aboutHref}>{t('home.more')}</a></p>
     </div>
 </section>

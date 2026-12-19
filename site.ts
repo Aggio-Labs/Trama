@@ -137,6 +137,7 @@ function homeContent(): string {
                         <p>${t('home.what')}</p>
                         <h2>${t('home.howTitle')}</h2>
                         <p>${t('home.how')}</p>
+                        <p>${t('home.alternative')}</p>
                         <p><a href="./${aboutPath('en')}">${t('home.more')}</a></p>
                     </div>
                 </section>
@@ -205,6 +206,8 @@ ${shows}\
                 </ul>
                 <h2>${t('about.safeTitle')}</h2>
                 <p>${t('about.safe')}</p>
+                <h2>${t('about.alternativeTitle')}</h2>
+                <p>${t('about.alternative')}</p>
                 <h2>${t('about.openTitle')}</h2>
                 <p>${t('about.open')}</p>
                 <p><a href="${sourceUrl}">${t('about.source')}</a></p>

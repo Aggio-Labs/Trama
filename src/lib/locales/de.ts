@@ -145,6 +145,9 @@ export const de: Messages = {
         'Trama läuft im Browser. Melden Sie sich mit GitHub an, wählen Sie ein Repository, und sein Graph '
         + 'erscheint; die Commits laden beim Scrollen, auch bei einer langen Geschichte. Trama ist frei und '
         + 'kostenlos.',
+    'home.alternative':
+        'Eine freie, quelloffene Alternative zu GitKraken, Sourcetree, GitHub Desktop oder Fork, um eine '
+        + 'Geschichte zu lesen: der Graph im Browser, ohne Installation.',
     'home.more': 'Mehr über Trama',
 
     // The page about Trama (about/), written by the build
@@ -173,6 +176,13 @@ export const de: Messages = {
         'Trama wird von Aggio Labs entwickelt und unter der GNU General Public License v3 veröffentlicht. Es '
         + 'verlangt keinen kostenpflichtigen Dienst.',
     'about.source': 'Der Code von Trama auf GitHub',
+    'about.alternativeTitle': 'Eine Open-Source-Alternative zu GitKraken, Sourcetree und anderen Git-Clients',
+    'about.alternative':
+        'Suchen Sie eine freie, quelloffene Alternative zu GitKraken, Sourcetree, GitHub Desktop, Fork oder '
+        + 'Tower, die im Browser läuft? Trama zeichnet die gleiche Art von Commit-Graphen, mit jedem Branch und '
+        + 'jedem Tag, ohne Installation und ohne ein anderes Konto als GitHub. Sein Code ist offen, unter der '
+        + 'GNU GPL v3. Es liest nur: Zum Committen, Zusammenführen oder Rebasen behalten Sie Ihren gewohnten '
+        + 'Git-Client. Trama ist mit keinem dieser Produkte verbunden.',
     'about.questionsTitle': 'Fragen',
     'about.changeQuestion': 'Ändert Trama meine Repositorys?',
     'about.changeAnswer':
