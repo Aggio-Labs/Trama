@@ -263,7 +263,7 @@
                 {#each refs.get(details.oid) ?? [] as ref (ref)}<span class="badge">{ref}</span>{/each}
             </p>
         {/if}
-        <h2 class="commit-headline">{headline}</h2>
+        <h2 class="commit-headline" class:translated={translated !== null}>{headline}</h2>
         <p class="muted commit-meta">
             {details.author} · {formatDate(details.date)}
             {#if details.parents.length > 1}· {t('panel.merge', { count: details.parents.length })}{/if}
@@ -286,7 +286,7 @@
             </button>
         </p>
         {#if body}
-            <pre class="commit-body">{body}</pre>
+            <pre class="commit-body" class:translated={translated !== null}>{body}</pre>
         {/if}
         <h3 class="files-title">
             {t('panel.filesChanged', { count: details.files.length })}
