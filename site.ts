@@ -19,6 +19,30 @@ export const siteUrl = 'https://aggio-labs.github.io/Trama/'
 // The code of Trama, linked from the page about it.
 const sourceUrl = 'https://github.com/Aggio-Labs/Trama'
 
+// What Trama uses of others, credited on the page about Trama: its name, the page of its platform or
+// its documentation, and the key of what it is used for (conventions/Credits.md of Aggio Labs).
+const credits = [
+    { name: 'GitHub', url: 'https://docs.github.com/', key: 'about.creditGithub' },
+    { name: 'Cloudflare Workers', url: 'https://developers.cloudflare.com/workers/', key: 'about.creditCloudflare' },
+    {
+        name: 'Translator API',
+        url: 'https://developer.chrome.com/docs/ai/translator-api',
+        key: 'about.creditTranslator',
+    },
+    { name: 'Opus-MT', url: 'https://github.com/Helsinki-NLP/Opus-MT', key: 'about.creditOpusMt' },
+    {
+        name: 'Transformers.js',
+        url: 'https://huggingface.co/docs/transformers.js',
+        key: 'about.creditTransformers',
+    },
+    { name: 'ONNX Runtime Web', url: 'https://onnxruntime.ai/docs/tutorials/web/', key: 'about.creditOnnx' },
+    { name: 'franc', url: 'https://github.com/wooorm/franc', key: 'about.creditFranc' },
+    { name: 'Svelte', url: 'https://svelte.dev/', key: 'about.creditSvelte' },
+    { name: 'Vite', url: 'https://vite.dev/', key: 'about.creditVite' },
+    { name: 'TypeScript', url: 'https://www.typescriptlang.org/', key: 'about.creditTypescript' },
+    { name: 'Space Grotesk', url: 'https://github.com/floriankarsten/space-grotesk', key: 'about.creditFont' },
+] as const
+
 // The picture of a link shared (1200 by 630 pixels), in public.
 const socialImage = 'social.png'
 
@@ -193,6 +217,13 @@ function aboutPage(language: Language, styleSheets: string[]): string {
                 + `                    <dd>${t(`about.${key}Answer`)}</dd>\n`,
         )
         .join('')
+    const credited = credits
+        .map(
+            (credit) =>
+                `                    <dt><a href="${credit.url}">${credit.name}</a></dt>\n`
+                + `                    <dd>${t(credit.key)}</dd>\n`,
+        )
+        .join('')
     return `<!DOCTYPE html>
 <!--
     ${path}index.html: the page about Trama (${language}), written by the build (site.ts)
@@ -231,6 +262,12 @@ ${shows}\
                 <h2>${t('about.openTitle')}</h2>
                 <p>${t('about.open')}</p>
                 <p><a href="${sourceUrl}">${t('about.source')}</a></p>
+                <h2>${t('about.creditsTitle')}</h2>
+                <p>${t('about.creditsIntro')}</p>
+                <dl class="questions credits">
+${credited}\
+                </dl>
+                <p class="credits-note">${t('about.creditsNote')}</p>
                 <h2>${t('about.questionsTitle')}</h2>
                 <dl class="questions">
 ${questions}\
