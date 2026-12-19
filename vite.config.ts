@@ -13,6 +13,8 @@ export default defineConfig({
     base: './',
     // site: the texts the search engines read, the pages about Trama and the sitemap (see site.ts).
     plugins: [svelte(), site()],
+    // The translator of the page runs in a worker that loads its engine as a module.
+    worker: { format: 'es' },
     build: {
         // Transformers.js (the translator for the browsers that have none) is a chunk of its own,
         // loaded only at the first translation; it is larger than the default limit.
