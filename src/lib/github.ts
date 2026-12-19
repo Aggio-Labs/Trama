@@ -130,3 +130,35 @@ export async function fetchRepositories(token: TokenSource): Promise<RepositoryS
     )
     return data.viewer.repositories.nodes
 }
+
+/**
+ * Returns the headlines of the last commits of the default branch of the repositories pushed last:
+ * those the user is most likely to open, translated ahead of time while Trama waits.
+ */
+export async function fetchRecentHeadlines(token: TokenSource, repositories = 10, commits = 50): Promise<string[]> {
+    type Repository = {
+        defaultBranchRef: { target: { history?: { nodes: { messageHeadline: string }[] } } } | null
+    }
+    const data = await query<{ viewer: { repositories: { nodes: Repository[] } } }>(
+        token,
+        `query($repositories: Int!, $commits: Int!) {
+            viewer {
+                repositories(
+                    first: $repositories
+                    orderBy: { field: PUSHED_AT, direction: DESC }
+                    ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
+                ) {
+                    nodes {
+                        defaultBranchRef {
+                            target { ... on Commit { history(first: $commits) { nodes { messageHeadline } } } }
+                        }
+                    }
+                }
+            }
+        }`,
+        { repositories, commits },
+    )
+    return data.viewer.repositories.nodes.flatMap(
+        (repository) => repository.defaultBranchRef?.target.history?.nodes.map((node) => node.messageHeadline) ?? [],
+    )
+}

@@ -6,9 +6,10 @@
     Licensed under the GNU General Public License v3.0 (see LICENSE).
 -->
 <script lang="ts">
-    import { onMount } from 'svelte'
+    import { onMount, untrack } from 'svelte'
     import * as auth from './lib/auth'
     import {
+        fetchRecentHeadlines,
         fetchRepositories,
         fetchViewer,
         GitHubError,
@@ -19,7 +20,8 @@
     import CommitPanel from './lib/CommitPanel.svelte'
     import { DemoSource, loadDemo } from './lib/demo'
     import GraphView from './lib/GraphView.svelte'
-    import { t } from './lib/i18n.svelte'
+    import { language, t } from './lib/i18n.svelte'
+    import { prepareHeadlines, translation } from './lib/translation.svelte'
     import LanguagePicker from './lib/LanguagePicker.svelte'
     import TranslateToggle from './lib/TranslateToggle.svelte'
     import { RepositoryHistory } from './lib/history'
@@ -82,6 +84,17 @@
     $effect(() => {
         if (viewer && route && route !== currentName()) {
             void openRepository(route)
+        }
+    })
+
+    // Once signed in, with the translation on, translates the last 50 headlines of the 10 repositories
+    // pushed last, quietly, so they show at once when one of them opens. Not in the demo: the build
+    // translated it.
+    $effect(() => {
+        const source = token
+        if (viewer && translation.on && !(source instanceof DemoSource)) {
+            const code = language()
+            untrack(() => void prepareHeadlines(() => fetchRecentHeadlines(source), code))
         }
     })
 
