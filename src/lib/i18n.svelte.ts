@@ -1,6 +1,7 @@
 // i18n.svelte.ts: the languages of Trama. It picks the language of the user (the one they chose,
 // else the first of their browser that Trama speaks, else English), keeps their choice in this
-// browser, and gives each text of the app in that language (t).
+// browser, and gives each text of the app in that language (t). Without a choice, it follows the
+// browser, even when its language changes.
 //
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
@@ -31,12 +32,8 @@ const languageKey = 'trama.language'
 /** The values put in a text: {name} is replaced by values.name; count picks the plural form. */
 export type Values = Record<string, string | number>
 
-// The language the user chose, else the first of their browser that Trama speaks, else English.
-function initialLanguage(): Language {
-    const saved = localStorage.getItem(languageKey)
-    if (saved && saved in languages) {
-        return saved as Language
-    }
+/** The first language of the browser that Trama speaks, else English. */
+export function browserLanguage(): Language {
     for (const tag of navigator.languages ?? [navigator.language]) {
         const code = tag.toLowerCase().split('-')[0]
         if (code in languages) {
@@ -46,9 +43,27 @@ function initialLanguage(): Language {
     return 'en'
 }
 
-// The language shown, as a state so that every text of the app follows it.
-const current = $state({ language: initialLanguage() })
+// The language the user chose in this browser, or null to follow the browser.
+function savedLanguage(): Language | null {
+    const saved = localStorage.getItem(languageKey)
+    return saved && saved in languages ? (saved as Language) : null
+}
+
+// The language shown and the one chosen (null: the language of the browser), as a state so that
+// every text of the app follows them.
+const current = $state<{ language: Language; chosen: Language | null }>({
+    language: savedLanguage() ?? browserLanguage(),
+    chosen: savedLanguage(),
+})
 showLanguage(current.language)
+
+// Follows the browser when its language changes, unless the user chose one.
+window.addEventListener('languagechange', () => {
+    if (!current.chosen) {
+        current.language = browserLanguage()
+        showLanguage(current.language)
+    }
+})
 
 // Gives the page the language shown, and its title in that language.
 function showLanguage(code: Language) {
@@ -61,11 +76,23 @@ export function language(): Language {
     return current.language
 }
 
-/** Shows the app in another language, and keeps the choice in this browser. */
-export function setLanguage(code: Language) {
-    current.language = code
-    localStorage.setItem(languageKey, code)
-    showLanguage(code)
+/** The language the user chose, or 'browser' when the app follows the language of the browser. */
+export function chosenLanguage(): Language | 'browser' {
+    return current.chosen ?? 'browser'
+}
+
+/** Shows the app in a language, or in that of the browser ('browser'), and keeps the choice. */
+export function setLanguage(code: Language | 'browser') {
+    if (code === 'browser') {
+        current.chosen = null
+        current.language = browserLanguage()
+        localStorage.removeItem(languageKey)
+    } else {
+        current.chosen = code
+        current.language = code
+        localStorage.setItem(languageKey, code)
+    }
+    showLanguage(current.language)
 }
 
 /** The text of a key in the language shown, with its values put in. */

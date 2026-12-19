@@ -9,6 +9,7 @@ import type { Messages } from './en'
 export const es: Messages = {
     // The bar at the top
     'bar.language': 'Idioma',
+    'bar.browserLanguage': 'Idioma del navegador ({language})',
     'bar.signOut': 'Cerrar sesión',
 
     // The app
