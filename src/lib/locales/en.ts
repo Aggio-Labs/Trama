@@ -13,6 +13,7 @@ export interface Plural {
 export const en = {
     // The bar at the top
     'bar.language': 'Language',
+    'bar.browserLanguage': 'Language of the browser ({language})',
     'bar.signOut': 'Sign out',
 
     // The app
