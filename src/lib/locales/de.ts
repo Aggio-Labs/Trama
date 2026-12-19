@@ -127,4 +127,63 @@ export const de: Messages = {
     'error.repositoryNotFound':
         'Das Repository {name} wurde nicht gefunden, oder Trama kann es nicht lesen. Für ein privates Repository '
         + 'installieren Sie Trama bei seinem Besitzer.',
+
+    // The page: its title and its description for the search engines
+    'site.title': 'Trama: Git-Viewer im Browser für GitHub-Repositorys',
+    'site.description':
+        'Trama zeigt im Browser den Graphen der Commits und Branches eines GitHub-Repositorys: nur lesend, '
+        + 'frei und kostenlos, ohne Installation.',
+
+    // The home page, under the sign-in: what Trama is, for every visitor and search engine
+    'home.whatTitle': 'Ein Git-Viewer im Web',
+    'home.what':
+        'Trama zeichnet die Geschichte eines GitHub-Repositorys als Graphen: jeden Commit, jeden Branch und '
+        + 'jeden Tag, mit dem Bild jedes Autors. Wählen Sie einen Commit, um seine Dateien und ihre '
+        + 'Unterschiede zu sehen, oder verfolgen Sie die Geschichte einer Datei.',
+    'home.howTitle': 'Nichts zu installieren',
+    'home.how':
+        'Trama läuft im Browser. Melden Sie sich mit GitHub an, wählen Sie ein Repository, und sein Graph '
+        + 'erscheint; die Commits laden beim Scrollen, auch bei einer langen Geschichte. Trama ist frei und '
+        + 'kostenlos.',
+    'home.more': 'Mehr über Trama',
+
+    // The page about Trama (about/), written by the build
+    'about.title': 'Über Trama, den Git-Viewer im Browser für GitHub',
+    'about.description':
+        'Was Trama ist: ein freier und kostenloser Git-Viewer im Browser, der die Commits, Branches und Tags '
+        + 'eines GitHub-Repositorys als Graphen zeichnet, nur lesend.',
+    'about.heading': 'Über Trama',
+    'about.intro':
+        'Trama ist ein Git-Viewer im Web, im Geist der Git-Clients für den Desktop. Er zeigt im Browser den '
+        + 'Graphen der Commits und Branches eines GitHub-Repositorys, ohne dass etwas installiert werden muss.',
+    'about.showsTitle': 'Was Trama zeigt',
+    'about.showsGraph': 'Den Graphen der Commits, mit jedem Branch und jedem Tag an seinem Commit.',
+    'about.showsAuthors': 'Das Bild und den Namen des Autors jedes Commits, und sein Datum.',
+    'about.showsChanges': 'Die Dateien, die ein Commit geändert hat, und die Unterschiede in jeder.',
+    'about.showsHistory': 'Die Geschichte einer Datei: jeden Commit, der sie geändert hat.',
+    'about.showsTranslation': 'Die Nachrichten der Commits in Ihre Sprache übersetzt, auf Ihrem eigenen Computer.',
+    'about.safeTitle': 'Nur lesend und privat',
+    'about.safe':
+        'Trama liest nur: Es erstellt nie einen Branch, führt nichts zusammen und ändert nichts in einem '
+        + 'Repository, und bittet GitHub nur um die Berechtigung, die Inhalte zu lesen. Die Anmeldung läuft '
+        + 'über eine GitHub App; die Tokens bleiben in Ihrem Browser und gehen nur an GitHub. Trama speichert '
+        + 'nichts auf einem Server.',
+    'about.openTitle': 'Frei und kostenlos',
+    'about.open':
+        'Trama wird von Aggio Labs entwickelt und unter der GNU General Public License v3 veröffentlicht. Es '
+        + 'verlangt keinen kostenpflichtigen Dienst.',
+    'about.source': 'Der Code von Trama auf GitHub',
+    'about.questionsTitle': 'Fragen',
+    'about.changeQuestion': 'Ändert Trama meine Repositorys?',
+    'about.changeAnswer':
+        'Nein. Trama hat keine Schreibberechtigung; es liest nur die Commits, die Branches und die Dateien.',
+    'about.privateQuestion': 'Kann ich ein privates Repository sehen?',
+    'about.privateAnswer':
+        'Ja: Installieren Sie Trama auf dem Konto oder der Organisation, der es gehört, wenn GitHub danach '
+        + 'fragt oder später aus der Liste der Repositorys. Trama liest nur die Repositorys, die ihm gegeben '
+        + 'wurden.',
+    'about.otherQuestion': 'Funktioniert Trama mit GitLab oder mit einem Repository auf meinem Computer?',
+    'about.otherAnswer': 'Noch nicht: Trama liest nur die Repositorys von GitHub.',
+    'about.openApp': 'Trama öffnen',
+    'about.languages': 'Sprachen',
 }

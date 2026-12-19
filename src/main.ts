@@ -12,4 +12,7 @@ if (!target) {
     throw new Error('index.html has no #app element.')
 }
 
+// The text of the home page the build put in #app, for the search engines, gives way to the app.
+target.replaceChildren()
+
 export default mount(App, { target })

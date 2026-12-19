@@ -127,4 +127,63 @@ export const fr: Messages = {
     'error.repositoryNotFound':
         'Le dépôt {name} est introuvable, ou Trama ne peut pas le lire. Pour un dépôt privé, installez Trama sur son '
         + 'propriétaire.',
+
+    // The page: its title and its description for the search engines
+    'site.title': 'Trama : visualiseur Git en ligne pour les dépôts GitHub',
+    'site.description':
+        'Trama affiche dans le navigateur le graphe des commits et des branches d’un dépôt GitHub : lecture '
+        + 'seule, libre et gratuit, rien à installer.',
+
+    // The home page, under the sign-in: what Trama is, for every visitor and search engine
+    'home.whatTitle': 'Un visualiseur Git en ligne',
+    'home.what':
+        'Trama dessine l’historique d’un dépôt GitHub en graphe : chaque commit, chaque branche et chaque '
+        + 'étiquette, avec la photo de chaque auteur. Choisissez un commit pour voir ses fichiers et leurs '
+        + 'différences, ou suivez l’historique d’un fichier.',
+    'home.howTitle': 'Rien à installer',
+    'home.how':
+        'Trama fonctionne dans le navigateur. Connectez-vous avec GitHub, choisissez un dépôt, et son graphe '
+        + 'apparaît ; les commits se chargent au défilement, même dans un long historique. Trama est libre et '
+        + 'gratuit.',
+    'home.more': 'En savoir plus sur Trama',
+
+    // The page about Trama (about/), written by the build
+    'about.title': 'À propos de Trama, visualiseur Git en ligne pour GitHub',
+    'about.description':
+        'Ce qu’est Trama : un visualiseur Git libre et gratuit dans le navigateur, qui dessine en graphe les '
+        + 'commits, les branches et les étiquettes d’un dépôt GitHub, en lecture seule.',
+    'about.heading': 'À propos de Trama',
+    'about.intro':
+        'Trama est un visualiseur Git en ligne, dans l’esprit des clients Git de bureau. Il affiche dans le '
+        + 'navigateur le graphe des commits et des branches d’un dépôt GitHub, sans rien à installer.',
+    'about.showsTitle': 'Ce que Trama affiche',
+    'about.showsGraph': 'Le graphe des commits, avec chaque branche et chaque étiquette reliée à son commit.',
+    'about.showsAuthors': 'La photo et le nom de l’auteur de chaque commit, et sa date.',
+    'about.showsChanges': 'Les fichiers modifiés par un commit, et les différences de chacun.',
+    'about.showsHistory': 'L’historique d’un fichier : chaque commit qui l’a modifié.',
+    'about.showsTranslation': 'Les messages des commits traduits dans votre langue, sur votre propre ordinateur.',
+    'about.safeTitle': 'Lecture seule et confidentialité',
+    'about.safe':
+        'Trama ne fait que lire : il ne crée jamais de branche, ne fusionne rien et ne modifie rien dans un '
+        + 'dépôt, et ne demande à GitHub que la permission de lire le contenu. La connexion passe par une '
+        + 'application GitHub ; les jetons restent dans votre navigateur et ne vont qu’à GitHub. Trama ne garde '
+        + 'rien sur un serveur.',
+    'about.openTitle': 'Libre et gratuit',
+    'about.open':
+        'Trama est fait par Aggio Labs et publié sous la licence publique générale GNU v3. Il ne demande '
+        + 'aucun service payant.',
+    'about.source': 'Le code de Trama sur GitHub',
+    'about.questionsTitle': 'Questions',
+    'about.changeQuestion': 'Trama modifie-t-il mes dépôts ?',
+    'about.changeAnswer':
+        'Non. Trama n’a aucune permission d’écriture ; il lit seulement les commits, les branches et les '
+        + 'fichiers.',
+    'about.privateQuestion': 'Puis-je voir un dépôt privé ?',
+    'about.privateAnswer':
+        'Oui : installez Trama sur le compte ou l’organisation qui en est propriétaire, quand GitHub le '
+        + 'demande ou plus tard depuis la liste des dépôts. Trama ne lit que les dépôts qui lui ont été donnés.',
+    'about.otherQuestion': 'Trama fonctionne-t-il avec GitLab, ou avec un dépôt sur mon ordinateur ?',
+    'about.otherAnswer': 'Pas encore : Trama lit seulement les dépôts de GitHub.',
+    'about.openApp': 'Ouvrir Trama',
+    'about.languages': 'Langues',
 }

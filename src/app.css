@@ -461,6 +461,83 @@ button.link:hover {
     text-align: left;
 }
 
+/* What Trama is, under the sign-in: for every visitor, and the search engines */
+.landing {
+    margin: 40px 0 24px;
+    padding-top: 8px;
+    text-align: left;
+    border-top: 1px solid var(--border);
+}
+
+.landing h2 {
+    margin: 24px 0 6px;
+    font-size: 1.15rem;
+}
+
+.landing p {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+}
+
+/* The page about Trama (about/), written by the build: the languages in the bar, then the text */
+.about-languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-left: auto;
+    font-size: 0.9rem;
+}
+
+.top-bar .about-languages a {
+    color: var(--bar-muted);
+    text-decoration: none;
+}
+
+.top-bar .about-languages a:hover,
+.top-bar .about-languages a[aria-current="page"] {
+    color: var(--bar-text);
+}
+
+.about {
+    margin-bottom: 72px;
+}
+
+.about h1 {
+    margin: 0 0 12px;
+    font-size: 2.2rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.about h2 {
+    margin: 32px 0 8px;
+    font-size: 1.25rem;
+}
+
+.about .features {
+    margin: 0;
+    width: auto;
+}
+
+.questions dt {
+    margin-top: 14px;
+    font-weight: 600;
+}
+
+.questions dd {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+}
+
+.about-open {
+    margin-top: 36px;
+}
+
+.about-open .button {
+    padding: 10px 20px;
+    font-size: 1rem;
+}
+
 /* The sign-in and the choice of a repository */
 .sign-in,
 .pick {

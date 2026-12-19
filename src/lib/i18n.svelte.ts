@@ -48,7 +48,13 @@ function initialLanguage(): Language {
 
 // The language shown, as a state so that every text of the app follows it.
 const current = $state({ language: initialLanguage() })
-document.documentElement.lang = current.language
+showLanguage(current.language)
+
+// Gives the page the language shown, and its title in that language.
+function showLanguage(code: Language) {
+    document.documentElement.lang = code
+    document.title = catalogs[code]['site.title']
+}
 
 /** The language shown. */
 export function language(): Language {
@@ -59,7 +65,7 @@ export function language(): Language {
 export function setLanguage(code: Language) {
     current.language = code
     localStorage.setItem(languageKey, code)
-    document.documentElement.lang = code
+    showLanguage(code)
 }
 
 /** The text of a key in the language shown, with its values put in. */

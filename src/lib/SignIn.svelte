@@ -7,7 +7,7 @@
 -->
 <script lang="ts">
     import { appConfigured } from './auth'
-    import { t } from './i18n.svelte'
+    import { language, t } from './i18n.svelte'
     import Logo from './Logo.svelte'
 
     interface Props {
@@ -23,6 +23,9 @@
 
     let { onsignin, onstart, error, busy }: Props = $props()
     let token = $state('')
+
+    // The page about Trama in the language shown, written by the build (site.ts).
+    const aboutHref = $derived(language() === 'en' ? './about/' : `./${language()}/about/`)
 
     // Sends the token typed, without its spaces.
     function submit(event: SubmitEvent) {
@@ -83,4 +86,11 @@
             </p>
         </div>
     {/if}
+    <div class="landing">
+        <h2>{t('home.whatTitle')}</h2>
+        <p>{t('home.what')}</p>
+        <h2>{t('home.howTitle')}</h2>
+        <p>{t('home.how')}</p>
+        <p><a href={aboutHref}>{t('home.more')}</a></p>
+    </div>
 </section>

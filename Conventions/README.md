@@ -49,6 +49,14 @@ repeated here.
   in the page by Transformers.js and loaded only at the first translation.
   *Why: the messages of a private repository must not leave the computer,
   and Trama asks for no paid service.*
+- **What the search engines read is written by the build** (`site.ts`, a
+  plugin of Vite), from the catalogs of `src/lib/locales`: the title, the
+  description and the Open Graph card of the home page, the text of the home
+  page in `#app` (the app replaces it as it starts), the page about Trama in
+  each language (`about/`, `fr/about/`...) and `sitemap.xml`. `public/robots.txt`
+  names the sitemap, and `public/social.png` is the card of a link shared.
+  *Why: an app drawn by JavaScript shows a search engine an empty page; text in
+  the HTML itself, in every language, lets Trama be found.*
 - **Every file starts with its header** (conventions/Files.md of Aggio Labs):
   its name, what it holds, then `Copyright (C) <year> Samuel` and the licence,
   GNU GPL v3.
@@ -75,7 +83,7 @@ repeated here.
 | `src` | The code of the app |
 | `src/lib` | The client of GitHub, the history, the layout and the graph |
 | `src/lib/locales` | The texts of the app, one file per language |
-| `public` | The files served as they are: the icon, the logo, the font |
+| `public` | The files served as they are: the icon, the logo, the font, `robots.txt`, the card of a link shared |
 | `worker` | The Worker of the sign-in, and how to set it up |
 | `Conventions` | These rules |
 | `.github/workflows` | The checks and the publication on GitHub Pages |
