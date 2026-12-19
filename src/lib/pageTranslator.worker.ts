@@ -12,23 +12,7 @@ import asyncifyScript from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?
 import asyncifyWasm from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url'
 import plainScript from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url'
 import plainWasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
-
-// The models, each from one language to another; "mul" reads most languages.
-const models: Record<string, string> = {
-    'en>de': 'Xenova/opus-mt-en-de',
-    'en>es': 'Xenova/opus-mt-en-es',
-    'en>fr': 'Xenova/opus-mt-en-fr',
-    'en>it': 'Xenova/opus-mt-en-it',
-    'de>en': 'Xenova/opus-mt-de-en',
-    'es>en': 'Xenova/opus-mt-es-en',
-    'fr>en': 'Xenova/opus-mt-fr-en',
-    'it>en': 'Xenova/opus-mt-it-en',
-    'de>fr': 'Xenova/opus-mt-de-fr',
-    'es>fr': 'Xenova/opus-mt-es-fr',
-    'fr>de': 'Xenova/opus-mt-fr-de',
-    'fr>es': 'Xenova/opus-mt-fr-es',
-    'mul>en': 'Xenova/opus-mt-mul-en',
-}
+import { models, route } from './opusModels'
 
 // The pipelines loaded, by their pair of languages, the one used last at the end.
 const pipelines = new Map<string, Promise<TranslationPipeline>>()
@@ -118,17 +102,20 @@ async function forget(cacheKey: string, model: string) {
     }
 }
 
-// Translates the lines of a text with the model of a pair, keeping the empty lines.
+// The lines translated together: much faster than one at a time, and still light in memory.
+const batchSize = 8
+
+// Translates the lines of a text with the model of a pair, a few at once, keeping the empty lines.
 async function run(pair: string, lines: string[], onprogress: (loaded: number) => void): Promise<string[]> {
     const translator = await load(pair, onprogress)
-    const result: string[] = []
-    for (const line of lines) {
-        if (!line.trim()) {
-            result.push(line)
-            continue
+    const result = [...lines]
+    const full = lines.flatMap((line, index) => (line.trim() ? [index] : []))
+    for (let start = 0; start < full.length; start += batchSize) {
+        const batch = full.slice(start, start + batchSize)
+        const outputs = (await translator(batch.map((index) => lines[index]))) as { translation_text: string }[]
+        for (const [position, index] of batch.entries()) {
+            result[index] = outputs[position].translation_text
         }
-        const [output] = (await translator(line)) as { translation_text: string }[]
-        result.push(output.translation_text)
     }
     return result
 }
@@ -150,11 +137,11 @@ export type TranslationAnswer =
 // Translates the lines of a message from any language: by the model of the pair when there is
 // one, else through English.
 async function translate(lines: string[], from: string, target: string, onprogress: (loaded: number) => void) {
-    if (models[`${from}>${target}`]) {
-        return run(`${from}>${target}`, lines, onprogress)
+    let translated = lines
+    for (const pair of route(from, target)) {
+        translated = await run(pair, translated, onprogress)
     }
-    const english = await run(models[`${from}>en`] ? `${from}>en` : 'mul>en', lines, onprogress)
-    return target === 'en' ? english : run(`en>${target}`, english, onprogress)
+    return translated
 }
 
 // Answers each request of the page, one after the other.

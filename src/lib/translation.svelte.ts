@@ -6,7 +6,7 @@
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
 import { SvelteMap } from 'svelte/reactivity'
-import { translateMessage } from './translate'
+import { translateMessages } from './translate'
 
 // Where the choice is kept in this browser.
 const translationKey = 'trama.translate'
@@ -37,7 +37,7 @@ export function headlineKey(language: string, oid: string): string {
 }
 
 /**
- * Asks for the headlines of the commits on the screen in a language; they are translated one at a
+ * Asks for the headlines of the commits on the screen in a language; they are translated a few at a
  * time, those asked for last first, and appear in headlines as they are done.
  */
 export function requestHeadlines(commits: { oid: string; headline: string }[], language: string) {
@@ -56,30 +56,78 @@ export function requestHeadlines(commits: { oid: string; headline: string }[], l
 // pressed again.
 const maxFailures = 3
 
-// Translates the headlines wanted, one at a time, until none is left; a headline that fails stays as
-// it was written.
+// The headlines translated together.
+const batchSize = 8
+
+// Translates the headlines wanted, a few at a time, until none is left; a headline that fails stays
+// as it was written.
 async function work() {
     headlineWork.busy = true
     let failures = 0
-    for (let next = wanted.shift(); next && failures < maxFailures; next = wanted.shift()) {
+    while (wanted.length > 0 && failures < maxFailures) {
         const language = wantedLanguage
-        const key = headlineKey(language, next.oid)
-        if (headlines.has(key)) {
+        const batch = wanted.splice(0, batchSize).filter((next) => !headlines.has(headlineKey(language, next.oid)))
+        if (batch.length === 0) {
             continue
         }
         try {
             const onprogress = (loaded: number) => (headlineWork.downloaded = loaded)
-            const result = await translateMessage(next.headline, language, onprogress)
-            headlines.set(key, 'text' in result ? result.text : next.headline)
+            const results = await translateMessages(
+                batch.map((next) => next.headline),
+                language,
+                onprogress,
+            )
+            for (const [index, next] of batch.entries()) {
+                const result = results[index]
+                headlines.set(headlineKey(language, next.oid), 'text' in result ? result.text : next.headline)
+            }
             failures = 0
         } catch (error) {
-            console.error('Trama: a headline cannot be translated.', error)
+            console.error('Trama: headlines cannot be translated.', error)
             failures++
-            wanted.push(next)
+            wanted.push(...batch)
         }
         headlineWork.downloaded = null
     }
     headlineWork.failed = failures >= maxFailures
     headlineWork.busy = false
     headlineWork.downloaded = null
+}
+
+// The language the headlines of the recent repositories were last prepared in, so they are prepared
+// once for each language in a visit.
+let preparedLanguage = ''
+
+/**
+ * Translates ahead of time, quietly, headlines the user is likely to see (those of their recent
+ * repositories): they are kept in this browser, and show at once when a repository opens. It gives
+ * way to the headlines on the screen, and stops when the translation is turned off.
+ */
+export async function prepareHeadlines(fetchHeadlines: () => Promise<string[]>, language: string) {
+    if (preparedLanguage === language) {
+        return
+    }
+    preparedLanguage = language
+    try {
+        const all = [...new Set(await fetchHeadlines())]
+        for (let start = 0; start < all.length; start += batchSize) {
+            // The headlines on the screen first: wait while they are translated.
+            while (headlineWork.busy) {
+                await new Promise((resolve) => setTimeout(resolve, 500))
+            }
+            if (preparedLanguage !== language) {
+                return
+            }
+            if (!translation.on || headlineWork.failed) {
+                // Turned off: prepared again, from where it stopped, when it is turned back on.
+                preparedLanguage = ''
+                return
+            }
+            await translateMessages(all.slice(start, start + batchSize), language, () => undefined)
+        }
+    } catch (error) {
+        // Nothing lost: these headlines are translated when their repository opens.
+        console.error('Trama: the recent headlines cannot be translated ahead of time.', error)
+        preparedLanguage = ''
+    }
 }

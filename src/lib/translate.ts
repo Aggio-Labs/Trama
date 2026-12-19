@@ -6,7 +6,9 @@
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
-import { pageTargets, translateInPage } from './pageTranslator'
+import { pageTargets } from './opusModels'
+import { translateInPage } from './pageTranslator'
+import { cachedTranslation, keepTranslation, type CachedTranslation } from './translationCache'
 
 /** What the browser says of a translation or a detection: ready, to download, or impossible. */
 type Availability = 'available' | 'downloadable' | 'downloading' | 'unavailable'
@@ -50,17 +52,6 @@ export type Translation =
 // The least confidence of the detector of the browser to trust the language it finds.
 const minConfidence = 0.5
 
-// The languages franc chooses among, and the highest score the second best may have for franc to
-// be trusted (see detect).
-const francLanguages = ['eng', 'fra', 'spa', 'deu', 'ita']
-const maxFrancRival = 0.8
-
-// The codes of franc (ISO 639-3) of the languages most found in commits, and theirs in ISO 639-1.
-const shortCodes: Record<string, string> = {
-    eng: 'en', fra: 'fr', spa: 'es', deu: 'de', por: 'pt', ita: 'it', nld: 'nl', rus: 'ru', ukr: 'uk',
-    pol: 'pl', tur: 'tr', cmn: 'zh', jpn: 'ja', kor: 'ko', arb: 'ar', hin: 'hi', ind: 'id', vie: 'vi',
-}
-
 // The detector and the translators of the browser made, kept for the next messages.
 let detector: Promise<BuiltInDetector> | null = null
 const translators = new Map<string, Promise<BuiltInTranslator>>()
@@ -83,12 +74,8 @@ async function detect(message: string, monitor: (download: DownloadMonitor) => v
             // The detector of the browser cannot run here: franc reads the message instead.
         }
     }
-    // franc gives 1 to the language it finds best and less to the others: it is trusted only when
-    // no other comes close, among the languages Trama translates (a headline in English, short,
-    // often looks French or Spanish to it, and would load a model for nothing).
-    const { francAll } = await import('franc-min')
-    const [[code], [, second] = ['und', 0]] = francAll(message, { only: francLanguages })
-    return code === 'und' || second > maxFrancRival ? '' : (shortCodes[code] ?? code)
+    const { francLanguage } = await import('./franc')
+    return francLanguage(message)
 }
 
 // The translator of the browser for a pair of languages, or null when it cannot translate it.
@@ -127,35 +114,80 @@ export async function translateMessage(
     target: string,
     onprogress: (loaded: number) => void,
 ): Promise<Translation> {
+    const [translation] = await translateMessages([message], target, onprogress)
+    return translation
+}
+
+/**
+ * Translates messages into the language given, at once: the translator Trama brings is much faster
+ * with several lines together than one after the other. A message translated before is not
+ * translated again (translationCache.ts).
+ */
+export async function translateMessages(
+    messages: string[],
+    target: string,
+    onprogress: (loaded: number) => void,
+): Promise<Translation[]> {
     const monitor = (download: DownloadMonitor) =>
         download.addEventListener('downloadprogress', (event) => onprogress(event.loaded))
-
-    let from = await detect(message, monitor)
-    if (from === target) {
-        return { problem: 'same', from }
-    }
-    // A message too short to tell is most often in English.
-    if (!from) {
-        if (target === 'en') {
-            return { problem: 'unknown', from }
+    const results: (Translation | undefined)[] = messages.map((message) => cachedTranslation(target, message))
+    const done = (index: number, translation: Translation) => {
+        results[index] = translation
+        if (!('problem' in translation && translation.problem === 'unavailable')) {
+            keepTranslation(target, messages[index], translation as CachedTranslation)
         }
-        from = 'en'
     }
 
-    // Line by line, so the message keeps its paragraphs and its lists.
-    const lines = message.split('\n')
-    const builtIn = await builtInTranslator(from, target, monitor)
-    if (builtIn) {
-        const translated: string[] = []
-        for (const line of lines) {
-            translated.push(line.trim() ? await builtIn.translate(line) : line)
+    // The messages still to translate, by the language they are written in.
+    const byLanguage = new Map<string, number[]>()
+    for (const [index, message] of messages.entries()) {
+        if (results[index]) {
+            continue
         }
-        return { text: translated.join('\n'), from }
+        let from = await detect(message, monitor)
+        if (from === target) {
+            done(index, { problem: 'same', from })
+            continue
+        }
+        // A message too short to tell is most often in English.
+        if (!from) {
+            if (target === 'en') {
+                done(index, { problem: 'unknown', from })
+                continue
+            }
+            from = 'en'
+        }
+        byLanguage.set(from, [...(byLanguage.get(from) ?? []), index])
     }
-    if (!pageTargets.includes(target)) {
-        return { problem: 'unavailable', from }
+
+    for (const [from, indexes] of byLanguage) {
+        const builtIn = await builtInTranslator(from, target, monitor)
+        if (builtIn) {
+            for (const index of indexes) {
+                // Line by line, so the message keeps its paragraphs and its lists.
+                const translated: string[] = []
+                for (const line of messages[index].split('\n')) {
+                    translated.push(line.trim() ? await builtIn.translate(line) : line)
+                }
+                done(index, { text: translated.join('\n'), from })
+            }
+        } else if (!pageTargets.includes(target)) {
+            for (const index of indexes) {
+                done(index, { problem: 'unavailable', from })
+            }
+        } else {
+            // Every line of every message in one request, then each message gets its lines back.
+            const lines = indexes.map((index) => messages[index].split('\n'))
+            const translated = await translateInPage(lines.flat(), from, target, onprogress)
+            let next = 0
+            for (const [position, index] of indexes.entries()) {
+                const count = lines[position].length
+                done(index, { text: translated.slice(next, next + count).join('\n'), from })
+                next += count
+            }
+        }
     }
-    return { text: (await translateInPage(lines, from, target, onprogress)).join('\n'), from }
+    return results as Translation[]
 }
 
 /** The name of a language in the language shown (anglais, English...). */

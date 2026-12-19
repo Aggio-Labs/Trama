@@ -8,9 +8,6 @@
 
 import type { TranslationAnswer, TranslationRequest } from './pageTranslator.worker'
 
-/** The languages this translator writes to. */
-export const pageTargets = ['de', 'en', 'es', 'fr', 'it']
-
 // The worker, once started, and the requests it has not answered yet.
 let worker: Worker | null = null
 let lastId = 0
@@ -58,7 +55,7 @@ function start(): Worker {
 }
 
 /**
- * Translates the lines of a message from any language into one of pageTargets, in the worker;
+ * Translates the lines of a message from any language into one of pageTargets (opusModels.ts), in the worker;
  * onprogress gets the download of a model, from 0 to 1.
  */
 export function translateInPage(
