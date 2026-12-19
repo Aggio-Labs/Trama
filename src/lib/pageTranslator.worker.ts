@@ -1,13 +1,13 @@
-// pageTranslator.ts: the translator Trama brings itself, for the browsers that have none built in
-// (Firefox, Safari, Vivaldi...). It runs the Opus-MT models of the University of Helsinki in the
-// page, with Transformers.js: the models come once from Hugging Face, then stay in the cache of
-// the browser; the messages are sent to no server, and it costs nothing. The library is loaded
-// only at the first translation, so the app stays small for the others.
+// pageTranslator.worker.ts: the translator Trama brings itself, for the browsers that have none
+// built in (Firefox, Safari, Vivaldi...), run in a Web Worker so the page never waits for it. It
+// runs the Opus-MT models of the University of Helsinki with Transformers.js: the models come once
+// from Hugging Face, then stay in the cache of the browser; the messages are sent to no server, and
+// it costs nothing. pageTranslator.ts starts it at the first translation and sends it the lines.
 //
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
-import type { TranslationPipeline } from '@huggingface/transformers'
+import { env, pipeline, type TranslationPipeline } from '@huggingface/transformers'
 import asyncifyScript from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url'
 import asyncifyWasm from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url'
 import plainScript from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url'
@@ -51,7 +51,6 @@ function load(pair: string, onprogress: (loaded: number) => void): Promise<Trans
     let loading = pipelines.get(pair)
     if (!loading) {
         loading = (async () => {
-            const { env, pipeline } = await import('@huggingface/transformers')
             // The engine of the models (ONNX Runtime) from this site, not from a CDN: Transformers.js
             // picks its build for this browser, Trama serves the same one.
             const wasm = env.backends.onnx.wasm
@@ -113,22 +112,35 @@ async function run(pair: string, lines: string[], onprogress: (loaded: number) =
     return result
 }
 
-/** The languages this translator writes to. */
-export const pageTargets = ['de', 'en', 'es', 'fr', 'it']
+/** A request of the page: the lines of a message to translate from a language into another. */
+export interface TranslationRequest {
+    id: number
+    lines: string[]
+    from: string
+    target: string
+}
 
-/**
- * Translates the lines of a message from any language into one of pageTargets: by the model of the
- * pair when there is one, else through English.
- */
-export async function translateInPage(
-    lines: string[],
-    from: string,
-    target: string,
-    onprogress: (loaded: number) => void,
-): Promise<string[]> {
+/** An answer to the page: the download of a model, the lines translated, or why they were not. */
+export type TranslationAnswer =
+    | { id: number; progress: number }
+    | { id: number; lines: string[] }
+    | { id: number; error: string }
+
+// Translates the lines of a message from any language: by the model of the pair when there is
+// one, else through English.
+async function translate(lines: string[], from: string, target: string, onprogress: (loaded: number) => void) {
     if (models[`${from}>${target}`]) {
         return run(`${from}>${target}`, lines, onprogress)
     }
     const english = await run(models[`${from}>en`] ? `${from}>en` : 'mul>en', lines, onprogress)
     return target === 'en' ? english : run(`en>${target}`, english, onprogress)
 }
+
+// Answers each request of the page, one at a time.
+self.addEventListener('message', (event: MessageEvent<TranslationRequest>) => {
+    const { id, lines, from, target } = event.data
+    const answer = (message: TranslationAnswer) => self.postMessage(message)
+    translate(lines, from, target, (progress) => answer({ id, progress }))
+        .then((translated) => answer({ id, lines: translated }))
+        .catch((error: unknown) => answer({ id, error: error instanceof Error ? error.message : String(error) }))
+})
