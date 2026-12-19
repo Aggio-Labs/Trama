@@ -38,6 +38,15 @@ export const de: Messages = {
     'signIn.tokenHelpLink': 'feingranulares Token',
     'signIn.tokenHelpAfter': ', nur lesend. Das Token bleibt in diesem Browser und wird nur an GitHub gesendet.',
 
+    // The demo, before the sign-in: the history of a public repository, recorded by the build
+    'demo.try': 'Demo ausprobieren',
+    'demo.tryHelp': 'Die Geschichte von {name} in Trama ansehen, ohne Anmeldung.',
+    'demo.badge': 'Demo',
+    'demo.signIn': 'Mit GitHub anmelden',
+    'demo.onlyRepository': 'Die Demo zeigt nur {name}. Melden Sie sich mit GitHub an, um Ihre Repositorys zu öffnen.',
+    'demo.outside': 'Die Demo enthält das nicht. Melden Sie sich mit GitHub an, um es zu sehen.',
+    'demo.unavailable': 'Die Demo kann nicht geladen werden. Versuchen Sie es später erneut.',
+
     // The choice of a repository
     'picker.title': 'Ein Repository wählen',
     'picker.label': 'Repository',

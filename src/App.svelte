@@ -17,6 +17,7 @@
         type Viewer,
     } from './lib/github'
     import CommitPanel from './lib/CommitPanel.svelte'
+    import { DemoSource, loadDemo } from './lib/demo'
     import GraphView from './lib/GraphView.svelte'
     import { t } from './lib/i18n.svelte'
     import LanguagePicker from './lib/LanguagePicker.svelte'
@@ -49,6 +50,8 @@
     let viewer = $state<Viewer | null>(null)
     let signInError = $state('')
     let signingIn = $state(false)
+    // True while the user looks at the demo, not signed in.
+    const inDemo = $derived(token instanceof DemoSource)
 
     let repositories = $state<RepositorySummary[] | null>(null)
     let recent = $state<string[]>(readRecent())
@@ -212,6 +215,36 @@
         }
     }
 
+    // Opens the demo: the history recorded by the build, without signing in.
+    async function startDemo() {
+        signingIn = true
+        signInError = ''
+        try {
+            const demo = await loadDemo()
+            token = demo
+            viewer = { login: '', avatarUrl: '' }
+            repositories = [
+                {
+                    nameWithOwner: demo.data.repository,
+                    description: demo.data.description,
+                    isPrivate: false,
+                    pushedAt: demo.data.recordedAt,
+                },
+            ]
+            pick(demo.data.repository)
+        } catch {
+            signInError = t('demo.unavailable')
+        } finally {
+            signingIn = false
+        }
+    }
+
+    // Leaves the demo for the sign-in.
+    function leaveDemo() {
+        signOut()
+        window.location.hash = '#/'
+    }
+
     // Forgets the token and everything loaded with it.
     function signOut() {
         localStorage.removeItem(tokenKey)
@@ -234,7 +267,9 @@
         loading = true
         try {
             await opened.start()
-            remember(nameWithOwner)
+            if (!(token instanceof DemoSource)) {
+                remember(nameWithOwner)
+            }
             refresh(opened)
         } catch (error) {
             repositoryError = error instanceof Error ? error.message : String(error)
@@ -294,7 +329,10 @@
     <span class="viewer">
         <LanguagePicker />
         {#if viewer && route}<TranslateToggle />{/if}
-        {#if viewer}
+        {#if inDemo}
+            <span class="demo-badge">{t('demo.badge')}</span>
+            <button type="button" class="link" onclick={leaveDemo}>{t('demo.signIn')}</button>
+        {:else if viewer}
             <img src={viewer.avatarUrl} alt="" width="24" height="24">
             <span class="viewer-login">{viewer.login}</span>
             <button type="button" class="link" onclick={signOut}>{t('bar.signOut')}</button>
@@ -307,7 +345,13 @@
         {#if signingIn}
             <p class="muted centered">{t('app.signingIn')}</p>
         {:else}
-            <SignIn onsignin={signIn} onstart={auth.startSignIn} error={signInError} busy={signingIn} />
+            <SignIn
+                onsignin={signIn}
+                onstart={auth.startSignIn}
+                ondemo={startDemo}
+                error={signInError}
+                busy={signingIn}
+            />
         {/if}
     {:else if !route}
         <RepoPicker {repositories} onpick={pick} installUrl={auth.installUrl} />

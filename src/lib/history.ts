@@ -5,6 +5,7 @@
 // Copyright (C) 2026 Samuel
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
+import { DemoSource } from './demo'
 import { GitHubError, query, type TokenSource } from './github'
 import { t } from './i18n.svelte'
 
@@ -99,6 +100,10 @@ export class RepositoryHistory {
 
     /** Loads the branches of the repository and the first page of each. */
     async start(): Promise<void> {
+        if (this.token instanceof DemoSource) {
+            this.startDemo(this.token)
+            return
+        }
         const data = await query<{
             repository: {
                 defaultBranchRef: { name: string; target: { oid: string } } | null
@@ -206,6 +211,20 @@ export class RepositoryHistory {
             }
             tip.done = !page.history.pageInfo.hasNextPage || (reachedKnown && !tip.isDefault)
         })
+    }
+
+    // Loads the whole history of the demo at once: it is small, and already in the page.
+    private startDemo(demo: DemoSource) {
+        if (!demo.shows(this.owner, this.name)) {
+            throw new GitHubError(t('demo.onlyRepository', { name: demo.data.repository }))
+        }
+        this.defaultBranch = demo.data.defaultBranch
+        this.branches = demo.data.branches
+        this.tags = demo.data.tags
+        for (const commit of demo.data.commits) {
+            this.commits.set(commit.oid, commit)
+        }
+        this.tips = []
     }
 
     // True when the oldest commit loaded from the tip is newer than the frontier of the default branch.
