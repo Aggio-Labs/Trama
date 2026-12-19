@@ -50,6 +50,11 @@ export type Translation =
 // The least confidence of the detector of the browser to trust the language it finds.
 const minConfidence = 0.5
 
+// The languages franc chooses among, and the highest score the second best may have for franc to
+// be trusted (see detect).
+const francLanguages = ['eng', 'fra', 'spa', 'deu', 'ita']
+const maxFrancRival = 0.8
+
 // The codes of franc (ISO 639-3) of the languages most found in commits, and theirs in ISO 639-1.
 const shortCodes: Record<string, string> = {
     eng: 'en', fra: 'fr', spa: 'es', deu: 'de', por: 'pt', ita: 'it', nld: 'nl', rus: 'ru', ukr: 'uk',
@@ -78,9 +83,12 @@ async function detect(message: string, monitor: (download: DownloadMonitor) => v
             // The detector of the browser cannot run here: franc reads the message instead.
         }
     }
+    // franc gives 1 to the language it finds best and less to the others: it is trusted only when
+    // no other comes close, among the languages Trama translates (a headline in English, short,
+    // often looks French or Spanish to it, and would load a model for nothing).
     const { francAll } = await import('franc-min')
-    const [[code, score]] = francAll(message)
-    return code === 'und' || score < minConfidence ? '' : (shortCodes[code] ?? code)
+    const [[code], [, second] = ['und', 0]] = francAll(message, { only: francLanguages })
+    return code === 'und' || second > maxFrancRival ? '' : (shortCodes[code] ?? code)
 }
 
 // The translator of the browser for a pair of languages, or null when it cannot translate it.
