@@ -51,6 +51,16 @@ repeated here.
   in the page by Transformers.js and loaded only at the first translation.
   *Why: the messages of a private repository must not leave the computer,
   and Trama asks for no paid service.*
+- **A translation shown in italics**, in the graph and in the panel, with a
+  note that says so. *Why: a text translated by a machine must never be taken
+  for what its author wrote.*
+- **A text translated once**: the translations are kept in the browser
+  (`src/lib/translationCache.ts`), the demo is translated by the build into
+  every language of Trama (`demoTranslations.ts`, its lines kept in the cache
+  of the workflow), and once signed in, the last 50 headlines of the 10
+  repositories pushed last are translated quietly ahead of time. *Why: the
+  models are slow on a phone or a tablet; a translation already made shows at
+  once.*
 - **What the search engines read is written by the build** (`site.ts`, a
   plugin of Vite), from the catalogs of `src/lib/locales`: the title, the
   description and the Open Graph card of the home page, the text of the home
