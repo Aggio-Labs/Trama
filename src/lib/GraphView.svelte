@@ -108,6 +108,9 @@
         untrack(() => requestHeadlines(commits, code))
     })
 
+    // The font of the headlines and the dates.
+    const headlineFont = '13px "Space Grotesk", system-ui, sans-serif'
+
     // The headline of a commit as shown: translated when the button asks for it and it is done.
     function shownHeadline(commit: Commit): string {
         return translation.on ? (headlines.get(headlineKey(language(), commit.oid)) ?? commit.headline) : commit.headline
@@ -192,7 +195,7 @@
 
         context.setTransform(ratio, 0, 0, ratio, 0, 0)
         context.clearRect(0, 0, width, height)
-        context.font = '13px "Space Grotesk", system-ui, sans-serif'
+        context.font = headlineFont
         context.textBaseline = 'middle'
 
         const first = Math.max(0, Math.floor(top / rowHeight) - 1)
@@ -281,8 +284,17 @@
             context.fillStyle = colors.muted
             context.fillText(right, width - rightWidth - 12, rowY + 1)
 
+            // A headline translated is in italics, so it is never taken for what the author wrote.
+            const headline = shownHeadline(commit)
+            const translated = headline !== commit.headline
+            if (translated) {
+                context.font = `italic ${headlineFont}`
+            }
             context.fillStyle = colors.text
-            context.fillText(fit(context, shownHeadline(commit), width - rightWidth - 28 - textX), textX, rowY + 1)
+            context.fillText(fit(context, headline, width - rightWidth - 28 - textX), textX, rowY + 1)
+            if (translated) {
+                context.font = headlineFont
+            }
         }
     }
 
@@ -443,5 +455,6 @@
         {:else if headlineWork.downloaded !== null && headlineWork.downloaded < 1}
             · {t('translate.downloading', { percent: Math.round(headlineWork.downloaded * 100) })}
         {:else if headlineWork.busy}· {t('translate.working')}{/if}
+        · {t('translate.italics')}
     {/if}
 </p>

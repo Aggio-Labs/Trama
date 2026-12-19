@@ -31,6 +31,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # The models and the lines the build translated for the demo (demoTranslations.ts), kept from
+      # one run to the next: a run translates only the new commits. Each run saves its own, and
+      # starts from the last one saved.
+      - uses: actions/cache@v6
+        with:
+          path: .cache/translations
+          key: demo-translations-${{ github.run_id }}
+          restore-keys: demo-translations-
       # The GitHub App and the Worker of the sign-in (variables of the repository, not secrets);
       # without them, the build asks for a personal access token instead. The token of the run
       # (read only) records the history of Trama for the demo (demo.ts).

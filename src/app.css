@@ -859,6 +859,11 @@ a.button.primary:hover {
     flex: none;
 }
 
+/* A text translated, in italics as in the graph, so it is never taken for what the author wrote. */
+.translated {
+    font-style: italic;
+}
+
 .commit-translation {
     display: flex;
     flex-wrap: wrap;

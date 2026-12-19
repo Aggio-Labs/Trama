@@ -6,6 +6,7 @@
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
 import type { DemoCommit, DemoData, DemoDetails } from './demoData'
+import { giveTranslations, type CachedTranslation } from './translationCache'
 
 /** The repository the demo shows (owner/name), or an empty text when this build has no demo. */
 export const demoRepository: string =
@@ -68,11 +69,24 @@ export class DemoSource {
     }
 }
 
-/** Loads the demo recorded by the build. */
+/**
+ * Loads the demo recorded by the build, and its translations into every language of Trama, which show
+ * at once; without them, the demo is translated in the page.
+ */
 export async function loadDemo(): Promise<DemoSource> {
-    const response = await fetch('./demo.json')
+    const [response, translations] = await Promise.all([
+        fetch('./demo.json'),
+        fetch('./demo-translations.json').catch(() => null),
+    ])
     if (!response.ok) {
         throw new Error(`demo.json: ${response.status}`)
+    }
+    if (translations?.ok) {
+        try {
+            giveTranslations((await translations.json()) as Record<string, Record<string, CachedTranslation>>)
+        } catch {
+            // Unreadable translations: the page translates the demo itself.
+        }
     }
     return new DemoSource((await response.json()) as DemoData)
 }
