@@ -30,11 +30,16 @@ const models: Record<string, string> = {
     'mul>en': 'Xenova/opus-mt-mul-en',
 }
 
-// The pipelines loaded, by their pair of languages.
+// The pipelines loaded, by their pair of languages, the one used last at the end.
 const pipelines = new Map<string, Promise<TranslationPipeline>>()
+
+// The most models kept in memory at once: two, for a translation through English. Each takes
+// around 100 MB, and a tablet closes a page that holds more (Safari and Vivaldi on iPad).
+const maxModels = 2
 
 // The end of the last translation asked for: ONNX Runtime runs one model at a time, and fails when a
 // second translation starts during the first (the headlines of the graph and the panel at once).
+// A request loads its models in turn too, so two models never download or load at the same time.
 let lastRun: Promise<unknown> = Promise.resolve()
 
 // Runs a translation once those asked for before it are done.
@@ -49,7 +54,12 @@ function inTurn<T>(task: () => Promise<T>): Promise<T> {
 // cache, so the next visit of the page downloads it again (this one keeps the broken file in memory).
 function load(pair: string, onprogress: (loaded: number) => void): Promise<TranslationPipeline> {
     let loading = pipelines.get(pair)
-    if (!loading) {
+    if (loading) {
+        // Used last now: the last to be let go.
+        pipelines.delete(pair)
+        pipelines.set(pair, loading)
+    } else {
+        letGo(maxModels - 1)
         loading = (async () => {
             // The engine of the models (ONNX Runtime) from this site, not from a CDN: Transformers.js
             // picks its build for this browser, Trama serves the same one.
@@ -83,6 +93,17 @@ function load(pair: string, onprogress: (loaded: number) => void): Promise<Trans
     return loading
 }
 
+// Frees the models used longest ago, so that no more than keep stay in memory.
+function letGo(keep: number) {
+    for (const [pair, loading] of pipelines) {
+        if (pipelines.size <= keep) {
+            break
+        }
+        pipelines.delete(pair)
+        loading.then((translator) => translator.dispose()).catch(() => undefined)
+    }
+}
+
 // Removes the files of a model from the cache of the browser.
 async function forget(cacheKey: string, model: string) {
     try {
@@ -106,7 +127,7 @@ async function run(pair: string, lines: string[], onprogress: (loaded: number) =
             result.push(line)
             continue
         }
-        const [output] = (await inTurn(() => translator(line))) as { translation_text: string }[]
+        const [output] = (await translator(line)) as { translation_text: string }[]
         result.push(output.translation_text)
     }
     return result
@@ -136,11 +157,11 @@ async function translate(lines: string[], from: string, target: string, onprogre
     return target === 'en' ? english : run(`en>${target}`, english, onprogress)
 }
 
-// Answers each request of the page, one at a time.
+// Answers each request of the page, one after the other.
 self.addEventListener('message', (event: MessageEvent<TranslationRequest>) => {
     const { id, lines, from, target } = event.data
     const answer = (message: TranslationAnswer) => self.postMessage(message)
-    translate(lines, from, target, (progress) => answer({ id, progress }))
+    inTurn(() => translate(lines, from, target, (progress) => answer({ id, progress })))
         .then((translated) => answer({ id, lines: translated }))
         .catch((error: unknown) => answer({ id, error: error instanceof Error ? error.message : String(error) }))
 })
