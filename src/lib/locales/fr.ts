@@ -188,6 +188,39 @@ export const fr: Messages = {
         'Trama est fait par Aggio Labs et publié sous la licence publique générale GNU v3. Il ne demande '
         + 'aucun service payant.',
     'about.source': 'Le code de Trama sur GitHub',
+    'about.creditsTitle': 'Crédits',
+    'about.creditsIntro':
+        'Trama s\'appuie sur le travail d\'autres. Voici chaque service, modèle et bibliothèque qu\'il '
+        + 'utilise, et à quoi il sert.',
+    'about.creditGithub':
+        'Par GitHub. La connexion, par une GitHub App ; les commits, branches et fichiers, lus par ses '
+        + 'API GraphQL et REST ; l\'hébergement de ce site (GitHub Pages) et sa construction (GitHub '
+        + 'Actions).',
+    'about.creditCloudflare':
+        'Par Cloudflare. Le petit serveur de la connexion, qui échange le code donné par GitHub contre '
+        + 'un jeton et le renouvelle toutes les 8 heures, sans rien garder.',
+    'about.creditTranslator':
+        'Intégrée à Chrome (Google) et Edge (Microsoft). Traduit les messages des commits sur votre '
+        + 'ordinateur, dans ces navigateurs.',
+    'about.creditOpusMt':
+        'Par le Language Technology Research Group de l\'Université d\'Helsinki, sous CC BY 4.0. Les '
+        + 'modèles de traduction utilisés dans les navigateurs sans traducteur intégré (Firefox, Safari, '
+        + 'Vivaldi...).',
+    'about.creditTransformers':
+        'Par Hugging Face, sous licence Apache 2.0. Fait tourner les modèles Opus-MT dans la page ; '
+        + 'Hugging Face héberge aussi les modèles, convertis pour le web par Xenova.',
+    'about.creditOnnx':
+        'Par Microsoft, sous licence MIT. Le moteur qui fait tourner les modèles de Transformers.js dans '
+        + 'le navigateur.',
+    'about.creditFranc':
+        'Par Titus Wormer, sous licence MIT. Reconnaît la langue d\'un message de commit avant sa traduction.',
+    'about.creditSvelte': 'Sous licence MIT. Le framework de l\'application.',
+    'about.creditVite': 'Sous licence MIT. Construit l\'application et ce site.',
+    'about.creditTypescript': 'Par Microsoft, sous licence Apache 2.0. Le langage du code.',
+    'about.creditFont': 'Par Florian Karsten, sous SIL Open Font License. La police de Trama et d\'Aggio Labs.',
+    'about.creditsNote':
+        'Trama n\'est affilié à aucune de ces entreprises ni à aucun de ces projets ; leurs noms et '
+        + 'marques appartiennent à leurs propriétaires.',
     'about.alternativeTitle': 'Une alternative open source à GitKraken, Sourcetree et aux autres clients Git',
     'about.alternative':
         'Vous cherchez une alternative libre et gratuite à GitKraken, Sourcetree, GitHub Desktop, Fork ou '

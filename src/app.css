@@ -560,6 +560,11 @@ button.link:hover {
     color: var(--text-muted);
 }
 
+.credits-note {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
 .about-open {
     margin-top: 36px;
 }

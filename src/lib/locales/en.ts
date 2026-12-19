@@ -184,6 +184,38 @@ export const en = {
         'Trama is made by Aggio Labs and published under the GNU General Public License v3. It asks for no '
         + 'paid service.',
     'about.source': 'The code of Trama on GitHub',
+    'about.creditsTitle': 'Credits',
+    'about.creditsIntro':
+        'Trama stands on the work of others. Here is each service, model and library it uses, and what for.',
+    'about.creditGithub':
+        'By GitHub. The sign-in, through a GitHub App; the commits, branches and files, read by its '
+        + 'GraphQL and REST APIs; the hosting of this site (GitHub Pages) and its build (GitHub Actions).',
+    'about.creditCloudflare':
+        'By Cloudflare. The small server of the sign-in, which trades the code GitHub gives for a token '
+        + 'and renews it every 8 hours, keeping nothing.',
+    'about.creditTranslator':
+        'Built into Chrome (Google) and Edge (Microsoft). Translates the messages of the commits on your '
+        + 'computer, in these browsers.',
+    'about.creditOpusMt':
+        'By the Language Technology Research Group of the University of Helsinki, under CC BY 4.0. The '
+        + 'translation models used in the browsers that have no translator built in (Firefox, Safari, '
+        + 'Vivaldi...).',
+    'about.creditTransformers':
+        'By Hugging Face, under the Apache License 2.0. Runs the Opus-MT models in the page; Hugging '
+        + 'Face also hosts the models, converted for the web by Xenova.',
+    'about.creditOnnx':
+        'By Microsoft, under the MIT License. The engine that runs the models of Transformers.js in the '
+        + 'browser.',
+    'about.creditFranc':
+        'By Titus Wormer, under the MIT License. Finds the language a commit message is written in, '
+        + 'before it is translated.',
+    'about.creditSvelte': 'Under the MIT License. The framework of the app.',
+    'about.creditVite': 'Under the MIT License. Builds the app and this site.',
+    'about.creditTypescript': 'By Microsoft, under the Apache License 2.0. The language of the code.',
+    'about.creditFont': 'By Florian Karsten, under the SIL Open Font License. The font of Trama and of Aggio Labs.',
+    'about.creditsNote':
+        'Trama is not affiliated with these companies or projects; their names and marks belong to their '
+        + 'owners.',
     'about.alternativeTitle': 'An open source alternative to GitKraken, Sourcetree and other Git clients',
     'about.alternative':
         'Looking for a free, open source alternative to GitKraken, Sourcetree, GitHub Desktop, Fork or Tower '
