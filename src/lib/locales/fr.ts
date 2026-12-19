@@ -145,6 +145,9 @@ export const fr: Messages = {
         'Trama fonctionne dans le navigateur. Connectez-vous avec GitHub, choisissez un dépôt, et son graphe '
         + 'apparaît ; les commits se chargent au défilement, même dans un long historique. Trama est libre et '
         + 'gratuit.',
+    'home.alternative':
+        'Une alternative en ligne à GitKraken pour lire un historique : le graphe dans le navigateur, sans '
+        + 'rien installer.',
     'home.more': 'En savoir plus sur Trama',
 
     // The page about Trama (about/), written by the build
@@ -173,6 +176,12 @@ export const fr: Messages = {
         'Trama est fait par Aggio Labs et publié sous la licence publique générale GNU v3. Il ne demande '
         + 'aucun service payant.',
     'about.source': 'Le code de Trama sur GitHub',
+    'about.alternativeTitle': 'Une alternative en ligne à GitKraken',
+    'about.alternative':
+        'Vous cherchez une alternative à GitKraken qui fonctionne dans le navigateur ? Trama dessine le même '
+        + 'genre de graphe des commits, avec chaque branche et chaque étiquette, sans rien installer et sans '
+        + 'autre compte que GitHub. Il ne fait que lire : pour committer, fusionner ou rebaser, gardez votre '
+        + 'client Git habituel. Trama n’est pas affilié à GitKraken.',
     'about.questionsTitle': 'Questions',
     'about.changeQuestion': 'Trama modifie-t-il mes dépôts ?',
     'about.changeAnswer':

@@ -142,6 +142,9 @@ export const en = {
     'home.how':
         'Trama runs in the browser. Sign in with GitHub, pick a repository, and its graph appears; the '
         + 'commits load as you scroll, even in a long history. Trama is free and open source.',
+    'home.alternative':
+        'An online alternative to GitKraken for reading a history: the graph in the browser, without '
+        + 'installing anything.',
     'home.more': 'More about Trama',
 
     // The page about Trama (about/), written by the build
@@ -169,6 +172,12 @@ export const en = {
         'Trama is made by Aggio Labs and published under the GNU General Public License v3. It asks for no '
         + 'paid service.',
     'about.source': 'The code of Trama on GitHub',
+    'about.alternativeTitle': 'An online alternative to GitKraken',
+    'about.alternative':
+        'Looking for a GitKraken alternative that runs in the browser? Trama draws the same kind of commit '
+        + 'graph, with every branch and every tag, with nothing to install and no account but GitHub. It only '
+        + 'reads: to commit, merge or rebase, keep your usual Git client. Trama is not affiliated with '
+        + 'GitKraken.',
     'about.questionsTitle': 'Questions',
     'about.changeQuestion': 'Does Trama change my repositories?',
     'about.changeAnswer':
