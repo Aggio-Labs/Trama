@@ -8,6 +8,7 @@
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
 import type { Plugin } from 'vite'
+import type { DemoTranslations } from './demoTranslations'
 import type { DemoCommit, DemoData, DemoDetails, DemoFile } from './src/lib/demoData'
 
 /** The repository of the demo: Trama itself, public, with a history that shows every part of the app. */
@@ -197,13 +198,18 @@ export async function recordDemo(token: string, nameWithOwner = demoRepository):
     }
 }
 
+// Where the build keeps the models and the lines it translated, from one build to the next (the
+// workflow of the Pages caches this folder).
+const translationsCache = process.env.TRAMA_TRANSLATIONS_CACHE ?? '.cache/translations'
+
 /**
  * The plugin of Vite that records the demo as the build starts (never for a check or the server of
- * development), writes it in demo.json, and names its repository in the page
- * (<meta name="trama-demo">), which the app reads to offer the demo.
+ * development), writes it in demo.json with its translations in demo-translations.json, and names
+ * its repository in the page (<meta name="trama-demo">), which the app reads to offer the demo.
  */
 export function demo(): Plugin {
     let recorded: DemoData | null = null
+    let translations: DemoTranslations | null = null
     return {
         name: 'trama-demo',
         apply: 'build',
@@ -217,6 +223,16 @@ export function demo(): Plugin {
                 this.info(`${recorded.commits.length} commits of ${recorded.repository} recorded`)
             } catch (error) {
                 this.warn(`not recorded (${error instanceof Error ? error.message : String(error)})`)
+                return
+            }
+            // Without its translations, the demo is translated in the page, as any repository.
+            try {
+                // Loaded only here: the models need nothing of it for any other command of Vite.
+                const { translateDemo } = await import('./demoTranslations')
+                translations = await translateDemo(recorded, translationsCache)
+                this.info('translated into every language of Trama')
+            } catch (error) {
+                this.warn(`not translated (${error instanceof Error ? error.message : String(error)})`)
             }
         },
         transformIndexHtml() {
@@ -227,6 +243,10 @@ export function demo(): Plugin {
         generateBundle() {
             if (recorded) {
                 this.emitFile({ type: 'asset', fileName: 'demo.json', source: JSON.stringify(recorded) })
+            }
+            if (translations) {
+                const source = JSON.stringify(translations)
+                this.emitFile({ type: 'asset', fileName: 'demo-translations.json', source })
             }
         },
     }
