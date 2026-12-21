@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aggio-labs.github.io/Trama/sitemap.xml
+Sitemap: https://trama.aggiolabs.app/sitemap.xml

@@ -1,5 +1,5 @@
 # Pages: builds Trama with Vite and publishes it on GitHub Pages
-# (https://aggio-labs.github.io/Trama/) on each push to main; the build is also checked
+# (https://trama.aggiolabs.app/) on each push to main; the build is also checked
 # (svelte-check) on each pull request, without being published.
 #
 # Copyright (C) 2026 Samuel

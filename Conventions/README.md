@@ -69,6 +69,12 @@ repeated here.
   names the sitemap, and `public/social.png` is the card of a link shared.
   *Why: an app drawn by JavaScript shows a search engine an empty page; text in
   the HTML itself, in every language, lets Trama be found.*
+- **Published at <https://trama.aggiolabs.app/>**, by GitHub Pages. The domain
+  is set in Settings, Pages; the address is also in `site.ts` (`siteUrl`),
+  `public/CNAME`, `public/robots.txt`, the `ALLOWED_ORIGINS` of the Worker and
+  the callback URLs of the GitHub App. *Why: each app of Aggio Labs has its own
+  address on aggiolabs.app; where one of these is missed, the sign-in or the
+  search engines still point to the old address.*
 - **A demo without signing in**, offered under the sign-in only: the build
   (`demo.ts`, a plugin of Vite) records the history of Trama itself with the
   read-only token of the workflow, into `demo.json` (every commit, the files
