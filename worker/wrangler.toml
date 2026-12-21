@@ -7,7 +7,8 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-# The pages allowed to call the Worker: Trama on GitHub Pages, and Vite while it is written.
-ALLOWED_ORIGINS = "https://aggio-labs.github.io,http://localhost:5173"
+# The pages allowed to call the Worker: Trama on its domain and at its first address on GitHub
+# Pages (which redirects to the domain), and Vite while it is written.
+ALLOWED_ORIGINS = "https://trama.aggiolabs.app,https://aggio-labs.github.io,http://localhost:5173"
 # The Client ID of the GitHub App is not a secret; it is set by the workflow, or here by hand.
 CLIENT_ID = ""
