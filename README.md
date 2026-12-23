@@ -113,7 +113,7 @@ Trama is free software, under the [GNU General Public License v3](LICENSE).
 | --- | --- |
 | `AGENTS.md` | What an AI model reads first in this repository |
 | `src` | The code of the app: `App.svelte`, and in `lib` the client of GitHub, the loading of the history, the layout and the drawing of the graph |
-| `public` | The files served as they are: the icon, the logo and the font |
+| `public` | The files served as they are: the icons, the logo and the font |
 | `worker` | The server of the sign-in with GitHub, and how to set it up |
 | `Conventions` | The rules of this repository |
 | `.github/workflows` | The checks of Aggio Labs and the publication on GitHub Pages |

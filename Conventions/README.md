@@ -74,6 +74,12 @@ and are not repeated here.
   names the sitemap, and `public/social.png` is the card of a link shared.
   *Why: an app drawn by JavaScript shows a search engine an empty page; text in
   the HTML itself, in every language, lets Trama be found.*
+- **The mark of Trama in the tabs and the favourites of the browser**:
+  `public/favicon.svg` is the source; `favicon.ico` and `apple-touch-icon.png`
+  are drawn from it, the second on a whole blue square with the mark at 76 %. A
+  change of the mark changes them all. *Why: not every browser reads the SVG,
+  those of iPhone and iPad first; they show a letter or a picture of the page
+  instead.*
 - **Published at <https://trama.aggiolabs.app/>**, by GitHub Pages. The domain
   is set in Settings, Pages; the address is also in `site.ts` (`siteUrl`),
   `public/CNAME`, `public/robots.txt`, the `ALLOWED_ORIGINS` of the Worker and
@@ -114,7 +120,7 @@ and are not repeated here.
 | `src` | The code of the app |
 | `src/lib` | The client of GitHub, the history, the layout and the graph |
 | `src/lib/locales` | The texts of the app, one file per language |
-| `public` | The files served as they are: the icon, the logo, the font, `robots.txt`, the card of a link shared |
+| `public` | The files served as they are: the icons, the logo, the font, `robots.txt`, the card of a link shared |
 | `worker` | The Worker of the sign-in, and how to set it up |
 | `Conventions` | These rules |
 | `.github/workflows` | The checks and the publication on GitHub Pages |
