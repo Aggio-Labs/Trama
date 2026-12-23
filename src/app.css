@@ -20,41 +20,40 @@
     font-display: swap;
 }
 
-/* The colours and the sizes, light by default */
+/* The colours and the sizes, light by default: those of the convention Web Design of Aggio Labs,
+   then those of Trama */
 :root {
+    --bar: #0a1f4f;
+    --action: #0b3fa8;
+    --action-hover: #0a3593;
+    --action-text: #fff;
     --accent: #0b3fa8;
-    --accent-hover: #0a3593;
-    --accent-pale: #c9d4ee;
-    --accent-soft: rgb(11 63 168 / 8%);
-    --link: #0b3fa8;
+    --note: #e3e8f5;
     --background: #f6f8fc;
     --surface: #fff;
-    --border: #dde3f0;
-    --text: #1a1f2b;
-    --text-muted: #5f6b80;
+    --line: #d5dbe8;
+    --text: #141b2b;
+    --text-muted: #525d72;
     --error: #b0161d;
     --row-hover: rgb(11 63 168 / 8%);
     --row-selected: rgb(11 63 168 / 16%);
     --label-text: #fff;
-    --bar: #0a1f4f;
     --bar-text: #fff;
     --bar-muted: #9fb3e0;
-    --mark: #0b3fa8;
     --focus: 0 0 0 3px rgb(11 63 168 / 30%);
-    --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 4px 16px rgb(16 24 40 / 6%);
     --diff-added: #e6f4ea;
     --diff-removed: #fdecea;
     --diff-hunk: #eef2fb;
-    --added: #2b8a3e;
+    --added: #287f39;
     --removed: #c4161c;
     --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
     --lane-0: #0b3fa8;
-    --lane-1: #d9480f;
-    --lane-2: #2b8a3e;
+    --lane-1: #cf440e;
+    --lane-2: #2a853c;
     --lane-3: #ae3ec9;
     --lane-4: #c4161c;
-    --lane-5: #0c8599;
-    --lane-6: #e67700;
+    --lane-5: #0b7f92;
+    --lane-6: #b05c00;
     --lane-7: #5f3dc4;
     --radius: 8px;
     --radius-large: 14px;
@@ -77,9 +76,23 @@ body {
     margin: 0;
 }
 
+/* A page: the bar, then its content, which takes the rest of the screen and scrolls */
+.page {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
+
 a {
-    color: var(--link);
+    color: var(--accent);
     text-underline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+strong {
+    font-weight: 600;
 }
 
 h1 {
@@ -94,10 +107,11 @@ button {
 }
 
 input {
+    min-height: 44px;
     padding: 9px 12px;
     color: var(--text);
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -109,10 +123,11 @@ input:focus {
 }
 
 button {
+    min-height: 44px;
     padding: 9px 16px;
     color: var(--text);
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
@@ -131,25 +146,20 @@ button:disabled {
 
 button.primary {
     font-weight: 600;
-    color: #fff;
-    background: var(--accent);
-    border-color: var(--accent);
+    color: var(--action-text);
+    background: var(--action);
+    border-color: var(--action);
 }
 
 button.primary:hover:not(:disabled) {
-    background: var(--accent-hover);
+    background: var(--action-hover);
 }
 
 button.large {
-    display: inline-flex;
-    gap: 10px;
-    align-items: center;
-    padding: 12px 22px;
-    font-size: 1.05rem;
-}
-
-.github-mark {
-    fill: currentcolor;
+    min-height: 48px;
+    padding: 11px 22px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 /* The mark of Trama: the small T paler than the tall one */
@@ -167,11 +177,15 @@ button.large {
 
 /* The bar at the top: the name of the app, the repository open, the user */
 .top-bar {
+    --focus: 0 0 0 2px var(--bar-text);
+    
     display: flex;
-    gap: 12px;
+    flex: none;
+    gap: 0 12px;
     align-items: center;
-    height: var(--bar-height);
+    min-height: var(--bar-height);
     padding: 0 20px;
+    font-size: 14px;
     color: var(--bar-text);
     background: var(--bar);
 }
@@ -184,9 +198,38 @@ button.large {
     display: inline-flex;
     gap: 10px;
     align-items: center;
-    font-size: 1.1rem;
+    min-height: 44px;
+    font-size: 17px;
     font-weight: 600;
     text-decoration: none;
+}
+
+/* The controls of Trama, between the name and the end of the bar */
+.bar-tools {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+}
+
+/* The end of the bar, the same in every application: Aggio Labs, then the language */
+.bar-end {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.top-bar .bar-link {
+    padding: 11px 8px;
+    text-decoration: none;
+    border-radius: var(--radius);
+}
+
+.top-bar .bar-link:hover {
+    text-decoration: underline;
 }
 
 .repository-title {
@@ -239,13 +282,12 @@ button.large {
 
 .top-bar .switcher-github {
     display: inline-flex;
-    padding: 6px;
-    color: var(--bar-muted);
+    padding: 15px;
+    color: var(--bar-text);
     border-radius: var(--radius);
 }
 
 .top-bar .switcher-github:hover {
-    color: var(--bar-text);
     background: rgb(255 255 255 / 10%);
 }
 
@@ -259,9 +301,8 @@ button.large {
     padding: 8px;
     color: var(--text);
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius-large);
-    box-shadow: var(--shadow);
 }
 
 .switcher-menu input {
@@ -281,6 +322,7 @@ button.large {
     gap: 8px;
     justify-content: space-between;
     width: 100%;
+    align-items: center;
     padding: 7px 10px;
     color: var(--text);
     text-align: left;
@@ -293,12 +335,11 @@ button.large {
 }
 
 .switcher-item .muted {
-    font-size: 0.8rem;
+    font-size: 14px;
 }
 
 .switcher-empty {
     padding: 7px 10px;
-    font-size: 0.9rem;
 }
 
 .visually-hidden {
@@ -316,10 +357,10 @@ button.large {
 
 .viewer {
     display: flex;
+    flex: none;
     gap: 10px;
     align-items: center;
     margin-left: auto;
-    font-size: 0.9rem;
 }
 
 .viewer img {
@@ -327,55 +368,48 @@ button.large {
     border-radius: 50%;
 }
 
-/* The link to the code of Trama, at the end of the bar */
-.top-bar .source-link {
-    display: inline-flex;
-    padding: 4px;
-    color: var(--bar-muted);
-    border-radius: var(--radius);
-}
-
-.top-bar .source-link:hover {
-    color: var(--bar-text);
-}
-
 button.link {
     padding: 4px 10px;
-    color: var(--bar-muted);
+    color: var(--bar-text);
     background: none;
     border-color: transparent;
 }
 
 button.link:hover {
-    color: var(--bar-text);
     border-color: var(--bar-muted);
 }
 
 /* The button that translates the messages of the commits, in the bar */
 .translate-toggle[aria-pressed="true"] {
-    color: var(--bar-text);
     border-color: var(--bar-muted);
 }
 
-/* The choice of the language, in the bar */
-.language-picker select {
-    padding: 4px 8px;
-    font: inherit;
-    color: var(--bar-muted);
-    background: none;
-    border: 1px solid transparent;
+/* The choice of the language, in the bar: its code, under the list, which is not seen until open */
+.language-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
     border-radius: var(--radius);
-    cursor: pointer;
 }
 
-.language-picker select:hover {
-    color: var(--bar-text);
-    border-color: var(--bar-muted);
+.language-picker:hover {
+    background: rgb(255 255 255 / 10%);
 }
 
-.language-picker select:focus-visible {
-    outline: none;
+.language-picker:has(select:focus-visible) {
     box-shadow: var(--focus);
+}
+
+.language-picker select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    font: inherit;
+    cursor: pointer;
+    opacity: 0;
 }
 
 .language-picker option {
@@ -385,19 +419,24 @@ button.link:hover {
 
 /* The content under the bar */
 .content {
-    height: calc(100vh - var(--bar-height));
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
     overflow-y: auto;
 }
 
 .panel {
+    width: 100%;
     max-width: 640px;
     margin: 48px auto;
-    padding: 0 16px;
+    padding: 0 20px;
 }
 
 .lead {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 17px;
+    line-height: 1.45;
     color: var(--text-muted);
 }
 
@@ -417,46 +456,50 @@ button.link:hover {
 /* The sign-in: the mark, the name, what Trama does, then the button */
 .hero {
     max-width: 560px;
-    margin-top: 72px;
+    margin: 56px auto 24px;
     text-align: center;
 }
 
 .hero-mark {
     display: inline-flex;
-    padding: 18px;
-    color: var(--mark);
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 104px;
+    color: var(--accent);
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 24px;
-    box-shadow: var(--shadow);
 }
 
 .hero-title {
-    margin: 20px 0 8px;
-    font-size: 2.6rem;
+    margin: 16px 0 8px;
+    font-size: 32px;
     line-height: 1.1;
     letter-spacing: -0.02em;
 }
 
 .features {
     display: grid;
-    gap: 6px;
-    margin: 28px auto 0;
+    gap: 8px;
+    margin: 24px auto 0;
     padding: 0;
     width: fit-content;
+    font-size: 16px;
+    line-height: 1.45;
     text-align: left;
     list-style: none;
 }
 
 .features li {
     position: relative;
-    padding-left: 22px;
+    padding-left: 20px;
 }
 
 .features li::before {
     position: absolute;
-    top: 0.55em;
-    left: 2px;
+    top: 0.5em;
+    left: 0;
     width: 8px;
     height: 8px;
     content: "";
@@ -466,7 +509,7 @@ button.link:hover {
 
 .hero .sign-in {
     justify-content: center;
-    margin-top: 32px;
+    margin: 24px 0 0;
 }
 
 .hero .help {
@@ -478,14 +521,8 @@ button.link:hover {
     margin-top: 24px;
 }
 
-.demo-offer p {
-    margin: 8px 0 0;
-    font-size: 0.9rem;
-}
-
 .demo-badge {
     padding: 2px 8px;
-    font-size: 0.8rem;
     font-weight: 600;
     color: var(--bar);
     background: var(--bar-text);
@@ -497,7 +534,7 @@ button.link:hover {
     margin: 40px 0 24px;
     padding-top: 8px;
     text-align: left;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
 }
 
 .landing h2 {
@@ -510,23 +547,31 @@ button.link:hover {
     color: var(--text-muted);
 }
 
+/* The end of the page, at the bottom of the screen when the page is short */
+.page-end {
+    flex: none;
+    margin-top: auto;
+    padding: 14px 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+    border-top: 1px solid var(--line);
+}
+
 /* The page about Trama (about/), written by the build: the languages in the bar, then the text */
 .about-languages {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    margin-left: auto;
-    font-size: 0.9rem;
 }
 
 .top-bar .about-languages a {
-    color: var(--bar-muted);
+    padding: 11px 6px;
     text-decoration: none;
+    border-radius: var(--radius);
 }
 
 .top-bar .about-languages a:hover,
 .top-bar .about-languages a[aria-current="page"] {
-    color: var(--bar-text);
+    text-decoration: underline;
 }
 
 .about {
@@ -562,7 +607,6 @@ button.link:hover {
 
 .credits-note {
     color: var(--text-muted);
-    font-size: 0.9rem;
 }
 
 .about-open {
@@ -571,7 +615,6 @@ button.link:hover {
 
 .about-open .button {
     padding: 10px 20px;
-    font-size: 1rem;
 }
 
 /* The sign-in and the choice of a repository */
@@ -597,12 +640,14 @@ button.link:hover {
 }
 
 .help {
-    margin-top: 28px;
-    padding: 4px 18px;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    background: var(--accent-soft);
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: var(--note);
     border-radius: var(--radius);
+}
+
+.help p {
+    margin: 0;
 }
 
 .repositories {
@@ -611,13 +656,12 @@ button.link:hover {
     overflow: hidden;
     list-style: none;
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius-large);
-    box-shadow: var(--shadow);
 }
 
 .repositories li + li {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
 }
 
 .repositories > .muted {
@@ -645,16 +689,15 @@ button.link:hover {
 
 .repository-description {
     display: block;
-    font-size: 0.9rem;
     color: var(--text-muted);
 }
 
 .badge {
     margin-left: 8px;
     padding: 1px 8px;
-    font-size: 0.75rem;
+    font-size: 14px;
     color: var(--text-muted);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 999px;
 }
 
@@ -677,11 +720,11 @@ button.link:hover {
     height: 32px;
     margin: 0;
     padding: 0 16px;
-    font-size: 0.85rem;
+    font-size: 14px;
     line-height: 32px;
     color: var(--text-muted);
     background: var(--background);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
 }
 
 /* The view of a repository: the graph, and the panel of the commit picked beside it */
@@ -714,7 +757,7 @@ button.link:hover {
     left: 2px;
     width: 1px;
     content: "";
-    background: var(--border);
+    background: var(--line);
     transition: background-color 0.15s, left 0.15s, width 0.15s;
 }
 
@@ -765,23 +808,25 @@ a.button {
     display: inline-flex;
     gap: 6px;
     align-items: center;
-    padding: 6px 12px;
-    font-size: 0.9rem;
+    min-height: 44px;
+    padding: 6px 16px;
+    color: var(--text);
     text-decoration: none;
     white-space: nowrap;
-    border: 1px solid var(--border);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
 }
 
 a.button.primary {
     font-weight: 600;
-    color: #fff;
-    background: var(--accent);
-    border-color: var(--accent);
+    color: var(--action-text);
+    background: var(--action);
+    border-color: var(--action);
 }
 
 a.button.primary:hover {
-    background: var(--accent-hover);
+    background: var(--action-hover);
 }
 
 .panel-title {
@@ -789,6 +834,7 @@ a.button.primary:hover {
 }
 
 .close-button {
+    min-width: 44px;
     padding: 0 8px;
     font-size: 1.4rem;
     line-height: 1.4;
@@ -797,10 +843,11 @@ a.button.primary:hover {
 }
 
 .link-button {
-    padding: 0;
-    color: var(--link);
+    padding: 0 8px;
+    color: var(--accent);
     text-align: left;
     background: none;
+    border-color: transparent;
 }
 
 .secondary {
@@ -832,7 +879,6 @@ a.button.primary:hover {
 
 .commit-meta {
     margin-top: 0;
-    font-size: 0.9rem;
 }
 
 .commit-id {
@@ -845,12 +891,12 @@ a.button.primary:hover {
 .commit-id code {
     overflow: hidden;
     padding: 4px 8px;
-    font-size: 0.85rem;
+    font-size: 14px;
     text-overflow: ellipsis;
     white-space: nowrap;
     font-family: var(--mono);
     background: var(--diff-hunk);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     user-select: all;
 }
@@ -870,7 +916,6 @@ a.button.primary:hover {
     gap: 8px;
     align-items: baseline;
     margin: 0 0 8px;
-    font-size: 0.9rem;
 }
 
 .files-title {
@@ -897,7 +942,7 @@ a.button.primary:hover {
 
 .file {
     margin-bottom: 6px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
 }
 
@@ -905,7 +950,6 @@ a.button.primary:hover {
     display: flex;
     gap: 8px;
     align-items: center;
-    padding-right: 10px;
     background: var(--surface);
     border-radius: var(--radius);
 }
@@ -917,10 +961,10 @@ a.button.primary:hover {
     align-items: center;
     min-width: 0;
     padding: 6px 10px;
-    font-size: 0.9rem;
     color: var(--text);
     text-align: left;
     background: none;
+    border-color: transparent;
 }
 
 .file-arrow {
@@ -949,7 +993,6 @@ a.button.primary:hover {
     width: 100%;
     margin-bottom: 4px;
     padding: 8px 10px;
-    font-size: 0.9rem;
     color: var(--text);
     text-align: left;
     background: var(--surface);
@@ -971,7 +1014,7 @@ a.button.primary:hover {
 .diff {
     width: 100%;
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: 14px;
     line-height: 1.5;
     border-collapse: collapse;
 }
@@ -1018,27 +1061,23 @@ a.button.primary:hover {
 .diff-empty {
     margin: 0;
     padding: 8px 12px;
-    font-size: 0.9rem;
 }
 
 /* The dark mode */
 @media (prefers-color-scheme: dark) {
     :root {
-        --accent-hover: #2557c4;
-        --accent-pale: #c9d4ee;
-        --accent-soft: rgb(111 149 255 / 8%);
-        --link: #8fb0ff;
-        --background: #0e1117;
-        --surface: #161b25;
-        --border: #262d3d;
-        --text: #e6e9f0;
-        --text-muted: #9aa3b5;
+        --action-hover: #2557c4;
+        --accent: #9dbaff;
+        --note: #151f3d;
+        --label-text: #0c1120;
+        --background: #0c1120;
+        --surface: #151c30;
+        --line: #2a334a;
+        --text: #eef1f8;
+        --text-muted: #a5afc4;
         --error: #ff6a6f;
         --row-hover: rgb(201 212 238 / 7%);
-        --bar: #0a1630;
-        --mark: #8fb0ff;
         --focus: 0 0 0 3px rgb(143 176 255 / 35%);
-        --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
         --row-selected: rgb(111 149 255 / 22%);
         --diff-added: #12301d;
         --diff-removed: #3a1619;
@@ -1056,21 +1095,46 @@ a.button.primary:hover {
     }
 }
 
-/* The narrow screens: the login of the user hidden, the bar kept on one line */
-@media (width <= 560px) {
+/* The narrow screens: the controls of Trama on a second line of the bar, without what the screen
+   has no room for */
+@media (width <= 720px) {
     .top-bar {
-        padding: 0 12px;
+        flex-wrap: wrap;
     }
 
-    .viewer-login {
+    .bar-tools {
+        flex-basis: 100%;
+        gap: 4px;
+        order: 1;
+    }
+
+    .viewer {
+        gap: 4px;
+    }
+
+    .separator,
+    .viewer-login,
+    .demo-badge,
+    .top-bar .switcher-github {
         display: none;
     }
 
-    .hero {
-        margin-top: 40px;
+    .switcher-button {
+        margin-left: -10px;
     }
 
-    .hero-title {
-        font-size: 2.1rem;
+    .panel {
+        margin-top: 36px;
+    }
+
+    /* The path of a file on a line of its own, under its state and its counts */
+    .file-toggle {
+        flex-wrap: wrap;
+        gap: 0 8px;
+    }
+
+    .file-path {
+        flex-basis: 100%;
+        order: 1;
     }
 }

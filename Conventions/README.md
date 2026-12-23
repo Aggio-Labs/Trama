@@ -1,9 +1,9 @@
 # Conventions of Trama
 
 The rules of this repository only, each with its reason. The rules every
-repository of Aggio Labs follows (Git, Files, Markdown, HTML, CSS, Credits) are
-in <https://github.com/Aggio-Labs/.github/tree/main/conventions> and are not
-repeated here.
+repository of Aggio Labs follows (Git, Files, Markdown, HTML, CSS, Web Design,
+Credits) are in <https://github.com/Aggio-Labs/.github/tree/main/conventions>
+and are not repeated here.
 
 ## What Trama Is
 

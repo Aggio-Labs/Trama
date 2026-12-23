@@ -84,23 +84,8 @@ function logo(size: number): string {
     )
 }
 
-// The mark of GitHub, as SignIn.svelte draws it.
-const githubMark =
-    'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7'
-    + '-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.6'
-    + '6.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 '
-    + '0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1'
-    + '.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c'
-    + '0-4.42-3.58-8-8-8'
-
-// The link to the code of Trama in the bar, as SourceLink.svelte draws it.
-function sourceLink(label: string): string {
-    return (
-        `<a class="source-link" href="${sourceUrl}" title="${escape(label)}" aria-label="${escape(label)}">`
-        + '<svg class="github-mark" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">'
-        + `<path d="${githubMark}"/></svg></a>`
-    )
-}
+// The end of the bar, as App.svelte draws it: the link to Aggio Labs.
+const aggioLink = '<a class="bar-link" href="https://aggiolabs.com">Aggio Labs</a>'
 
 // The description of Trama for the search engines (schema.org), in the home page.
 function structuredData(): string {
@@ -163,11 +148,11 @@ function homeContent(): string {
     return `
             <header class="top-bar">
                 <a class="brand" href="./">${logo(22)}Trama</a>
-                <span class="viewer">${sourceLink(en['bar.source'])}</span>
+                <span class="bar-end">${aggioLink}</span>
             </header>
             <main class="content">
                 <section class="panel hero">
-                    <div class="hero-mark">${logo(72)}</div>
+                    <div class="hero-mark">${logo(58)}</div>
                     <h1 class="hero-title">Trama</h1>
                     <p class="lead">${t('signIn.lead')}</p>
                     <ul class="features">
@@ -184,6 +169,7 @@ function homeContent(): string {
                         <p><a href="./${aboutPath('en')}">${t('home.more')}</a></p>
                     </div>
                 </section>
+                <footer class="page-end">${t('home.end')}</footer>
             </main>
         `
 }
@@ -200,12 +186,13 @@ function aboutPage(language: Language, styleSheets: string[]): string {
         .map((other) => `        <link rel="alternate" hreflang="${other}" href="${siteUrl + aboutPath(other)}">\n`)
         .join('')
     const links = languages
-        .map((other) =>
-            other === language
-                ? `                <a href="./" aria-current="page" lang="${other}">${languageNames[other]}</a>\n`
-                : `                <a href="${root + aboutPath(other)}" hreflang="${other}" lang="${other}">`
-                  + `${languageNames[other]}</a>\n`,
-        )
+        .map((other) => {
+            // The code of the language, named whole to the readers of the screen.
+            const name = `lang="${other}" title="${languageNames[other]}" aria-label="${languageNames[other]}">${other.toUpperCase()}`
+            return other === language
+                ? `                    <a href="./" aria-current="page" ${name}</a>\n`
+                : `                    <a href="${root + aboutPath(other)}" hreflang="${other}" ${name}</a>\n`
+        })
         .join('')
     const shows = (['showsGraph', 'showsAuthors', 'showsChanges', 'showsHistory', 'showsTranslation'] as const)
         .map((key) => `                    <li>${t(`about.${key}`)}</li>\n`)
@@ -239,13 +226,15 @@ ${tagsToHtml(headTags(texts, language, url, texts['about.title'], texts['about.d
         <link rel="icon" type="image/svg+xml" href="${root}favicon.svg">
 ${styleSheets.map((sheet) => `        <link rel="stylesheet" href="${root + sheet}">\n`).join('')}\
     </head>
-    <body>
+    <body class="page">
         <header class="top-bar">
             <a class="brand" href="${root}">${logo(22)}Trama</a>
-            <nav class="about-languages" aria-label="${t('about.languages')}">
+            <div class="bar-end">
+                ${aggioLink}
+                <nav class="about-languages" aria-label="${t('about.languages')}">
 ${links}\
-            </nav>
-            ${sourceLink(texts['bar.source'])}
+                </nav>
+            </div>
         </header>
         <main class="content">
             <article class="panel about">
@@ -274,6 +263,7 @@ ${questions}\
                 </dl>
                 <p class="about-open"><a class="button primary" href="${root}">${t('about.openApp')}</a></p>
             </article>
+            <footer class="page-end">${t('home.end')}</footer>
         </main>
     </body>
 </html>
@@ -311,7 +301,7 @@ export function site(): Plugin {
                 return {
                     html: html
                         .replace(/<title>.*<\/title>/, `<title>${escape(en['site.title'])}</title>`)
-                        .replace('<div id="app"></div>', `<div id="app">${homeContent()}</div>`),
+                        .replace('<div id="app" class="page"></div>', `<div id="app" class="page">${homeContent()}</div>`),
                     // At the end of the head, after its charset, which must come first.
                     tags: [
                         ...headTags(en, 'en', siteUrl, en['site.title'], en['site.description']),

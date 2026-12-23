@@ -13,7 +13,7 @@ It only reads: it never creates a branch, merges or changes anything.
   then the file of each topic it lists before changing what it covers.
 - The conventions of Aggio Labs, in
   <https://github.com/Aggio-Labs/.github/tree/main/conventions>: Git, Files,
-  Markdown, HTML, CSS and Credits.
+  Markdown, HTML, CSS, Web Design and Credits.
 
 ## Checks to run
 

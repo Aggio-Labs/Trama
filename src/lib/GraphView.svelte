@@ -108,8 +108,10 @@
         untrack(() => requestHeadlines(commits, code))
     })
 
-    // The font of the headlines and the dates.
-    const headlineFont = '13px "Space Grotesk", system-ui, sans-serif'
+    // The font of the headlines.
+    const headlineFont = '15px "Space Grotesk", system-ui, sans-serif'
+    // The font of the names of the branches and tags, and of the dates.
+    const smallFont = '14px "Space Grotesk", system-ui, sans-serif'
 
     // The headline of a commit as shown: translated when the button asks for it and it is done.
     function shownHeadline(commit: Commit): string {
@@ -133,6 +135,7 @@
         selected: string
         label: string
         head: string
+        headLabel: string
         background: string
         surface: string
     } {
@@ -145,7 +148,8 @@
             hover: value('--row-hover'),
             selected: value('--row-selected'),
             label: value('--label-text'),
-            head: value('--accent'),
+            head: value('--action'),
+            headLabel: value('--action-text'),
             background: value('--background'),
             surface: value('--surface'),
         }
@@ -279,10 +283,12 @@
             }
 
             // Only the date at the right, always whole: the headline is cut instead.
+            context.font = smallFont
             const right = formatDate(commit.date)
             const rightWidth = context.measureText(right).width
             context.fillStyle = colors.muted
             context.fillText(right, width - rightWidth - 12, rowY + 1)
+            context.font = headlineFont
 
             // A headline translated is in italics, so it is never taken for what the author wrote.
             const headline = shownHeadline(commit)
@@ -308,6 +314,7 @@
         laneColour: string,
         colors: ReturnType<typeof palette>,
     ) {
+        context.font = smallFont
         const label = here[0]
         const more = here.length > 1 ? `+${here.length - 1}` : ''
         const moreWidth = more ? context.measureText(more).width + 10 : 0
@@ -337,7 +344,7 @@
         } else {
             context.fillStyle = fill
             context.fill()
-            context.fillStyle = colors.label
+            context.fillStyle = label.kind === 'default' ? colors.headLabel : colors.label
         }
         context.fillText(text, pillLeft + 6, rowY + 1)
 
@@ -350,6 +357,7 @@
             context.fillStyle = colors.muted
             context.fillText(more, moreLeft + 5, rowY + 1)
         }
+        context.font = headlineFont
     }
 
     // Draws the picture of the author of a commit in a ring of the colour of its lane, or the initial

@@ -11,7 +11,6 @@ export const de: Messages = {
     'bar.language': 'Sprache',
     'bar.browserLanguage': 'Sprache des Browsers ({language})',
     'bar.signOut': 'Abmelden',
-    'bar.source': 'Der Code von Trama auf GitHub',
 
     // The app
     'app.signingIn': 'Anmeldung…',
@@ -20,18 +19,16 @@ export const de: Messages = {
     'app.resizePanel': 'Ziehen, um die Breite des Bereichs zu ändern; Doppelklick für die Standardbreite',
 
     // The sign-in
-    'signIn.lead': 'Der Graph der Commits und Branches eines GitHub-Repositorys, im Web.',
+    'signIn.lead': 'Der Graph der Commits und Branches eines GitHub-Repositorys.',
     'signIn.readOnly': 'Nur lesen',
-    'signIn.readOnlyText': ': Trama ändert nie ein Repository.',
+    'signIn.readOnlyText': ': Kein Repository wird geändert.',
     'signIn.everyBranch': 'Alle Branches',
-    'signIn.everyBranchText': ', in einem einzigen Graphen gezeichnet.',
+    'signIn.everyBranchText': ' in einem einzigen Graphen.',
     'signIn.fast': 'Schnell',
     'signIn.fastText': ', selbst mit Tausenden von Commits.',
     'signIn.withGitHub': 'Mit GitHub anmelden',
     'signIn.appHelp':
-        'Trama bittet GitHub nur darum, die Repositorys zu lesen: Es ändert nie eines. Um ein privates Repository zu '
-        + 'sehen, installieren Sie Trama bei seinem Besitzer, wenn GitHub danach fragt, oder später aus der Liste der '
-        + 'Repositorys.',
+        'Um ein privates Repository zu sehen, installieren Sie Trama bei seinem Besitzer, wenn GitHub danach fragt.',
     'signIn.tokenLabel': 'Persönliches Zugriffstoken von GitHub',
     'signIn.checking': 'Wird geprüft…',
     'signIn.submit': 'Anmelden',
@@ -43,7 +40,6 @@ export const de: Messages = {
     'demo.try': 'Demo ausprobieren',
     'demo.tryHelp': 'Die Geschichte von {name} in Trama ansehen, ohne Anmeldung.',
     'demo.badge': 'Demo',
-    'demo.signIn': 'Mit GitHub anmelden',
     'demo.onlyRepository': 'Die Demo zeigt nur {name}. Melden Sie sich mit GitHub an, um Ihre Repositorys zu öffnen.',
     'demo.outside': 'Die Demo enthält das nicht. Melden Sie sich mit GitHub an, um es zu sehen.',
     'demo.unavailable': 'Die Demo kann nicht geladen werden. Versuchen Sie es später erneut.',
@@ -161,6 +157,7 @@ export const de: Messages = {
         'Eine freie, quelloffene Alternative zu GitKraken, Sourcetree, GitHub Desktop oder Fork, um eine '
         + 'Geschichte zu lesen: der Graph im Browser, ohne Installation.',
     'home.more': 'Mehr über Trama',
+    'home.end': 'Eine freie Anwendung von Aggio Labs',
 
     // The page about Trama (about/), written by the build
     'about.title': 'Über Trama, den Git-Viewer im Browser für GitHub',

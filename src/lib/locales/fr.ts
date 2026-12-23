@@ -11,7 +11,6 @@ export const fr: Messages = {
     'bar.language': 'Langue',
     'bar.browserLanguage': 'Langue du navigateur ({language})',
     'bar.signOut': 'Se déconnecter',
-    'bar.source': 'Le code de Trama sur GitHub',
 
     // The app
     'app.signingIn': 'Connexion…',
@@ -20,18 +19,15 @@ export const fr: Messages = {
     'app.resizePanel': 'Glisser pour changer la largeur du panneau ; double-cliquer pour sa largeur par défaut',
 
     // The sign-in
-    'signIn.lead': 'Le graphe des commits et des branches d’un dépôt GitHub, sur le web.',
+    'signIn.lead': 'Le graphe des commits et des branches d’un dépôt GitHub.',
     'signIn.readOnly': 'Lecture seule',
-    'signIn.readOnlyText': ' : Trama ne modifie jamais un dépôt.',
+    'signIn.readOnlyText': ' : aucun dépôt n’est modifié.',
     'signIn.everyBranch': 'Toutes les branches',
-    'signIn.everyBranchText': ', dessinées en un seul graphe.',
+    'signIn.everyBranchText': ' en un seul graphe.',
     'signIn.fast': 'Rapide',
     'signIn.fastText': ', même avec des milliers de commits.',
     'signIn.withGitHub': 'Se connecter avec GitHub',
-    'signIn.appHelp':
-        'Trama demande à GitHub de lire les dépôts seulement : il n’en modifie jamais aucun. Pour voir un dépôt '
-        + 'privé, installez Trama sur son propriétaire quand GitHub le demande, ou plus tard depuis la liste des '
-        + 'dépôts.',
+    'signIn.appHelp': 'Pour voir un dépôt privé, installez Trama sur son propriétaire quand GitHub le demande.',
     'signIn.tokenLabel': 'Jeton d’accès personnel GitHub',
     'signIn.checking': 'Vérification…',
     'signIn.submit': 'Se connecter',
@@ -43,7 +39,6 @@ export const fr: Messages = {
     'demo.try': 'Essayer la démo',
     'demo.tryHelp': 'Voir l’historique de {name} dans Trama, sans se connecter.',
     'demo.badge': 'Démo',
-    'demo.signIn': 'Se connecter avec GitHub',
     'demo.onlyRepository': 'La démo montre seulement {name}. Connectez-vous avec GitHub pour ouvrir vos dépôts.',
     'demo.outside': 'La démo ne contient pas cela. Connectez-vous avec GitHub pour le voir.',
     'demo.unavailable': 'La démo ne peut pas être chargée. Réessayez plus tard.',
@@ -161,6 +156,7 @@ export const fr: Messages = {
         'Une alternative libre et gratuite à GitKraken, Sourcetree, GitHub Desktop ou Fork pour lire un '
         + 'historique : le graphe dans le navigateur, sans rien installer.',
     'home.more': 'En savoir plus sur Trama',
+    'home.end': 'Une application libre d’Aggio Labs',
 
     // The page about Trama (about/), written by the build
     'about.title': 'À propos de Trama, visualiseur Git en ligne pour GitHub',

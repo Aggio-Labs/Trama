@@ -30,7 +30,6 @@
     import RepoPicker from './lib/RepoPicker.svelte'
     import RepoSwitcher from './lib/RepoSwitcher.svelte'
     import SignIn from './lib/SignIn.svelte'
-    import SourceLink from './lib/SourceLink.svelte'
 
     // Where a personal access token is kept in this browser, when the build has no GitHub App
     // (a copy built without its settings, to try it).
@@ -334,24 +333,30 @@
 
 <header class="top-bar">
     <a class="brand" href="#/"><Logo size={22} />Trama</a>
-    {#if viewer && route}
-        <span class="repository-title">
-            <span class="separator" aria-hidden="true">/</span>
-            <RepoSwitcher current={route} {recent} {repositories} onpick={pick} />
-        </span>
+    {#if viewer}
+        <div class="bar-tools">
+            {#if route}
+                <span class="repository-title">
+                    <span class="separator" aria-hidden="true">/</span>
+                    <RepoSwitcher current={route} {recent} {repositories} onpick={pick} />
+                </span>
+            {/if}
+            <span class="viewer">
+                {#if route}<TranslateToggle />{/if}
+                {#if inDemo}
+                    <span class="demo-badge">{t('demo.badge')}</span>
+                    <button type="button" class="link" onclick={leaveDemo}>{t('signIn.submit')}</button>
+                {:else}
+                    <img src={viewer.avatarUrl} alt="" width="24" height="24">
+                    <span class="viewer-login">{viewer.login}</span>
+                    <button type="button" class="link" onclick={signOut}>{t('bar.signOut')}</button>
+                {/if}
+            </span>
+        </div>
     {/if}
-    <span class="viewer">
+    <span class="bar-end">
+        <a class="bar-link" href="https://aggiolabs.com">Aggio Labs</a>
         <LanguagePicker />
-        {#if viewer && route}<TranslateToggle />{/if}
-        {#if inDemo}
-            <span class="demo-badge">{t('demo.badge')}</span>
-            <button type="button" class="link" onclick={leaveDemo}>{t('demo.signIn')}</button>
-        {:else if viewer}
-            <img src={viewer.avatarUrl} alt="" width="24" height="24">
-            <span class="viewer-login">{viewer.login}</span>
-            <button type="button" class="link" onclick={signOut}>{t('bar.signOut')}</button>
-        {/if}
-        <SourceLink />
     </span>
 </header>
 
