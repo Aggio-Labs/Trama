@@ -178,7 +178,7 @@ button.large {
 /* The bar at the top: the menu of the applications (app-menu.css), the repository open, the user */
 .top-bar {
     --focus: 0 0 0 2px var(--bar-text);
-    
+
     display: flex;
     flex: none;
     gap: 0 12px;

@@ -186,7 +186,8 @@ function aboutPage(language: Language, styleSheets: string[]): string {
     const links = languages
         .map((other) => {
             // The code of the language, named whole to the readers of the screen.
-            const name = `lang="${other}" title="${languageNames[other]}" aria-label="${languageNames[other]}">${other.toUpperCase()}`
+            const whole = languageNames[other]
+            const name = `lang="${other}" title="${whole}" aria-label="${whole}">${other.toUpperCase()}`
             return other === language
                 ? `                    <a href="./" aria-current="page" ${name}</a>\n`
                 : `                    <a href="${root + aboutPath(other)}" hreflang="${other}" ${name}</a>\n`
