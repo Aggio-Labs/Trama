@@ -1,9 +1,9 @@
 # Conventions of Trama
 
 The rules of this repository only, each with its reason. The rules every
-repository of Aggio Labs follows (Git, Files, Markdown, HTML, CSS, Credits) are
-in <https://github.com/Aggio-Labs/.github/tree/main/conventions> and are not
-repeated here.
+repository of Aggio Labs follows (Git, Files, Markdown, HTML, CSS, Web Design,
+Credits) are in <https://github.com/Aggio-Labs/.github/tree/main/conventions>
+and are not repeated here.
 
 ## What Trama Is
 
@@ -37,6 +37,11 @@ repeated here.
 - **The styles in `src/app.css`**, never in a `<style>` of a component, so
   Stylelint checks them all; the graph reads its colours there, as custom
   properties, so it follows the dark mode.
+- **The menu of the applications copied** from `assets/web` of
+  `Aggio-Labs/.github` (convention Web Design): its HTML in
+  `src/lib/appMenu.ts`, for the app and the pages the build writes, its look in
+  `src/app-menu.css`. *Why: it is the same in every application, so it is
+  changed there first.*
 - **Every text shown in a catalog of `src/lib/locales`**, read with `t()` of
   `src/lib/i18n.svelte.ts`, never written in a component: English (`en.ts`),
   French, Spanish, German and Italian. A key missing in a language fails

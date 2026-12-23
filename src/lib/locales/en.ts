@@ -15,7 +15,14 @@ export const en = {
     'bar.language': 'Language',
     'bar.browserLanguage': 'Language of the browser ({language})',
     'bar.signOut': 'Sign out',
-    'bar.source': 'The code of Trama on GitHub',
+
+    // The menu of the applications of Aggio Labs, in the bar
+    'menu.button': 'Trama, change application',
+    'menu.label': 'Applications of Aggio Labs',
+    'menu.bandolo': 'A program in bubbles',
+    'menu.ordito': 'A building in words',
+    'menu.trama': 'A GitHub repository as a graph',
+    'menu.all': 'All the applications of Aggio Labs',
 
     // The app
     'app.signingIn': 'Signing in…',
@@ -24,17 +31,15 @@ export const en = {
     'app.resizePanel': 'Drag to change the width of the panel; double-click for its width by default',
 
     // The sign-in
-    'signIn.lead': 'The graph of the commits and branches of a GitHub repository, on the web.',
+    'signIn.lead': 'The graph of the commits and branches of a GitHub repository.',
     'signIn.readOnly': 'Read only',
-    'signIn.readOnlyText': ': Trama never changes a repository.',
+    'signIn.readOnlyText': ': no repository is changed.',
     'signIn.everyBranch': 'Every branch',
-    'signIn.everyBranchText': ', drawn as one graph.',
+    'signIn.everyBranchText': ' in one graph.',
     'signIn.fast': 'Fast',
     'signIn.fastText': ', even with thousands of commits.',
     'signIn.withGitHub': 'Sign in with GitHub',
-    'signIn.appHelp':
-        'Trama asks GitHub to read the repositories only: it never changes one. To see a private repository, '
-        + 'install Trama on its owner when GitHub asks, or later from the list of repositories.',
+    'signIn.appHelp': 'To see a private repository, install Trama on its owner when GitHub asks.',
     'signIn.tokenLabel': 'Personal access token of GitHub',
     'signIn.checking': 'Checking…',
     'signIn.submit': 'Sign in',
@@ -46,7 +51,6 @@ export const en = {
     'demo.try': 'Try the demo',
     'demo.tryHelp': 'See the history of {name} in Trama, without signing in.',
     'demo.badge': 'Demo',
-    'demo.signIn': 'Sign in with GitHub',
     'demo.onlyRepository': 'The demo shows only {name}. Sign in with GitHub to open your repositories.',
     'demo.outside': 'The demo does not have this. Sign in with GitHub to see it.',
     'demo.unavailable': 'The demo cannot be loaded. Try again later.',
@@ -158,6 +162,7 @@ export const en = {
         'A free, open source alternative to GitKraken, Sourcetree, GitHub Desktop or Fork for reading a '
         + 'history: the graph in the browser, with nothing to install.',
     'home.more': 'More about Trama',
+    'home.end': 'A free and open source application by Aggio Labs',
 
     // The page about Trama (about/), written by the build
     'about.title': 'About Trama, a Git viewer on the web for GitHub',

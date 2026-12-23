@@ -1,6 +1,6 @@
 <!--
     Logo.svelte: the mark of Trama, a small T and a tall T, drawn in the colour of the text around it
-    (currentColor), so the same mark serves the bar, the sign-in and the dark mode.
+    (currentColor), so the same mark serves the light and the dark mode.
 
     Copyright (C) 2026 Samuel
     Licensed under the GNU General Public License v3.0 (see LICENSE).

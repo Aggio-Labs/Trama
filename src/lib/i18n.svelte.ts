@@ -67,6 +67,11 @@ export function language(): Language {
     return current.language
 }
 
+/** Every text of the language shown. */
+export function messages(): Messages {
+    return catalogs[current.language]
+}
+
 /** The language the user chose, or 'browser' when the app follows the language of the browser. */
 export function chosenLanguage(): Language | 'browser' {
     return current.chosen ?? 'browser'
