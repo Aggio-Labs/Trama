@@ -225,8 +225,6 @@ ${tagsToHtml(headTags(texts, language, url, texts['about.title'], texts['about.d
         <link rel="icon" href="${root}favicon.ico" sizes="32x32">
         <link rel="icon" type="image/svg+xml" href="${root}favicon.svg">
         <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
-        <link rel="manifest" href="${root}site.webmanifest">
-        <meta name="apple-mobile-web-app-title" content="Trama">
 ${styleSheets.map((sheet) => `        <link rel="stylesheet" href="${root + sheet}">\n`).join('')}\
     </head>
     <body class="page">

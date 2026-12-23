@@ -74,13 +74,12 @@ and are not repeated here.
   names the sitemap, and `public/social.png` is the card of a link shared.
   *Why: an app drawn by JavaScript shows a search engine an empty page; text in
   the HTML itself, in every language, lets Trama be found.*
-- **The mark of Trama in the favourites and on a home screen**:
-  `public/favicon.svg` is the source; `favicon.ico`, `apple-touch-icon.png` and
-  `icon-192.png`, `icon-512.png` (named in `site.webmanifest`) are drawn from
-  it, the last three on a whole blue square with the mark at 76 %. A change of
-  the mark changes them all. *Why: iPhone, iPad and Android do not use the SVG
-  there; they show a letter or a picture of the page instead, and they round
-  the square themselves.*
+- **The mark of Trama in the tabs and the favourites of the browser**:
+  `public/favicon.svg` is the source; `favicon.ico` and `apple-touch-icon.png`
+  are drawn from it, the second on a whole blue square with the mark at 76 %. A
+  change of the mark changes them all. *Why: not every browser reads the SVG,
+  those of iPhone and iPad first; they show a letter or a picture of the page
+  instead.*
 - **Published at <https://trama.aggiolabs.app/>**, by GitHub Pages. The domain
   is set in Settings, Pages; the address is also in `site.ts` (`siteUrl`),
   `public/CNAME`, `public/robots.txt`, the `ALLOWED_ORIGINS` of the Worker and
