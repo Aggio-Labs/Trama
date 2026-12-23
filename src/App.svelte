@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
     import { onMount, untrack } from 'svelte'
+    import { appMenu } from './lib/appMenu'
     import * as auth from './lib/auth'
     import {
         fetchRecentHeadlines,
@@ -20,13 +21,12 @@
     import CommitPanel from './lib/CommitPanel.svelte'
     import { DemoSource, loadDemo } from './lib/demo'
     import GraphView from './lib/GraphView.svelte'
-    import { language, t } from './lib/i18n.svelte'
+    import { language, messages, t } from './lib/i18n.svelte'
     import { prepareHeadlines, translation } from './lib/translation.svelte'
     import LanguagePicker from './lib/LanguagePicker.svelte'
     import TranslateToggle from './lib/TranslateToggle.svelte'
     import { RepositoryHistory } from './lib/history'
     import { layout, type Layout } from './lib/layout'
-    import Logo from './lib/Logo.svelte'
     import RepoPicker from './lib/RepoPicker.svelte'
     import RepoSwitcher from './lib/RepoSwitcher.svelte'
     import SignIn from './lib/SignIn.svelte'
@@ -332,7 +332,8 @@
 </script>
 
 <header class="top-bar">
-    <a class="brand" href="#/"><Logo size={22} />Trama</a>
+    <!-- Its own HTML, with the texts of the catalogs made safe: nothing typed by anyone. -->
+    {@html appMenu(messages(), language())}
     {#if viewer}
         <div class="bar-tools">
             {#if route}
@@ -354,10 +355,7 @@
             </span>
         </div>
     {/if}
-    <span class="bar-end">
-        <a class="bar-link" href="https://aggiolabs.com">Aggio Labs</a>
-        <LanguagePicker />
-    </span>
+    <span class="bar-end"><LanguagePicker /></span>
 </header>
 
 <main class="content">

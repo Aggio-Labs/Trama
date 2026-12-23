@@ -12,6 +12,14 @@ export const es: Messages = {
     'bar.browserLanguage': 'Idioma del navegador ({language})',
     'bar.signOut': 'Cerrar sesión',
 
+    // The menu of the applications of Aggio Labs, in the bar
+    'menu.button': 'Trama, cambiar de aplicación',
+    'menu.label': 'Aplicaciones de Aggio Labs',
+    'menu.bandolo': 'Un programa en burbujas',
+    'menu.ordito': 'Un edificio en palabras',
+    'menu.trama': 'Un repositorio de GitHub en grafo',
+    'menu.all': 'Todas las aplicaciones de Aggio Labs',
+
     // The app
     'app.signingIn': 'Iniciando sesión…',
     'app.pickAnother': 'Elegir otro repositorio',

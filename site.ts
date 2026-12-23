@@ -7,6 +7,7 @@
 // Licensed under the GNU General Public License v3.0 (see LICENSE).
 
 import type { HtmlTagDescriptor, Plugin } from 'vite'
+import { appMenu } from './src/lib/appMenu'
 import { de } from './src/lib/locales/de'
 import { en, type Messages } from './src/lib/locales/en'
 import { es } from './src/lib/locales/es'
@@ -84,9 +85,6 @@ function logo(size: number): string {
     )
 }
 
-// The end of the bar, as App.svelte draws it: the link to Aggio Labs.
-const aggioLink = '<a class="bar-link" href="https://aggiolabs.com">Aggio Labs</a>'
-
 // The description of Trama for the search engines (schema.org), in the home page.
 function structuredData(): string {
     const data = {
@@ -147,8 +145,7 @@ function homeContent(): string {
     const t = (key: TextKey) => escape(en[key])
     return `
             <header class="top-bar">
-                <a class="brand" href="./">${logo(22)}Trama</a>
-                <span class="bar-end">${aggioLink}</span>
+                ${appMenu(en, 'en')}
             </header>
             <main class="content">
                 <section class="panel hero">
@@ -167,6 +164,7 @@ function homeContent(): string {
                         <p>${t('home.how')}</p>
                         <p>${t('home.alternative')}</p>
                         <p><a href="./${aboutPath('en')}">${t('home.more')}</a></p>
+                        <p><a href="${sourceUrl}">${t('about.source')}</a></p>
                     </div>
                 </section>
                 <footer class="page-end">${t('home.end')}</footer>
@@ -228,9 +226,8 @@ ${styleSheets.map((sheet) => `        <link rel="stylesheet" href="${root + shee
     </head>
     <body class="page">
         <header class="top-bar">
-            <a class="brand" href="${root}">${logo(22)}Trama</a>
+            ${appMenu(texts, language)}
             <div class="bar-end">
-                ${aggioLink}
                 <nav class="about-languages" aria-label="${t('about.languages')}">
 ${links}\
                 </nav>

@@ -98,6 +98,7 @@
         <p>{t('home.how')}</p>
         <p>{t('home.alternative')}</p>
         <p><a href={aboutHref}>{t('home.more')}</a></p>
+        <p><a href="https://github.com/Aggio-Labs/Trama">{t('about.source')}</a></p>
     </div>
 </section>
 <footer class="page-end">{t('home.end')}</footer>

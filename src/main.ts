@@ -5,6 +5,7 @@
 
 import { mount } from 'svelte'
 import './app.css'
+import './app-menu.css'
 import App from './App.svelte'
 
 const target = document.getElementById('app')

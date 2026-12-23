@@ -16,6 +16,14 @@ export const en = {
     'bar.browserLanguage': 'Language of the browser ({language})',
     'bar.signOut': 'Sign out',
 
+    // The menu of the applications of Aggio Labs, in the bar
+    'menu.button': 'Trama, change application',
+    'menu.label': 'Applications of Aggio Labs',
+    'menu.bandolo': 'A program in bubbles',
+    'menu.ordito': 'A building in words',
+    'menu.trama': 'A GitHub repository as a graph',
+    'menu.all': 'All the applications of Aggio Labs',
+
     // The app
     'app.signingIn': 'Signing in…',
     'app.pickAnother': 'Pick another repository',
