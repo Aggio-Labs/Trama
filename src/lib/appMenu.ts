@@ -14,8 +14,8 @@ export function appMenu(texts: Messages, language: Language): string {
     // A text of the menu, made safe to put in HTML.
     const t = (key: 'menu.button' | 'menu.label' | 'menu.bandolo' | 'menu.ordito' | 'menu.trama' | 'menu.all') =>
         texts[key].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
-    // The website of Aggio Labs is in French and in English.
-    const home = language === 'fr' ? 'https://aggiolabs.com/' : 'https://aggiolabs.com/en/'
+    // The page of all the applications is in French and in English.
+    const home = language === 'fr' ? 'https://aggiolabs.app/' : 'https://aggiolabs.app/en/'
     return `<button type="button" class="app-menu-button" popovertarget="app-menu" aria-label="${t('menu.button')}">
     <svg class="app-menu-mark" viewBox="0 0 32 32" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M3.5 14h9M8 14v12" opacity=".7"></path><path d="M14.5 6h14M21.5 6v20"></path></g>
