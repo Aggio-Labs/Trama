@@ -219,6 +219,8 @@ function aboutPage(language: Language, styleSheets: string[]): string {
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1c1e">
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f2">
         <title>${t('about.title')}</title>
 ${tagsToHtml(headTags(texts, language, url, texts['about.title'], texts['about.description']))}${alternates}\
         <link rel="alternate" hreflang="x-default" href="${siteUrl + aboutPath('en')}">
