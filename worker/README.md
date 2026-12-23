@@ -10,8 +10,8 @@ renews the token when it expires (after 8 hours), and keeps nothing.
 
 1. **The GitHub App**, in the settings of Aggio-Labs (Developer settings,
    GitHub Apps, New GitHub App):
-    - name: `Trama`; homepage: `https://aggio-labs.github.io/Trama/`;
-    - callback URLs: `https://aggio-labs.github.io/Trama/` and
+    - name: `Trama`; homepage: `https://trama.aggiolabs.app/`;
+    - callback URLs: `https://trama.aggiolabs.app/` and
       `http://localhost:5173/`; **Expire user authorization tokens** on;
       **Request user authorization (OAuth) during installation** on;
     - webhook: **Active** off;

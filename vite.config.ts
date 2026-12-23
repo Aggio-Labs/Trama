@@ -10,7 +10,7 @@ import { demo } from './demo'
 import { site } from './site'
 
 export default defineConfig({
-    // Relative paths, so the build runs under https://aggio-labs.github.io/Trama/ as anywhere else.
+    // Relative paths, so the build runs under https://trama.aggiolabs.app/ as anywhere else.
     base: './',
     // site: the texts the search engines read, the pages about Trama and the sitemap (see site.ts).
     // demo: the history of Trama recorded for the demo, with GITHUB_TOKEN (see demo.ts).

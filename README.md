@@ -12,7 +12,7 @@ repository.
 
 Trama is an open-source project of Aggio Labs, under the GNU GPL v3.
 
-**Try it: <https://aggio-labs.github.io/Trama/>**
+**Try it: <https://trama.aggiolabs.app/>**
 
 ![The graph and the panel of a commit](.github/assets/screenshot.png)
 
@@ -34,7 +34,7 @@ of a repository grew and joined, without installing anything.
 
 ## Use It
 
-1. Open <https://aggio-labs.github.io/Trama/> and choose **Sign in with
+1. Open <https://trama.aggiolabs.app/> and choose **Sign in with
    GitHub**.
 2. Pick a repository in the list, or type a part of its name to find it.
 3. Scroll down the graph to go back in time. The branches and tags are at
@@ -101,7 +101,7 @@ and what for:
 
 Trama is not affiliated with these companies or projects; their names and marks
 belong to their owners. The page about Trama
-(<https://aggio-labs.github.io/Trama/about/>) credits them in each language.
+(<https://trama.aggiolabs.app/about/>) credits them in each language.
 
 ## Licence
 

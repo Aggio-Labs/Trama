@@ -14,7 +14,7 @@ import { fr } from './src/lib/locales/fr'
 import { it } from './src/lib/locales/it'
 
 /** The address of Trama online, with its slash at the end. */
-export const siteUrl = 'https://aggio-labs.github.io/Trama/'
+export const siteUrl = 'https://trama.aggiolabs.app/'
 
 // The code of Trama, linked from the page about it.
 const sourceUrl = 'https://github.com/Aggio-Labs/Trama'
